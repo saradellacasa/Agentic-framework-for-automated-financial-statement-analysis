@@ -1,0 +1,1831 @@
+﻿split,label,question
+train,lookup,Quanto risulta gestione Danni 2024?
+train,lookup,Vorrei sapere il valore di conto economico 2024.
+train,lookup,Mi dai il valore puntuale di gestione Danni a fine 2025?
+train,lookup,Che valore assume expense ratio nell'esercizio 2025?
+train,lookup,Riporta il dato di azioni e partecipazioni nell'esercizio 2025.
+train,lookup,Riporta il dato di riassicurazione 2025.
+train,lookup,Mi serve il dato relativo a azioni e partecipazioni nell'esercizio 2025.
+train,lookup,Riporta il dato di relazione del Collegio Sindacale 2024.
+train,lookup,Quanto risulta obbligazioni nell'esercizio 2025?
+train,lookup,Che importo è associato a riserve tecniche a fine 2025?
+train,lookup,Qual è il valore di flussi di cassa nell'esercizio 2025?
+train,lookup,Che importo è associato a investimenti nell'esercizio 2025?
+train,lookup,Quale importo viene riportato per loss ratio 2025?
+train,lookup,Qual è il valore di premi lordi contabilizzati nell'esercizio 2025?
+train,lookup,Indica l'importo di flussi di cassa 2025.
+train,lookup,Indica l'importo di sinistri 2024.
+train,lookup,Mi dai il valore puntuale di assemblea 2025?
+train,lookup,Che importo è associato a riserva sinistri 2024?
+train,lookup,Recupera il dato su premi Vita 2025.
+train,lookup,Quanto vale flussi di cassa 2025?
+train,lookup,Mi serve il dato relativo a riserva premi a fine 2025.
+train,lookup,Quale importo viene riportato per risultato della gestione industriale nell'esercizio 2025?
+train,lookup,Che importo è associato a flussi dell'attività di finanziamento 2025?
+train,lookup,Indica l'importo di risultato della gestione industriale a fine 2025.
+train,lookup,Mi serve il dato relativo a investimenti immobiliari 2024.
+train,lookup,Quanto risulta loss ratio 2025?
+train,lookup,Mi serve il dato relativo a risultato dell'esercizio 2025.
+train,lookup,Mi dai il valore puntuale di attivo a fine 2025?
+train,lookup,Qual è la cifra riportata per investimenti a fine 2025?
+train,lookup,Indica l'importo di sinistri 2025.
+train,lookup,Qual è la cifra riportata per riserva sinistri 2024?
+train,lookup,Riporta il dato di conto economico 2025.
+train,lookup,Riporta il dato di sinistri 2025.
+train,lookup,Riporta il dato di conto economico 2024.
+train,lookup,Riporta il dato di assemblea 2025.
+train,lookup,Quanto vale patrimonio netto 2024?
+train,lookup,Mi dai il valore puntuale di rendiconto finanziario nell'esercizio 2025?
+train,lookup,Mi dai il valore puntuale di flussi dell'attività di finanziamento 2024?
+train,lookup,Che importo è associato a riserva premi 2024?
+train,lookup,Mi dai il valore puntuale di solvibilità nell'esercizio 2025?
+train,lookup,Indica l'importo di riserve matematiche 2024.
+train,lookup,Qual è la cifra riportata per patrimonio netto 2025?
+train,lookup,Che valore assume loss ratio a fine 2025?
+train,lookup,Mi dai il valore puntuale di imposte 2024?
+train,lookup,A quanto ammonta gestione Danni 2025?
+train,lookup,A quanto ammonta riserva sinistri 2024?
+train,lookup,Qual è la cifra riportata per relazione del Collegio Sindacale nell'esercizio 2025?
+train,lookup,Che importo è associato a destinazione dell'utile nell'esercizio 2025?
+train,lookup,Indica l'importo di debiti 2025.
+train,lookup,Vorrei sapere il valore di loss ratio nell'esercizio 2025.
+train,lookup,Quanto vale riserve tecniche a fine 2025?
+train,lookup,A quanto ammonta crediti nell'esercizio 2025?
+train,lookup,Quale importo viene riportato per premi Vita 2025?
+train,lookup,Che importo è associato a riserve matematiche nell'esercizio 2025?
+train,lookup,Che importo è associato a risultato dell'esercizio 2024?
+train,lookup,Dimmi il valore indicato per azioni e partecipazioni a fine 2025.
+train,lookup,Che valore assume azioni e partecipazioni nell'esercizio 2025?
+train,lookup,Mi serve il dato relativo a expense ratio nell'esercizio 2025.
+train,lookup,Mi dai il valore puntuale di investimenti immobiliari 2025?
+train,lookup,Quanto vale crediti nell'esercizio 2025?
+train,lookup,Mi serve il dato relativo a riassicurazione 2024.
+train,lookup,Quanto vale combined ratio 2025?
+train,lookup,Che valore assume premi lordi contabilizzati 2024?
+train,lookup,Che valore assume solvibilità 2025?
+train,lookup,Dimmi il valore indicato per obbligazioni 2025.
+train,lookup,Recupera il dato su risultato dell'esercizio nell'esercizio 2025.
+train,lookup,Indica l'importo di distribuzione all'Azionista Unico nell'esercizio 2025.
+train,lookup,Che valore assume crediti 2024?
+train,lookup,Quanto risulta conto economico 2024?
+train,lookup,Qual è il valore di premi Vita 2024?
+train,lookup,Mi dai il valore puntuale di riserva sinistri 2025?
+train,lookup,Vorrei sapere il valore di expense ratio 2024.
+train,lookup,Qual è il valore di sinistri 2025?
+train,lookup,Mi serve il dato relativo a MCR nell'esercizio 2025.
+train,lookup,Che importo è associato a riserve tecniche nell'esercizio 2025?
+train,lookup,Dimmi il valore indicato per obbligazioni nell'esercizio 2025.
+train,lookup,Che valore assume imposte 2024?
+train,lookup,Mi dai il valore puntuale di SCR a fine 2025?
+train,lookup,Mi dai il valore puntuale di utile netto a fine 2025?
+train,lookup,A quanto ammonta utile netto nell'esercizio 2025?
+train,lookup,Mi serve il dato relativo a solvibilità 2025.
+train,lookup,Che valore assume flussi dell'attività di finanziamento nell'esercizio 2025?
+train,lookup,Mi serve il dato relativo a fondi pensione 2025.
+train,lookup,Che valore assume expense ratio 2024?
+train,lookup,Dimmi il valore indicato per sinistri nell'esercizio 2025.
+train,lookup,Qual è il valore di utile netto 2025?
+train,lookup,Recupera il dato su debiti 2024.
+train,lookup,Qual è il valore di loss ratio nell'esercizio 2025?
+train,lookup,Recupera il dato su destinazione dell'utile 2024.
+train,lookup,Qual è la cifra riportata per debiti nell'esercizio 2025?
+train,lookup,Dimmi il valore indicato per imposte 2025.
+train,lookup,Dimmi il valore indicato per investimenti immobiliari nell'esercizio 2025.
+train,lookup,Quale importo viene riportato per SCR 2024?
+train,lookup,Mi dai il valore puntuale di loss ratio a fine 2025?
+train,lookup,Indica l'importo di investimenti a fine 2025.
+train,lookup,Qual è la cifra riportata per flussi dell'attività di finanziamento 2025?
+train,lookup,Vorrei sapere il valore di stato patrimoniale 2025.
+train,lookup,Riporta il dato di relazione della società di revisione nell'esercizio 2025.
+train,lookup,Mi dai il valore puntuale di investimenti nell'esercizio 2025?
+train,lookup,Qual è la cifra riportata per utile netto nell'esercizio 2025?
+train,lookup,Quanto vale assemblea 2025?
+train,lookup,Qual è il valore di gestione Danni 2024?
+train,lookup,Che importo è associato a obbligazioni 2024?
+train,lookup,Qual è la cifra riportata per stato patrimoniale a fine 2025?
+train,lookup,Quale importo viene riportato per azioni e partecipazioni nell'esercizio 2025?
+train,lookup,Riporta il dato di riserve tecniche 2024.
+train,lookup,Qual è il valore di flussi di cassa a fine 2025?
+train,lookup,Che importo è associato a destinazione dell'utile 2025?
+train,lookup,Che valore assume destinazione dell'utile a fine 2025?
+train,lookup,A quanto ammonta azioni e partecipazioni a fine 2025?
+train,lookup,Qual è la cifra riportata per premi Danni 2025?
+train,lookup,Qual è il valore di relazione della società di revisione a fine 2025?
+train,lookup,Quale importo viene riportato per premi Vita a fine 2025?
+train,lookup,Indica l'importo di fondi pensione 2024.
+train,lookup,Dimmi il valore indicato per attivo nell'esercizio 2025.
+train,lookup,Mi serve il dato relativo a attivo a fine 2025.
+train,lookup,Che valore assume combined ratio 2024?
+train,lookup,Riporta il dato di crediti 2025.
+train,lookup,Indica l'importo di obbligazioni 2024.
+train,lookup,Che valore assume premi lordi contabilizzati nell'esercizio 2025?
+train,lookup,Quanto vale premi lordi contabilizzati 2025?
+train,lookup,Vorrei sapere il valore di investimenti 2024.
+train,lookup,Quale importo viene riportato per fondi pensione a fine 2025?
+train,lookup,Qual è il valore di risultato dell'esercizio a fine 2025?
+train,lookup,Quanto vale fondi pensione 2025?
+train,lookup,Dimmi il valore indicato per expense ratio 2024.
+train,lookup,A quanto ammonta flussi dell'attività di investimento a fine 2025?
+train,lookup,Mi serve il dato relativo a riserve matematiche 2024.
+train,lookup,A quanto ammonta obbligazioni 2024?
+train,lookup,A quanto ammonta patrimonio netto nell'esercizio 2025?
+train,lookup,Che valore assume premi Vita 2024?
+train,lookup,Mi dai il valore puntuale di gestione Danni 2025?
+train,lookup,Quale importo viene riportato per combined ratio 2025?
+train,lookup,Che valore assume conto economico a fine 2025?
+train,lookup,Qual è la cifra riportata per azioni e partecipazioni a fine 2025?
+train,lookup,Vorrei sapere il valore di combined ratio 2025.
+train,lookup,Qual è la cifra riportata per stato patrimoniale 2025?
+train,lookup,Che importo è associato a SCR 2025?
+train,lookup,Dimmi il valore indicato per rendiconto finanziario 2024.
+train,lookup,A quanto ammonta passivo 2024?
+train,lookup,Riporta il dato di assemblea nell'esercizio 2025.
+train,lookup,Vorrei sapere il valore di gestione Danni 2024.
+train,lookup,Quale importo viene riportato per flussi dell'attività di finanziamento a fine 2025?
+train,lookup,Dimmi il valore indicato per azioni e partecipazioni 2025.
+train,lookup,Quanto risulta relazione del Collegio Sindacale 2025?
+train,lookup,Quanto risulta relazione della società di revisione nell'esercizio 2025?
+train,lookup,Indica l'importo di risultato dell'esercizio 2024.
+train,lookup,Quanto risulta premi Danni a fine 2025?
+train,lookup,Che valore assume onere lordo dei sinistri nell'esercizio 2025?
+train,lookup,Vorrei sapere il valore di sinistri 2025.
+train,lookup,A quanto ammonta riserve tecniche 2025?
+train,lookup,Vorrei sapere il valore di loss ratio a fine 2025.
+train,lookup,Che valore assume destinazione dell'utile nell'esercizio 2025?
+train,lookup,Mi serve il dato relativo a flussi dell'attività di investimento 2025.
+train,lookup,Vorrei sapere il valore di passivo a fine 2025.
+train,lookup,A quanto ammonta imposte nell'esercizio 2025?
+train,lookup,A quanto ammonta onere lordo dei sinistri nell'esercizio 2025?
+train,lookup,Quale importo viene riportato per flussi dell'attività di investimento nell'esercizio 2025?
+train,lookup,Che valore assume conto economico nell'esercizio 2025?
+train,lookup,Dimmi il valore indicato per stato patrimoniale a fine 2025.
+train,lookup,Quale importo viene riportato per investimenti immobiliari nell'esercizio 2025?
+train,lookup,Qual è la cifra riportata per flussi dell'attività di finanziamento a fine 2025?
+train,lookup,Che importo è associato a azioni e partecipazioni nell'esercizio 2025?
+train,lookup,Mi serve il dato relativo a loss ratio nell'esercizio 2025.
+train,lookup,Riporta il dato di gestione Danni 2025.
+train,lookup,Mi serve il dato relativo a SCR 2024.
+train,lookup,Che valore assume SCR 2024?
+train,lookup,Quale importo viene riportato per crediti 2025?
+train,lookup,Mi serve il dato relativo a risultato dell'esercizio nell'esercizio 2025.
+train,lookup,Dimmi il valore indicato per gestione Vita 2024.
+train,lookup,Mi dai il valore puntuale di conto economico 2024?
+train,lookup,A quanto ammonta investimenti 2025?
+train,lookup,Dimmi il valore indicato per investimenti a fine 2025.
+train,lookup,Quanto vale relazione della società di revisione 2025?
+train,lookup,Mi dai il valore puntuale di riassicurazione 2024?
+train,lookup,Vorrei sapere il valore di attivo a fine 2025.
+train,lookup,Indica l'importo di rendiconto finanziario nell'esercizio 2025.
+train,lookup,Qual è la cifra riportata per relazione sulla gestione nell'esercizio 2025?
+train,lookup,Quanto vale investimenti immobiliari a fine 2025?
+train,lookup,Che valore assume distribuzione all'Azionista Unico nell'esercizio 2025?
+train,lookup,Dimmi il valore indicato per risultato dell'esercizio a fine 2025.
+train,lookup,Che importo è associato a flussi dell'attività di investimento 2024?
+train,lookup,A quanto ammonta loss ratio 2025?
+train,lookup,Riporta il dato di premi Vita a fine 2025.
+train,lookup,Mi serve il dato relativo a premi Danni nell'esercizio 2025.
+train,lookup,Riporta il dato di imposte nell'esercizio 2025.
+train,lookup,Indica l'importo di distribuzione all'Azionista Unico 2025.
+train,lookup,Qual è la cifra riportata per riassicurazione 2024?
+train,lookup,Qual è il valore di utile netto a fine 2025?
+train,lookup,Quale importo viene riportato per combined ratio a fine 2025?
+train,lookup,A quanto ammonta utile netto a fine 2025?
+train,lookup,Che importo è associato a patrimonio netto a fine 2025?
+train,lookup,Quanto vale crediti 2024?
+train,lookup,Qual è il valore di attivo 2024?
+train,lookup,Qual è la cifra riportata per crediti 2025?
+train,lookup,Qual è il valore di onere lordo dei sinistri 2024?
+train,lookup,Quale importo viene riportato per fondi pensione 2025?
+train,lookup,Che valore assume attivo 2024?
+train,lookup,Mi serve il dato relativo a loss ratio 2025.
+train,lookup,Che valore assume riserve matematiche 2024?
+train,lookup,Dimmi il valore indicato per riserva sinistri nell'esercizio 2025.
+train,lookup,Mi dai il valore puntuale di relazione sulla gestione 2024?
+train,lookup,Qual è il valore di riserve matematiche nell'esercizio 2025?
+train,lookup,Indica l'importo di stato patrimoniale 2024.
+train,lookup,Quanto risulta riserva premi a fine 2025?
+train,lookup,Mi serve il dato relativo a fondi pensione 2024.
+train,lookup,Quanto vale gestione Vita 2024?
+train,lookup,Mi serve il dato relativo a expense ratio 2025.
+train,lookup,Mi serve il dato relativo a debiti 2025.
+train,lookup,Vorrei sapere il valore di debiti nell'esercizio 2025.
+validation,lookup,Vorrei conoscere l'ammontare di risultato dell'esercizio 2024.
+validation,lookup,Quanto è pari expense ratio 2024?
+validation,lookup,"Nel documento, che valore viene indicato per relazione sulla gestione 2025?"
+validation,lookup,Che cifra compare per riserva sinistri 2025?
+validation,lookup,Quanto è pari premi lordi contabilizzati nell'esercizio 2025?
+validation,lookup,Mi interessa il dato puntuale su investimenti 2024.
+validation,lookup,Che cifra compare per riserve tecniche nell'esercizio 2025?
+validation,lookup,Mi interessa il dato puntuale su debiti 2024.
+validation,lookup,Recuperami il valore relativo a risultato della gestione industriale nell'esercizio 2025.
+validation,lookup,Quanto è pari gestione Vita nell'esercizio 2025?
+validation,lookup,Recuperami il valore relativo a conto economico nell'esercizio 2025.
+validation,lookup,"Nel documento, che valore viene indicato per gestione Danni nell'esercizio 2025?"
+validation,lookup,Quale dato numerico è riportato per utile netto 2024?
+validation,lookup,"Nel documento, che valore viene indicato per onere lordo dei sinistri 2024?"
+validation,lookup,Mi interessa il dato puntuale su utile netto a fine 2025.
+validation,lookup,Vorrei conoscere l'ammontare di MCR a fine 2025.
+validation,lookup,Mi interessa il dato puntuale su premi lordi contabilizzati nell'esercizio 2025.
+validation,lookup,"Nel documento, che valore viene indicato per conto economico 2025?"
+validation,lookup,Vorrei conoscere l'ammontare di patrimonio netto nell'esercizio 2025.
+validation,lookup,Mi interessa il dato puntuale su flussi dell'attività di finanziamento 2025.
+validation,lookup,Vorrei conoscere l'ammontare di rendiconto finanziario nell'esercizio 2025.
+validation,lookup,Vorrei conoscere l'ammontare di combined ratio 2025.
+validation,lookup,Quale dato numerico è riportato per assemblea 2025?
+validation,lookup,Dammi l'importo esatto di relazione del Collegio Sindacale a fine 2025.
+validation,lookup,Quanto è pari relazione del Collegio Sindacale nell'esercizio 2025?
+validation,lookup,Dammi l'importo esatto di assemblea a fine 2025.
+validation,lookup,Quanto è pari destinazione dell'utile 2024?
+validation,lookup,Quanto è pari rendiconto finanziario a fine 2025?
+validation,lookup,Quanto è pari fondi pensione nell'esercizio 2025?
+validation,lookup,Quale dato numerico è riportato per premi lordi contabilizzati a fine 2025?
+validation,lookup,Dammi l'importo esatto di flussi dell'attività di finanziamento 2025.
+validation,lookup,"Nel documento, che valore viene indicato per relazione del Collegio Sindacale nell'esercizio 2025?"
+validation,lookup,Recuperami il valore relativo a gestione Danni nell'esercizio 2025.
+validation,lookup,Recuperami il valore relativo a distribuzione all'Azionista Unico a fine 2025.
+validation,lookup,Che cifra compare per riserva sinistri 2024?
+validation,lookup,Mi interessa il dato puntuale su stato patrimoniale a fine 2025.
+validation,lookup,Quale dato numerico è riportato per relazione della società di revisione 2025?
+validation,lookup,Recuperami il valore relativo a utile netto nell'esercizio 2025.
+validation,lookup,"Nel documento, che valore viene indicato per flussi dell'attività di investimento nell'esercizio 2025?"
+validation,lookup,Vorrei conoscere l'ammontare di obbligazioni a fine 2025.
+test,lookup,Sai dirmi a quanto risulta solvibilità nell'esercizio 2025?
+test,lookup,Estrarre il valore di combined ratio 2024.
+test,lookup,Dimmi a quanto corrisponde destinazione dell'utile 2024.
+test,lookup,Qual è l'ammontare riportato relativamente a risultato della gestione industriale nell'esercizio 2025?
+test,lookup,Mi serve la cifra esatta di gestione Danni 2025.
+test,lookup,Mi serve la cifra esatta di azioni e partecipazioni 2025.
+test,lookup,Mi serve la cifra esatta di destinazione dell'utile a fine 2025.
+test,lookup,Quanto viene contabilizzato per riassicurazione nell'esercizio 2025?
+test,lookup,Quanto viene contabilizzato per premi lordi contabilizzati 2025?
+test,lookup,Che numero viene indicato per solvibilità 2024?
+test,lookup,Che numero viene indicato per imposte a fine 2025?
+test,lookup,Estrarre il valore di MCR 2025.
+test,lookup,Quale valore specifico riporta il bilancio per SCR nell'esercizio 2025?
+test,lookup,Sai dirmi a quanto risulta gestione Vita a fine 2025?
+test,lookup,Estrarre il valore di stato patrimoniale 2025.
+test,lookup,Quanto viene contabilizzato per attivo nell'esercizio 2025?
+test,lookup,Mi serve la cifra esatta di premi Vita 2024.
+test,lookup,Quale valore specifico riporta il bilancio per combined ratio a fine 2025?
+test,lookup,Quanto viene contabilizzato per relazione del Collegio Sindacale 2025?
+test,lookup,Estrarre il valore di flussi dell'attività di investimento a fine 2025.
+test,lookup,Quale cifra devo considerare per azioni e partecipazioni 2025?
+test,lookup,Che numero viene indicato per fondi pensione a fine 2025?
+test,lookup,Che numero viene indicato per riserva premi 2025?
+test,lookup,Che numero viene indicato per gestione Danni 2024?
+test,lookup,Mi serve la cifra esatta di patrimonio netto nell'esercizio 2025.
+test,lookup,Qual è il dato preciso relativo a debiti 2024?
+test,lookup,Qual è l'ammontare riportato relativamente a rendiconto finanziario 2024?
+test,lookup,Qual è l'ammontare riportato relativamente a destinazione dell'utile a fine 2025?
+test,lookup,Che numero viene indicato per attivo nell'esercizio 2025?
+test,lookup,Qual è il dato preciso relativo a flussi dell'attività di finanziamento 2024?
+test,lookup,Dimmi a quanto corrisponde SCR 2024.
+test,lookup,Sai dirmi a quanto risulta relazione sulla gestione a fine 2025?
+test,lookup,Quale cifra devo considerare per MCR 2024?
+test,lookup,Che numero viene indicato per relazione del Collegio Sindacale 2024?
+test,lookup,Sai dirmi a quanto risulta attivo a fine 2025?
+test,lookup,Qual è il dato preciso relativo a attivo 2024?
+test,lookup,Quale valore specifico riporta il bilancio per assemblea 2025?
+test,lookup,Quanto viene contabilizzato per patrimonio netto 2025?
+test,lookup,Dimmi a quanto corrisponde riserva premi 2025.
+test,lookup,Estrarre il valore di riassicurazione nell'esercizio 2025.
+test,lookup,Che numero viene indicato per investimenti immobiliari nell'esercizio 2025?
+test,lookup,Qual è l'ammontare riportato relativamente a relazione della società di revisione nell'esercizio 2025?
+test,lookup,Quale valore specifico riporta il bilancio per assemblea a fine 2025?
+test,lookup,Qual è l'ammontare riportato relativamente a flussi di cassa 2024?
+test,lookup,Qual è l'ammontare riportato relativamente a combined ratio a fine 2025?
+test,lookup,Mi serve la cifra esatta di relazione del Collegio Sindacale nell'esercizio 2025.
+test,lookup,Quale cifra devo considerare per risultato dell'esercizio nell'esercizio 2025?
+test,lookup,Quanto viene contabilizzato per loss ratio nell'esercizio 2025?
+test,lookup,Qual è l'ammontare riportato relativamente a obbligazioni a fine 2025?
+test,lookup,Sai dirmi a quanto risulta relazione del Collegio Sindacale a fine 2025?
+train,explanation,Cosa ha inciso su crediti 2025?
+train,explanation,Da cosa dipende la variazione di destinazione dell'utile 2025?
+train,explanation,Cosa ha determinato il risultato di risultato della gestione finanziaria 2025?
+train,explanation,Che cosa spiega l'evoluzione di conto economico 2025?
+train,explanation,Quali fattori hanno influenzato premi lordi contabilizzati a fine 2025?
+train,explanation,Quali cause spiegano sinistri a fine 2025?
+train,explanation,Spiega le ragioni dell'andamento di imposte a fine 2025.
+train,explanation,Quali fattori hanno influenzato passivo 2025?
+train,explanation,Cosa ha determinato il risultato di investimenti immobiliari 2025?
+train,explanation,Cosa ha determinato il risultato di riassicurazione 2024?
+train,explanation,Quali sono le determinanti di patrimonio netto 2024?
+train,explanation,Perché è variato premi lordi contabilizzati nell'esercizio 2025?
+train,explanation,Illustra i motivi alla base di SCR a fine 2025.
+train,explanation,Cosa ha inciso su risultato dell'esercizio 2024?
+train,explanation,Come viene spiegato l'andamento di relazione della società di revisione 2025?
+train,explanation,Cosa ha inciso su obbligazioni 2025?
+train,explanation,Perché è variato relazione del Collegio Sindacale 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di loss ratio 2024?
+train,explanation,Come mai combined ratio è cambiato 2025?
+train,explanation,Da quali elementi è stato influenzato patrimonio netto nell'esercizio 2025?
+train,explanation,Illustra i motivi alla base di sinistri a fine 2025.
+train,explanation,Illustra i motivi alla base di risultato dell'esercizio nell'esercizio 2025.
+train,explanation,Che cosa spiega l'evoluzione di conto economico a fine 2025?
+train,explanation,Cosa ha determinato il risultato di MCR 2025?
+train,explanation,Quali cause spiegano flussi di cassa 2025?
+train,explanation,Come mai debiti è cambiato 2024?
+train,explanation,Cosa ha inciso su riserve matematiche nell'esercizio 2025?
+train,explanation,Quali cause spiegano relazione sulla gestione 2025?
+train,explanation,Da cosa dipende la variazione di relazione della società di revisione a fine 2025?
+train,explanation,Vorrei capire le cause della variazione di conto economico 2024.
+train,explanation,Come mai riassicurazione è cambiato 2024?
+train,explanation,Perché è variato premi Vita nell'esercizio 2025?
+train,explanation,Che cosa spiega l'evoluzione di riassicurazione nell'esercizio 2025?
+train,explanation,Perché è variato sinistri 2024?
+train,explanation,Illustra i motivi alla base di assemblea 2025.
+train,explanation,Come mai stato patrimoniale è cambiato a fine 2025?
+train,explanation,Come viene spiegato l'andamento di MCR nell'esercizio 2025?
+train,explanation,Come mai combined ratio è cambiato nell'esercizio 2025?
+train,explanation,Illustra i motivi alla base di distribuzione all'Azionista Unico nell'esercizio 2025.
+train,explanation,Cosa ha inciso su combined ratio 2024?
+train,explanation,Spiega le ragioni dell'andamento di solvibilità a fine 2025.
+train,explanation,Quali fattori hanno influenzato attivo a fine 2025?
+train,explanation,Cosa ha determinato il risultato di riserve matematiche a fine 2025?
+train,explanation,Perché è variato relazione del Collegio Sindacale nell'esercizio 2025?
+train,explanation,Quali sono le determinanti di premi Danni a fine 2025?
+train,explanation,Vorrei capire le cause della variazione di riserve matematiche 2025.
+train,explanation,Quali elementi hanno portato a questo andamento di relazione sulla gestione a fine 2025?
+train,explanation,Quali sono le determinanti di imposte a fine 2025?
+train,explanation,Illustra i motivi alla base di relazione del Collegio Sindacale 2024.
+train,explanation,Quali cause spiegano relazione sulla gestione 2024?
+train,explanation,Cosa ha determinato il risultato di rendiconto finanziario a fine 2025?
+train,explanation,Come mai riassicurazione è cambiato a fine 2025?
+train,explanation,Che cosa spiega l'evoluzione di loss ratio 2024?
+train,explanation,Cosa ha inciso su gestione Danni 2024?
+train,explanation,Cosa ha inciso su stato patrimoniale 2025?
+train,explanation,Quali sono le determinanti di riserve tecniche a fine 2025?
+train,explanation,Come viene spiegato l'andamento di destinazione dell'utile 2024?
+train,explanation,Spiega le ragioni dell'andamento di premi lordi contabilizzati 2024.
+train,explanation,Quali sono le determinanti di investimenti 2025?
+train,explanation,Perché è variato combined ratio a fine 2025?
+train,explanation,Da cosa dipende la variazione di premi lordi contabilizzati nell'esercizio 2025?
+train,explanation,Spiega le ragioni dell'andamento di MCR nell'esercizio 2025.
+train,explanation,Da cosa dipende la variazione di utile netto 2025?
+train,explanation,Perché è variato stato patrimoniale 2025?
+train,explanation,Quali sono le determinanti di attivo a fine 2025?
+train,explanation,Vorrei capire le cause della variazione di stato patrimoniale a fine 2025.
+train,explanation,Come viene spiegato l'andamento di riassicurazione 2025?
+train,explanation,Da quali elementi è stato influenzato destinazione dell'utile nell'esercizio 2025?
+train,explanation,Spiega le ragioni dell'andamento di obbligazioni 2025.
+train,explanation,Che cosa spiega l'evoluzione di riserva sinistri 2025?
+train,explanation,Da quali elementi è stato influenzato assemblea 2024?
+train,explanation,Spiega le ragioni dell'andamento di destinazione dell'utile nell'esercizio 2025.
+train,explanation,Come mai riserve matematiche è cambiato 2024?
+train,explanation,Vorrei capire le cause della variazione di stato patrimoniale 2024.
+train,explanation,Quali elementi hanno portato a questo andamento di riserve matematiche nell'esercizio 2025?
+train,explanation,Quali sono le determinanti di assemblea 2024?
+train,explanation,Da quali elementi è stato influenzato relazione della società di revisione nell'esercizio 2025?
+train,explanation,Quali fattori hanno influenzato loss ratio 2025?
+train,explanation,Perché è variato imposte nell'esercizio 2025?
+train,explanation,Cosa ha inciso su flussi di cassa 2024?
+train,explanation,Vorrei capire le cause della variazione di onere lordo dei sinistri 2024.
+train,explanation,Perché è variato combined ratio 2025?
+train,explanation,Quali fattori hanno influenzato assemblea 2025?
+train,explanation,Cosa ha inciso su relazione del Collegio Sindacale a fine 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di loss ratio a fine 2025?
+train,explanation,Cosa ha determinato il risultato di patrimonio netto nell'esercizio 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di assemblea 2024?
+train,explanation,Come viene spiegato l'andamento di riserve matematiche a fine 2025?
+train,explanation,Cosa ha inciso su premi Vita 2025?
+train,explanation,Illustra i motivi alla base di stato patrimoniale nell'esercizio 2025.
+train,explanation,Quali sono le determinanti di flussi di cassa 2025?
+train,explanation,Quali sono le determinanti di conto economico 2024?
+train,explanation,Quali cause spiegano riassicurazione 2025?
+train,explanation,Da quali elementi è stato influenzato premi lordi contabilizzati 2024?
+train,explanation,Illustra i motivi alla base di assemblea nell'esercizio 2025.
+train,explanation,Perché è variato flussi dell'attività di investimento a fine 2025?
+train,explanation,Cosa ha determinato il risultato di passivo nell'esercizio 2025?
+train,explanation,Da quali elementi è stato influenzato SCR 2025?
+train,explanation,Cosa ha inciso su imposte nell'esercizio 2025?
+train,explanation,Da quali elementi è stato influenzato passivo a fine 2025?
+train,explanation,Quali sono le determinanti di debiti 2025?
+train,explanation,Da quali elementi è stato influenzato crediti a fine 2025?
+train,explanation,Da quali elementi è stato influenzato crediti 2025?
+train,explanation,Vorrei capire le cause della variazione di flussi dell'attività di investimento nell'esercizio 2025.
+train,explanation,Quali elementi hanno portato a questo andamento di riserve matematiche 2025?
+train,explanation,Perché è variato solvibilità 2025?
+train,explanation,Spiega le ragioni dell'andamento di riserve tecniche nell'esercizio 2025.
+train,explanation,Come viene spiegato l'andamento di relazione sulla gestione 2024?
+train,explanation,Illustra i motivi alla base di premi Danni 2024.
+train,explanation,Come mai SCR è cambiato nell'esercizio 2025?
+train,explanation,Quali sono le determinanti di MCR 2025?
+train,explanation,Che cosa spiega l'evoluzione di gestione Danni 2025?
+train,explanation,Da quali elementi è stato influenzato riserve tecniche a fine 2025?
+train,explanation,Che cosa spiega l'evoluzione di risultato della gestione finanziaria 2024?
+train,explanation,Quali elementi hanno portato a questo andamento di stato patrimoniale 2024?
+train,explanation,Vorrei capire le cause della variazione di passivo 2025.
+train,explanation,Come mai flussi dell'attività di finanziamento è cambiato nell'esercizio 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di loss ratio nell'esercizio 2025?
+train,explanation,Come mai fondi pensione è cambiato nell'esercizio 2025?
+train,explanation,Che cosa spiega l'evoluzione di investimenti immobiliari a fine 2025?
+train,explanation,Che cosa spiega l'evoluzione di relazione della società di revisione nell'esercizio 2025?
+train,explanation,Spiega le ragioni dell'andamento di stato patrimoniale 2024.
+train,explanation,Cosa ha inciso su assemblea 2025?
+train,explanation,Illustra i motivi alla base di risultato della gestione finanziaria a fine 2025.
+train,explanation,Come viene spiegato l'andamento di premi lordi contabilizzati a fine 2025?
+train,explanation,Illustra i motivi alla base di patrimonio netto 2024.
+train,explanation,Quali cause spiegano fondi pensione nell'esercizio 2025?
+train,explanation,Quali sono le determinanti di MCR a fine 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di stato patrimoniale a fine 2025?
+train,explanation,Spiega le ragioni dell'andamento di premi Danni 2024.
+train,explanation,Spiega le ragioni dell'andamento di fondi pensione a fine 2025.
+train,explanation,Cosa ha inciso su premi lordi contabilizzati nell'esercizio 2025?
+train,explanation,Perché è variato obbligazioni 2024?
+train,explanation,Da cosa dipende la variazione di distribuzione all'Azionista Unico nell'esercizio 2025?
+train,explanation,Da cosa dipende la variazione di debiti 2024?
+train,explanation,Quali fattori hanno influenzato flussi dell'attività di finanziamento 2024?
+train,explanation,Che cosa spiega l'evoluzione di flussi dell'attività di finanziamento a fine 2025?
+train,explanation,Quali sono le determinanti di risultato della gestione finanziaria 2024?
+train,explanation,Perché è variato debiti a fine 2025?
+train,explanation,Vorrei capire le cause della variazione di premi Danni a fine 2025.
+train,explanation,Quali elementi hanno portato a questo andamento di conto economico 2025?
+train,explanation,Quali sono le determinanti di SCR 2024?
+train,explanation,Quali cause spiegano riserva sinistri 2024?
+train,explanation,Vorrei capire le cause della variazione di debiti nell'esercizio 2025.
+train,explanation,Cosa ha determinato il risultato di utile netto 2025?
+train,explanation,Spiega le ragioni dell'andamento di expense ratio 2025.
+train,explanation,Cosa ha determinato il risultato di fondi pensione 2024?
+train,explanation,Spiega le ragioni dell'andamento di expense ratio 2024.
+train,explanation,Che cosa spiega l'evoluzione di risultato dell'esercizio 2024?
+train,explanation,Quali fattori hanno influenzato onere lordo dei sinistri nell'esercizio 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di expense ratio a fine 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di loss ratio 2025?
+train,explanation,Come viene spiegato l'andamento di rendiconto finanziario 2025?
+train,explanation,Cosa ha determinato il risultato di sinistri 2024?
+train,explanation,Cosa ha determinato il risultato di distribuzione all'Azionista Unico nell'esercizio 2025?
+train,explanation,Quali fattori hanno influenzato utile netto nell'esercizio 2025?
+train,explanation,Quali sono le determinanti di risultato dell'esercizio a fine 2025?
+train,explanation,Da quali elementi è stato influenzato flussi dell'attività di investimento a fine 2025?
+train,explanation,Quali fattori hanno influenzato relazione sulla gestione 2024?
+train,explanation,Spiega le ragioni dell'andamento di SCR a fine 2025.
+train,explanation,Spiega le ragioni dell'andamento di passivo 2025.
+train,explanation,Da quali elementi è stato influenzato distribuzione all'Azionista Unico 2025?
+train,explanation,Come mai stato patrimoniale è cambiato 2025?
+train,explanation,Perché è variato flussi dell'attività di finanziamento 2024?
+train,explanation,Quali elementi hanno portato a questo andamento di relazione sulla gestione 2024?
+train,explanation,Come viene spiegato l'andamento di relazione del Collegio Sindacale 2025?
+train,explanation,Quali sono le determinanti di risultato della gestione industriale a fine 2025?
+train,explanation,Cosa ha inciso su riserva sinistri 2024?
+train,explanation,Che cosa spiega l'evoluzione di expense ratio 2025?
+train,explanation,Quali cause spiegano riserve tecniche a fine 2025?
+train,explanation,Cosa ha determinato il risultato di risultato della gestione finanziaria nell'esercizio 2025?
+train,explanation,Perché è variato premi lordi contabilizzati a fine 2025?
+train,explanation,Come viene spiegato l'andamento di destinazione dell'utile a fine 2025?
+train,explanation,Quali fattori hanno influenzato rendiconto finanziario 2024?
+train,explanation,Che cosa spiega l'evoluzione di riserva premi 2024?
+train,explanation,Vorrei capire le cause della variazione di riserve tecniche nell'esercizio 2025.
+train,explanation,Da cosa dipende la variazione di riserve matematiche 2024?
+train,explanation,Illustra i motivi alla base di relazione sulla gestione 2025.
+train,explanation,Quali elementi hanno portato a questo andamento di rendiconto finanziario 2025?
+train,explanation,Cosa ha inciso su fondi pensione a fine 2025?
+train,explanation,Da cosa dipende la variazione di fondi pensione a fine 2025?
+train,explanation,Da cosa dipende la variazione di risultato della gestione finanziaria 2025?
+train,explanation,Da quali elementi è stato influenzato risultato della gestione finanziaria 2025?
+train,explanation,Quali fattori hanno influenzato flussi di cassa 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di riassicurazione nell'esercizio 2025?
+train,explanation,Spiega le ragioni dell'andamento di SCR 2025.
+train,explanation,Come viene spiegato l'andamento di gestione Danni 2025?
+train,explanation,Da cosa dipende la variazione di patrimonio netto a fine 2025?
+train,explanation,Come mai sinistri è cambiato nell'esercizio 2025?
+train,explanation,Perché è variato passivo 2024?
+train,explanation,Cosa ha inciso su riserve matematiche 2025?
+train,explanation,Che cosa spiega l'evoluzione di relazione della società di revisione 2024?
+train,explanation,Spiega le ragioni dell'andamento di investimenti nell'esercizio 2025.
+train,explanation,Cosa ha determinato il risultato di risultato dell'esercizio 2024?
+train,explanation,Spiega le ragioni dell'andamento di flussi di cassa 2024.
+train,explanation,Quali sono le determinanti di SCR a fine 2025?
+train,explanation,Cosa ha inciso su MCR 2025?
+train,explanation,Come mai flussi di cassa è cambiato a fine 2025?
+train,explanation,Come viene spiegato l'andamento di SCR 2025?
+train,explanation,Perché è variato riserva sinistri 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di gestione Danni a fine 2025?
+train,explanation,Che cosa spiega l'evoluzione di riserve tecniche 2024?
+train,explanation,Cosa ha inciso su relazione del Collegio Sindacale 2024?
+train,explanation,Spiega le ragioni dell'andamento di expense ratio nell'esercizio 2025.
+train,explanation,Da cosa dipende la variazione di riserva sinistri nell'esercizio 2025?
+train,explanation,Come mai passivo è cambiato 2025?
+train,explanation,Quali elementi hanno portato a questo andamento di risultato dell'esercizio nell'esercizio 2025?
+train,explanation,Spiega le ragioni dell'andamento di premi lordi contabilizzati nell'esercizio 2025.
+train,explanation,Da quali elementi è stato influenzato flussi dell'attività di finanziamento nell'esercizio 2025?
+train,explanation,Illustra i motivi alla base di patrimonio netto 2025.
+validation,explanation,Come si giustifica l'andamento di riassicurazione a fine 2025?
+validation,explanation,Per quale motivo investimenti ha avuto questo andamento nell'esercizio 2025?
+validation,explanation,Per quale motivo sinistri ha avuto questo andamento 2025?
+validation,explanation,Come si giustifica l'andamento di flussi dell'attività di finanziamento 2025?
+validation,explanation,Quali motivazioni emergono per premi Vita a fine 2025?
+validation,explanation,Da che cosa è stato guidato expense ratio 2025?
+validation,explanation,Per quale motivo flussi di cassa ha avuto questo andamento a fine 2025?
+validation,explanation,Per quale motivo investimenti immobiliari ha avuto questo andamento 2024?
+validation,explanation,Da che cosa è stato guidato combined ratio nell'esercizio 2025?
+validation,explanation,Qual è la spiegazione della variazione di distribuzione all'Azionista Unico a fine 2025?
+validation,explanation,Da che cosa è stato guidato investimenti nell'esercizio 2025?
+validation,explanation,Quali dinamiche spiegano gestione Vita 2025?
+validation,explanation,Quali dinamiche spiegano risultato dell'esercizio 2025?
+validation,explanation,Come si giustifica l'andamento di fondi pensione 2025?
+validation,explanation,Descrivi le cause che hanno inciso su attivo nell'esercizio 2025.
+validation,explanation,Per quale motivo obbligazioni ha avuto questo andamento 2024?
+validation,explanation,Qual è la spiegazione della variazione di rendiconto finanziario 2025?
+validation,explanation,Qual è la spiegazione della variazione di premi lordi contabilizzati 2025?
+validation,explanation,Qual è la spiegazione della variazione di crediti a fine 2025?
+validation,explanation,Qual è la spiegazione della variazione di MCR nell'esercizio 2025?
+validation,explanation,Descrivi le cause che hanno inciso su expense ratio nell'esercizio 2025.
+validation,explanation,Quali dinamiche spiegano destinazione dell'utile 2025?
+validation,explanation,Quali motivazioni emergono per riassicurazione 2025?
+validation,explanation,Qual è la spiegazione della variazione di risultato dell'esercizio 2024?
+validation,explanation,Come si giustifica l'andamento di premi lordi contabilizzati nell'esercizio 2025?
+validation,explanation,Qual è la spiegazione della variazione di obbligazioni nell'esercizio 2025?
+validation,explanation,Come si giustifica l'andamento di premi lordi contabilizzati 2024?
+validation,explanation,Per quale motivo riserva premi ha avuto questo andamento 2024?
+validation,explanation,Cosa c'è dietro il cambiamento di passivo 2024?
+validation,explanation,Da che cosa è stato guidato crediti 2024?
+validation,explanation,Qual è la spiegazione della variazione di distribuzione all'Azionista Unico nell'esercizio 2025?
+validation,explanation,Qual è la spiegazione della variazione di utile netto 2024?
+validation,explanation,Cosa c'è dietro il cambiamento di riserve tecniche nell'esercizio 2025?
+validation,explanation,Descrivi le cause che hanno inciso su combined ratio nell'esercizio 2025.
+validation,explanation,Come si giustifica l'andamento di loss ratio 2024?
+validation,explanation,Come si giustifica l'andamento di utile netto 2024?
+validation,explanation,Quali motivazioni emergono per relazione della società di revisione nell'esercizio 2025?
+validation,explanation,Quali dinamiche spiegano obbligazioni nell'esercizio 2025?
+validation,explanation,Cosa c'è dietro il cambiamento di patrimonio netto a fine 2025?
+validation,explanation,Descrivi le cause che hanno inciso su relazione sulla gestione a fine 2025.
+test,explanation,Da quali cause deriva l'andamento di loss ratio 2024?
+test,explanation,Da quali cause deriva l'andamento di loss ratio nell'esercizio 2025?
+test,explanation,Quali sono i motivi del cambiamento di riassicurazione 2024?
+test,explanation,Che cosa ha causato la variazione di riserva sinistri a fine 2025?
+test,explanation,Spiegami cosa ha inciso su riserve tecniche 2024.
+test,explanation,Quali ragioni vengono indicate per riserva sinistri nell'esercizio 2025?
+test,explanation,Che cosa ha causato la variazione di expense ratio 2025?
+test,explanation,Da quali cause deriva l'andamento di risultato dell'esercizio 2025?
+test,explanation,Quali ragioni vengono indicate per investimenti 2025?
+test,explanation,Quali ragioni vengono indicate per patrimonio netto a fine 2025?
+test,explanation,Quali driver hanno determinato combined ratio 2024?
+test,explanation,Quali sono i motivi del cambiamento di fondi pensione 2025?
+test,explanation,Cosa ha contribuito all'evoluzione di obbligazioni 2024?
+test,explanation,Da quali cause deriva l'andamento di premi Danni a fine 2025?
+test,explanation,Che cosa ha causato la variazione di onere lordo dei sinistri 2024?
+test,explanation,Come interpreta il documento l'andamento di destinazione dell'utile 2025?
+test,explanation,Cosa ha contribuito all'evoluzione di destinazione dell'utile 2025?
+test,explanation,Come interpreta il documento l'andamento di premi Vita nell'esercizio 2025?
+test,explanation,Che cosa ha causato la variazione di risultato dell'esercizio nell'esercizio 2025?
+test,explanation,Cosa ha contribuito all'evoluzione di flussi di cassa a fine 2025?
+test,explanation,Perché il dato relativo a risultato della gestione industriale è cambiato nell'esercizio 2025?
+test,explanation,Quali sono i motivi del cambiamento di risultato dell'esercizio a fine 2025?
+test,explanation,Da quali cause deriva l'andamento di destinazione dell'utile 2025?
+test,explanation,Spiegami cosa ha inciso su riserva sinistri a fine 2025.
+test,explanation,Quali fattori spiegano il risultato registrato da imposte 2024?
+test,explanation,Come interpreta il documento l'andamento di gestione Vita 2024?
+test,explanation,Quali ragioni vengono indicate per passivo a fine 2025?
+test,explanation,Quali driver hanno determinato premi Danni 2025?
+test,explanation,Quali driver hanno determinato distribuzione all'Azionista Unico 2024?
+test,explanation,Quali ragioni vengono indicate per flussi dell'attività di finanziamento nell'esercizio 2025?
+test,explanation,Quali ragioni vengono indicate per azioni e partecipazioni nell'esercizio 2025?
+test,explanation,Da quali cause deriva l'andamento di flussi dell'attività di finanziamento a fine 2025?
+test,explanation,Quali ragioni vengono indicate per stato patrimoniale 2025?
+test,explanation,Cosa ha contribuito all'evoluzione di debiti 2025?
+test,explanation,Come interpreta il documento l'andamento di riserve matematiche nell'esercizio 2025?
+test,explanation,Quali ragioni vengono indicate per imposte nell'esercizio 2025?
+test,explanation,Spiegami cosa ha inciso su MCR 2024.
+test,explanation,Come interpreta il documento l'andamento di assemblea 2025?
+test,explanation,Che cosa ha causato la variazione di premi Danni nell'esercizio 2025?
+test,explanation,Da quali cause deriva l'andamento di premi lordi contabilizzati 2025?
+test,explanation,Quali sono i motivi del cambiamento di risultato della gestione industriale 2024?
+test,explanation,Che cosa ha causato la variazione di riassicurazione 2024?
+test,explanation,Cosa ha contribuito all'evoluzione di premi Vita 2025?
+test,explanation,Perché il dato relativo a flussi dell'attività di investimento è cambiato 2024?
+test,explanation,Quali driver hanno determinato imposte 2025?
+test,explanation,Spiegami cosa ha inciso su relazione sulla gestione nell'esercizio 2025.
+test,explanation,Quali fattori spiegano il risultato registrato da relazione sulla gestione 2025?
+test,explanation,Quali driver hanno determinato riserva sinistri nell'esercizio 2025?
+test,explanation,Da quali cause deriva l'andamento di relazione del Collegio Sindacale a fine 2025?
+test,explanation,Quali sono i motivi del cambiamento di relazione della società di revisione 2025?
+train,comparison,Analizza la variazione di obbligazioni tra 2024 e 2025.
+train,comparison,Quale scostamento c'è in fondi pensione rispetto all'esercizio precedente?
+train,comparison,Quale scostamento c'è in patrimonio netto rispetto all'esercizio precedente?
+train,comparison,Analizza la variazione di solvibilità tra 2024 e 2025.
+train,comparison,Confronta l'andamento di stato patrimoniale nei due esercizi.
+train,comparison,Come è cambiato flussi dell'attività di finanziamento dal 2024 al 2025?
+train,comparison,Qual è l'evoluzione di utile netto rispetto all'anno precedente?
+train,comparison,È aumentato o diminuito combined ratio rispetto al 2024?
+train,comparison,Quale differenza emerge per gestione Vita tra 2025 e 2024?
+train,comparison,Come si confronta rendiconto finanziario 2025 con il dato 2024?
+train,comparison,Quale scostamento c'è in stato patrimoniale rispetto all'esercizio precedente?
+train,comparison,Quale differenza emerge per solvibilità tra 2025 e 2024?
+train,comparison,Come è cambiato gestione Danni dal 2024 al 2025?
+train,comparison,Confronta i valori di expense ratio nei due anni.
+train,comparison,Fammi un confronto anno su anno di utile netto.
+train,comparison,Analizza la variazione di SCR tra 2024 e 2025.
+train,comparison,Quanto varia azioni e partecipazioni tra 2024 e 2025?
+train,comparison,È aumentato o diminuito riassicurazione rispetto al 2024?
+train,comparison,Quale scostamento c'è in sinistri rispetto all'esercizio precedente?
+train,comparison,Metti a confronto flussi di cassa nel 2025 rispetto al 2024.
+train,comparison,Qual è l'evoluzione di distribuzione all'Azionista Unico rispetto all'anno precedente?
+train,comparison,Quale differenza emerge per relazione sulla gestione tra 2025 e 2024?
+train,comparison,Confronta i valori di risultato dell'esercizio nei due anni.
+train,comparison,Come è cambiato premi Danni dal 2024 al 2025?
+train,comparison,È aumentato o diminuito premi Vita rispetto al 2024?
+train,comparison,Analizza la variazione di riserve matematiche tra 2024 e 2025.
+train,comparison,Confronta i valori di premi Danni nei due anni.
+train,comparison,Confronta l'andamento di riserva sinistri nei due esercizi.
+train,comparison,Quale scostamento c'è in destinazione dell'utile rispetto all'esercizio precedente?
+train,comparison,Come si confronta debiti 2025 con il dato 2024?
+train,comparison,Fammi un confronto anno su anno di passivo.
+train,comparison,Confronta riserva sinistri tra 2025 e 2024.
+train,comparison,Metti in relazione i valori 2024 e 2025 di investimenti immobiliari.
+train,comparison,Qual è l'evoluzione di premi Vita rispetto all'anno precedente?
+train,comparison,Fammi un confronto anno su anno di stato patrimoniale.
+train,comparison,Quale differenza emerge per attivo tra 2025 e 2024?
+train,comparison,Metti in relazione i valori 2024 e 2025 di riserva premi.
+train,comparison,Quale differenza emerge per expense ratio tra 2025 e 2024?
+train,comparison,Come si confronta MCR 2025 con il dato 2024?
+train,comparison,Confronta i valori di investimenti nei due anni.
+train,comparison,Come è cambiato riserve tecniche dal 2024 al 2025?
+train,comparison,Qual è l'evoluzione di risultato della gestione finanziaria rispetto all'anno precedente?
+train,comparison,È aumentato o diminuito riserve matematiche rispetto al 2024?
+train,comparison,Qual è l'evoluzione di MCR rispetto all'anno precedente?
+train,comparison,Come si confronta loss ratio 2025 con il dato 2024?
+train,comparison,È aumentato o diminuito relazione del Collegio Sindacale rispetto al 2024?
+train,comparison,Quale differenza emerge per investimenti tra 2025 e 2024?
+train,comparison,Confronta i valori di flussi dell'attività di investimento nei due anni.
+train,comparison,Quanto varia debiti tra 2024 e 2025?
+train,comparison,Metti a confronto assemblea nel 2025 rispetto al 2024.
+train,comparison,È aumentato o diminuito risultato dell'esercizio rispetto al 2024?
+train,comparison,Fammi un confronto anno su anno di SCR.
+train,comparison,Confronta i valori di riserve matematiche nei due anni.
+train,comparison,Confronta l'andamento di destinazione dell'utile nei due esercizi.
+train,comparison,Qual è la differenza di onere lordo dei sinistri tra i due esercizi?
+train,comparison,Quale scostamento c'è in assemblea rispetto all'esercizio precedente?
+train,comparison,Metti in relazione i valori 2024 e 2025 di combined ratio.
+train,comparison,Analizza la variazione di relazione della società di revisione tra 2024 e 2025.
+train,comparison,Come si confronta investimenti immobiliari 2025 con il dato 2024?
+train,comparison,Metti in relazione i valori 2024 e 2025 di SCR.
+train,comparison,Qual è la differenza di riserve matematiche tra i due esercizi?
+train,comparison,Analizza la variazione di premi Vita tra 2024 e 2025.
+train,comparison,Quale scostamento c'è in obbligazioni rispetto all'esercizio precedente?
+train,comparison,Qual è l'evoluzione di solvibilità rispetto all'anno precedente?
+train,comparison,Confronta utile netto tra 2025 e 2024.
+train,comparison,Quale differenza emerge per debiti tra 2025 e 2024?
+train,comparison,Come è cambiato riserva sinistri dal 2024 al 2025?
+train,comparison,Quanto varia relazione della società di revisione tra 2024 e 2025?
+train,comparison,Fammi un confronto anno su anno di relazione della società di revisione.
+train,comparison,Come è cambiato investimenti dal 2024 al 2025?
+train,comparison,Analizza la variazione di fondi pensione tra 2024 e 2025.
+train,comparison,Come è cambiato expense ratio dal 2024 al 2025?
+train,comparison,Fammi un confronto anno su anno di MCR.
+train,comparison,Confronta i valori di fondi pensione nei due anni.
+train,comparison,È aumentato o diminuito destinazione dell'utile rispetto al 2024?
+train,comparison,Come si confronta passivo 2025 con il dato 2024?
+train,comparison,Quale differenza emerge per flussi dell'attività di investimento tra 2025 e 2024?
+train,comparison,Analizza la variazione di gestione Danni tra 2024 e 2025.
+train,comparison,Metti a confronto riserva premi nel 2025 rispetto al 2024.
+train,comparison,Fammi un confronto anno su anno di sinistri.
+train,comparison,È aumentato o diminuito premi Danni rispetto al 2024?
+train,comparison,Fammi un confronto anno su anno di riserve tecniche.
+train,comparison,Confronta l'andamento di attivo nei due esercizi.
+train,comparison,Analizza la variazione di premi Danni tra 2024 e 2025.
+train,comparison,Fammi un confronto anno su anno di rendiconto finanziario.
+train,comparison,Quanto varia relazione del Collegio Sindacale tra 2024 e 2025?
+train,comparison,Confronta l'andamento di flussi dell'attività di finanziamento nei due esercizi.
+train,comparison,Confronta i valori di imposte nei due anni.
+train,comparison,Fammi un confronto anno su anno di riserve matematiche.
+train,comparison,Qual è l'evoluzione di patrimonio netto rispetto all'anno precedente?
+train,comparison,Come è cambiato risultato della gestione industriale dal 2024 al 2025?
+train,comparison,Confronta i valori di passivo nei due anni.
+train,comparison,Fammi un confronto anno su anno di investimenti.
+train,comparison,Confronta rendiconto finanziario tra 2025 e 2024.
+train,comparison,Quanto varia premi Danni tra 2024 e 2025?
+train,comparison,Qual è la differenza di investimenti immobiliari tra i due esercizi?
+train,comparison,Confronta l'andamento di relazione della società di revisione nei due esercizi.
+train,comparison,Qual è l'evoluzione di destinazione dell'utile rispetto all'anno precedente?
+train,comparison,Analizza la variazione di investimenti tra 2024 e 2025.
+train,comparison,Confronta combined ratio tra 2025 e 2024.
+train,comparison,Come si confronta conto economico 2025 con il dato 2024?
+train,comparison,Metti a confronto passivo nel 2025 rispetto al 2024.
+train,comparison,Come si confronta combined ratio 2025 con il dato 2024?
+train,comparison,È aumentato o diminuito investimenti rispetto al 2024?
+train,comparison,Metti in relazione i valori 2024 e 2025 di relazione del Collegio Sindacale.
+train,comparison,Quale differenza emerge per risultato della gestione finanziaria tra 2025 e 2024?
+train,comparison,Analizza la variazione di azioni e partecipazioni tra 2024 e 2025.
+train,comparison,Metti a confronto imposte nel 2025 rispetto al 2024.
+train,comparison,Qual è la differenza di risultato dell'esercizio tra i due esercizi?
+train,comparison,Confronta relazione della società di revisione tra 2025 e 2024.
+train,comparison,È aumentato o diminuito debiti rispetto al 2024?
+train,comparison,Come si confronta SCR 2025 con il dato 2024?
+train,comparison,Quanto varia attivo tra 2024 e 2025?
+train,comparison,Qual è la differenza di riassicurazione tra i due esercizi?
+train,comparison,Quale scostamento c'è in risultato della gestione finanziaria rispetto all'esercizio precedente?
+train,comparison,Confronta i valori di SCR nei due anni.
+train,comparison,Quanto varia destinazione dell'utile tra 2024 e 2025?
+train,comparison,È aumentato o diminuito obbligazioni rispetto al 2024?
+train,comparison,Confronta debiti tra 2025 e 2024.
+train,comparison,Confronta solvibilità tra 2025 e 2024.
+train,comparison,Qual è la differenza di relazione della società di revisione tra i due esercizi?
+train,comparison,Confronta i valori di MCR nei due anni.
+train,comparison,Qual è la differenza di fondi pensione tra i due esercizi?
+train,comparison,Quanto varia riserve matematiche tra 2024 e 2025?
+train,comparison,Metti a confronto distribuzione all'Azionista Unico nel 2025 rispetto al 2024.
+train,comparison,Qual è la differenza di azioni e partecipazioni tra i due esercizi?
+train,comparison,Quale differenza emerge per stato patrimoniale tra 2025 e 2024?
+train,comparison,Confronta l'andamento di gestione Vita nei due esercizi.
+train,comparison,Come si confronta riserve matematiche 2025 con il dato 2024?
+train,comparison,Quale differenza emerge per passivo tra 2025 e 2024?
+train,comparison,Metti in relazione i valori 2024 e 2025 di premi Vita.
+train,comparison,Quale differenza emerge per obbligazioni tra 2025 e 2024?
+train,comparison,Qual è l'evoluzione di sinistri rispetto all'anno precedente?
+train,comparison,Qual è la differenza di riserva sinistri tra i due esercizi?
+train,comparison,Fammi un confronto anno su anno di loss ratio.
+train,comparison,Metti a confronto gestione Danni nel 2025 rispetto al 2024.
+train,comparison,È aumentato o diminuito stato patrimoniale rispetto al 2024?
+train,comparison,Qual è l'evoluzione di expense ratio rispetto all'anno precedente?
+train,comparison,Fammi un confronto anno su anno di risultato della gestione finanziaria.
+train,comparison,Metti a confronto destinazione dell'utile nel 2025 rispetto al 2024.
+train,comparison,Metti in relazione i valori 2024 e 2025 di flussi di cassa.
+train,comparison,È aumentato o diminuito gestione Danni rispetto al 2024?
+train,comparison,Metti in relazione i valori 2024 e 2025 di obbligazioni.
+train,comparison,Confronta l'andamento di rendiconto finanziario nei due esercizi.
+train,comparison,Confronta attivo tra 2025 e 2024.
+train,comparison,È aumentato o diminuito riserva sinistri rispetto al 2024?
+train,comparison,Analizza la variazione di riserva premi tra 2024 e 2025.
+train,comparison,È aumentato o diminuito solvibilità rispetto al 2024?
+train,comparison,Confronta l'andamento di azioni e partecipazioni nei due esercizi.
+train,comparison,Come è cambiato MCR dal 2024 al 2025?
+train,comparison,Quale scostamento c'è in distribuzione all'Azionista Unico rispetto all'esercizio precedente?
+train,comparison,Quale differenza emerge per risultato dell'esercizio tra 2025 e 2024?
+train,comparison,Quale differenza emerge per premi Vita tra 2025 e 2024?
+train,comparison,Quale scostamento c'è in gestione Danni rispetto all'esercizio precedente?
+train,comparison,Fammi un confronto anno su anno di flussi dell'attività di finanziamento.
+train,comparison,Qual è la differenza di combined ratio tra i due esercizi?
+train,comparison,Analizza la variazione di rendiconto finanziario tra 2024 e 2025.
+train,comparison,Come è cambiato risultato dell'esercizio dal 2024 al 2025?
+train,comparison,Quanto varia combined ratio tra 2024 e 2025?
+train,comparison,Analizza la variazione di flussi dell'attività di investimento tra 2024 e 2025.
+train,comparison,Metti a confronto conto economico nel 2025 rispetto al 2024.
+train,comparison,Metti a confronto risultato dell'esercizio nel 2025 rispetto al 2024.
+train,comparison,Quale differenza emerge per gestione Danni tra 2025 e 2024?
+train,comparison,Qual è la differenza di attivo tra i due esercizi?
+train,comparison,Come è cambiato riassicurazione dal 2024 al 2025?
+train,comparison,Metti in relazione i valori 2024 e 2025 di solvibilità.
+train,comparison,Quale differenza emerge per SCR tra 2025 e 2024?
+train,comparison,Quale differenza emerge per destinazione dell'utile tra 2025 e 2024?
+train,comparison,Confronta l'andamento di premi Vita nei due esercizi.
+train,comparison,Confronta i valori di solvibilità nei due anni.
+train,comparison,Qual è l'evoluzione di flussi dell'attività di investimento rispetto all'anno precedente?
+train,comparison,Metti in relazione i valori 2024 e 2025 di sinistri.
+train,comparison,Fammi un confronto anno su anno di relazione sulla gestione.
+train,comparison,Analizza la variazione di utile netto tra 2024 e 2025.
+train,comparison,Come è cambiato attivo dal 2024 al 2025?
+train,comparison,Confronta stato patrimoniale tra 2025 e 2024.
+train,comparison,Confronta i valori di rendiconto finanziario nei due anni.
+train,comparison,Quale differenza emerge per imposte tra 2025 e 2024?
+train,comparison,Metti a confronto riserve matematiche nel 2025 rispetto al 2024.
+train,comparison,Metti a confronto riassicurazione nel 2025 rispetto al 2024.
+train,comparison,Come è cambiato risultato della gestione finanziaria dal 2024 al 2025?
+train,comparison,Analizza la variazione di combined ratio tra 2024 e 2025.
+train,comparison,Metti a confronto attivo nel 2025 rispetto al 2024.
+train,comparison,Confronta i valori di combined ratio nei due anni.
+train,comparison,Come si confronta patrimonio netto 2025 con il dato 2024?
+train,comparison,Analizza la variazione di flussi di cassa tra 2024 e 2025.
+train,comparison,Confronta l'andamento di debiti nei due esercizi.
+train,comparison,Quale differenza emerge per flussi dell'attività di finanziamento tra 2025 e 2024?
+train,comparison,Qual è la differenza di relazione del Collegio Sindacale tra i due esercizi?
+train,comparison,Metti in relazione i valori 2024 e 2025 di imposte.
+train,comparison,Quanto varia investimenti immobiliari tra 2024 e 2025?
+train,comparison,Metti in relazione i valori 2024 e 2025 di relazione della società di revisione.
+train,comparison,Confronta l'andamento di crediti nei due esercizi.
+train,comparison,Confronta i valori di riserve tecniche nei due anni.
+train,comparison,Confronta l'andamento di investimenti nei due esercizi.
+train,comparison,Qual è la differenza di destinazione dell'utile tra i due esercizi?
+train,comparison,Fammi un confronto anno su anno di solvibilità.
+train,comparison,Analizza la variazione di relazione sulla gestione tra 2024 e 2025.
+train,comparison,Analizza la variazione di riserve tecniche tra 2024 e 2025.
+train,comparison,Confronta i valori di assemblea nei due anni.
+train,comparison,Quale scostamento c'è in attivo rispetto all'esercizio precedente?
+train,comparison,Fammi un confronto anno su anno di gestione Danni.
+train,comparison,È aumentato o diminuito conto economico rispetto al 2024?
+train,comparison,Qual è l'evoluzione di rendiconto finanziario rispetto all'anno precedente?
+train,comparison,Quanto varia fondi pensione tra 2024 e 2025?
+train,comparison,Confronta l'andamento di fondi pensione nei due esercizi.
+train,comparison,Qual è l'evoluzione di SCR rispetto all'anno precedente?
+train,comparison,Metti in relazione i valori 2024 e 2025 di riassicurazione.
+train,comparison,Confronta crediti tra 2025 e 2024.
+train,comparison,Confronta SCR tra 2025 e 2024.
+validation,comparison,Come differisce destinazione dell'utile nel 2025 rispetto all'anno prima?
+validation,comparison,Come differisce premi Danni nel 2025 rispetto all'anno prima?
+validation,comparison,Che scarto c'è tra il valore 2025 e quello 2024 di fondi pensione?
+validation,comparison,Confrontami investimenti immobiliari sui due periodi.
+validation,comparison,Mostra il confronto temporale di flussi di cassa.
+validation,comparison,Come differisce risultato della gestione industriale nel 2025 rispetto all'anno prima?
+validation,comparison,Confrontami azioni e partecipazioni sui due periodi.
+validation,comparison,Confrontami passivo sui due periodi.
+validation,comparison,Paragona flussi dell'attività di investimento tra esercizio corrente e precedente.
+validation,comparison,Quali differenze si osservano in sinistri tra 2024 e 2025?
+validation,comparison,Qual è la variazione anno su anno di relazione della società di revisione?
+validation,comparison,Come differisce loss ratio nel 2025 rispetto all'anno prima?
+validation,comparison,Paragona sinistri tra esercizio corrente e precedente.
+validation,comparison,Quali differenze si osservano in riserve matematiche tra 2024 e 2025?
+validation,comparison,Confrontami relazione del Collegio Sindacale sui due periodi.
+validation,comparison,Quanto è cambiato risultato della gestione industriale rispetto al precedente esercizio?
+validation,comparison,Che scarto c'è tra il valore 2025 e quello 2024 di flussi di cassa?
+validation,comparison,Mostra il confronto temporale di investimenti.
+validation,comparison,Quali differenze si osservano in attivo tra 2024 e 2025?
+validation,comparison,Paragona riserve tecniche tra esercizio corrente e precedente.
+validation,comparison,Quanto è cambiato MCR rispetto al precedente esercizio?
+validation,comparison,Paragona solvibilità tra esercizio corrente e precedente.
+validation,comparison,Mostra il confronto temporale di MCR.
+validation,comparison,Qual è la variazione anno su anno di relazione del Collegio Sindacale?
+validation,comparison,Quali differenze si osservano in conto economico tra 2024 e 2025?
+validation,comparison,Quanto è cambiato investimenti immobiliari rispetto al precedente esercizio?
+validation,comparison,Confrontami gestione Vita sui due periodi.
+validation,comparison,Mostra il confronto temporale di distribuzione all'Azionista Unico.
+validation,comparison,Che scarto c'è tra il valore 2025 e quello 2024 di combined ratio?
+validation,comparison,Qual è la variazione anno su anno di relazione sulla gestione?
+validation,comparison,Mostra il confronto temporale di onere lordo dei sinistri.
+validation,comparison,Che scarto c'è tra il valore 2025 e quello 2024 di risultato della gestione finanziaria?
+validation,comparison,Quali differenze si osservano in relazione sulla gestione tra 2024 e 2025?
+validation,comparison,Paragona gestione Danni tra esercizio corrente e precedente.
+validation,comparison,Quanto è cambiato premi Danni rispetto al precedente esercizio?
+validation,comparison,Quali differenze si osservano in investimenti tra 2024 e 2025?
+validation,comparison,Che scarto c'è tra il valore 2025 e quello 2024 di premi Vita?
+validation,comparison,Quali differenze si osservano in relazione della società di revisione tra 2024 e 2025?
+validation,comparison,Paragona SCR tra esercizio corrente e precedente.
+validation,comparison,Qual è la variazione anno su anno di premi Vita?
+test,comparison,Qual è il confronto tra azioni e partecipazioni 2025 e 2024?
+test,comparison,Come si è mosso debiti da un esercizio all'altro?
+test,comparison,Come si è mosso loss ratio da un esercizio all'altro?
+test,comparison,"Rispetto al 2024, come risulta passivo nel 2025?"
+test,comparison,"Rispetto al 2024, come risulta gestione Danni nel 2025?"
+test,comparison,Qual è lo scostamento annuale di premi Danni?
+test,comparison,Qual è il confronto tra expense ratio 2025 e 2024?
+test,comparison,In che misura risultato dell'esercizio è diverso dall'esercizio precedente?
+test,comparison,In che misura SCR è diverso dall'esercizio precedente?
+test,comparison,Qual è il confronto tra flussi dell'attività di investimento 2025 e 2024?
+test,comparison,In che misura relazione della società di revisione è diverso dall'esercizio precedente?
+test,comparison,In che misura relazione sulla gestione è diverso dall'esercizio precedente?
+test,comparison,"Rispetto al 2024, come risulta premi Danni nel 2025?"
+test,comparison,Quale variazione registra investimenti immobiliari rispetto al 2024?
+test,comparison,Quale variazione registra expense ratio rispetto al 2024?
+test,comparison,Qual è lo scostamento annuale di imposte?
+test,comparison,"Rispetto al 2024, come risulta riassicurazione nel 2025?"
+test,comparison,Qual è lo scostamento annuale di relazione della società di revisione?
+test,comparison,Come si è mosso relazione del Collegio Sindacale da un esercizio all'altro?
+test,comparison,Come si è mosso premi Vita da un esercizio all'altro?
+test,comparison,Fammi vedere come è variato attivo rispetto all'anno precedente.
+test,comparison,Quali differenze presenta investimenti tra i due periodi?
+test,comparison,In che misura destinazione dell'utile è diverso dall'esercizio precedente?
+test,comparison,Come si è mosso solvibilità da un esercizio all'altro?
+test,comparison,Quali differenze presenta patrimonio netto tra i due periodi?
+test,comparison,Quali differenze presenta stato patrimoniale tra i due periodi?
+test,comparison,Quali differenze presenta relazione sulla gestione tra i due periodi?
+test,comparison,Come si è mosso passivo da un esercizio all'altro?
+test,comparison,Qual è il confronto tra sinistri 2025 e 2024?
+test,comparison,Metti a paragone MCR nei due anni.
+test,comparison,Fammi vedere come è variato gestione Danni rispetto all'anno precedente.
+test,comparison,"Rispetto al 2024, come risulta destinazione dell'utile nel 2025?"
+test,comparison,Quale variazione registra flussi dell'attività di investimento rispetto al 2024?
+test,comparison,Quale variazione registra riserve tecniche rispetto al 2024?
+test,comparison,Confronto 2025/2024 per crediti: cosa emerge?
+test,comparison,Metti a paragone relazione del Collegio Sindacale nei due anni.
+test,comparison,Confronto 2025/2024 per risultato dell'esercizio: cosa emerge?
+test,comparison,Metti a paragone combined ratio nei due anni.
+test,comparison,Fammi vedere come è variato SCR rispetto all'anno precedente.
+test,comparison,Come si è mosso relazione sulla gestione da un esercizio all'altro?
+test,comparison,Quale variazione registra passivo rispetto al 2024?
+test,comparison,Confronto 2025/2024 per attivo: cosa emerge?
+test,comparison,In che misura loss ratio è diverso dall'esercizio precedente?
+test,comparison,Come si è mosso combined ratio da un esercizio all'altro?
+test,comparison,Confronto 2025/2024 per expense ratio: cosa emerge?
+test,comparison,In che misura flussi dell'attività di investimento è diverso dall'esercizio precedente?
+test,comparison,Qual è il confronto tra obbligazioni 2025 e 2024?
+test,comparison,Confronto 2025/2024 per riassicurazione: cosa emerge?
+test,comparison,Quale variazione registra sinistri rispetto al 2024?
+test,comparison,Metti a paragone assemblea nei due anni.
+train,summary,Cosa dice in generale il bilancio riguardo a risultato della gestione finanziaria?
+train,summary,Fammi una sintesi delle informazioni su fondi pensione.
+train,summary,Fammi un riepilogo su risultato dell'esercizio.
+train,summary,Come viene descritto complessivamente imposte?
+train,summary,Descrivi in breve il quadro di MCR.
+train,summary,Come viene descritto complessivamente premi Vita?
+train,summary,Dammi una panoramica di expense ratio.
+train,summary,Dammi una panoramica di rendiconto finanziario.
+train,summary,Cosa dice in generale il bilancio riguardo a riserva sinistri?
+train,summary,Quali sono i punti principali trattati su riserve matematiche?
+train,summary,Qual è il quadro generale relativo a assemblea?
+train,summary,Riassumi cosa dice il documento su risultato dell'esercizio.
+train,summary,Quali sono i punti principali trattati su passivo?
+train,summary,Riassumi i principali elementi riguardanti attivo.
+train,summary,Come viene descritto complessivamente solvibilità?
+train,summary,Cosa dice in generale il bilancio riguardo a stato patrimoniale?
+train,summary,Come viene descritto complessivamente risultato della gestione finanziaria?
+train,summary,Sintetizza il contenuto relativo a attivo.
+train,summary,Riassumi i principali elementi riguardanti utile netto.
+train,summary,Fammi un riepilogo su gestione Vita.
+train,summary,Fammi una sintesi delle informazioni su relazione del Collegio Sindacale.
+train,summary,Dammi una panoramica di gestione Danni.
+train,summary,Fammi una sintesi delle informazioni su premi Danni.
+train,summary,Fammi un riepilogo su passivo.
+train,summary,Come viene descritto complessivamente conto economico?
+train,summary,Qual è il quadro generale relativo a relazione del Collegio Sindacale?
+train,summary,Fammi una sintesi delle informazioni su assemblea.
+train,summary,Come viene descritto complessivamente relazione del Collegio Sindacale?
+train,summary,Descrivi in breve il quadro di investimenti.
+train,summary,Cosa dice in generale il bilancio riguardo a attivo?
+train,summary,Dammi una panoramica di SCR.
+train,summary,Come viene descritto complessivamente riserva sinistri?
+train,summary,Qual è il quadro generale relativo a premi Danni?
+train,summary,Descrivi in breve il quadro di relazione della società di revisione.
+train,summary,Cosa dice in generale il bilancio riguardo a conto economico?
+train,summary,Fornisci una breve sintesi di riserve tecniche.
+train,summary,Come viene descritto complessivamente flussi di cassa?
+train,summary,Descrivi in breve il quadro di risultato dell'esercizio.
+train,summary,Riassumi cosa dice il documento su SCR.
+train,summary,Come viene descritto complessivamente patrimonio netto?
+train,summary,Fornisci una breve sintesi di distribuzione all'Azionista Unico.
+train,summary,Fammi una sintesi delle informazioni su relazione della società di revisione.
+train,summary,Qual è il quadro generale relativo a riserva premi?
+train,summary,Fornisci una breve sintesi di patrimonio netto.
+train,summary,Descrivi in breve il quadro di rendiconto finanziario.
+train,summary,Descrivi in breve il quadro di gestione Vita.
+train,summary,Qual è la sintesi del documento per gestione Vita?
+train,summary,Come viene descritto complessivamente risultato della gestione industriale?
+train,summary,Sintetizza il contenuto relativo a gestione Danni.
+train,summary,Fammi una sintesi delle informazioni su solvibilità.
+train,summary,Cosa dice in generale il bilancio riguardo a onere lordo dei sinistri?
+train,summary,Cosa dice in generale il bilancio riguardo a riserve tecniche?
+train,summary,Riassumi cosa dice il documento su flussi dell'attività di finanziamento.
+train,summary,Qual è il quadro generale relativo a riserve tecniche?
+train,summary,Sintetizza il contenuto relativo a relazione del Collegio Sindacale.
+train,summary,Fammi una sintesi delle informazioni su risultato della gestione industriale.
+train,summary,Dammi una panoramica di sinistri.
+train,summary,Fammi una sintesi delle informazioni su riserve tecniche.
+train,summary,Dammi una panoramica di fondi pensione.
+train,summary,Qual è la sintesi del documento per crediti?
+train,summary,Fammi un riepilogo su attivo.
+train,summary,Riassumi le informazioni più importanti su combined ratio.
+train,summary,Riassumi i principali elementi riguardanti riserve tecniche.
+train,summary,Come viene descritto complessivamente destinazione dell'utile?
+train,summary,Cosa emerge complessivamente su flussi di cassa?
+train,summary,Quali sono i punti principali trattati su assemblea?
+train,summary,Sintetizza il contenuto relativo a premi lordi contabilizzati.
+train,summary,Riassumi cosa dice il documento su investimenti immobiliari.
+train,summary,Qual è il quadro generale relativo a utile netto?
+train,summary,Come viene descritto complessivamente obbligazioni?
+train,summary,Riassumi i principali elementi riguardanti destinazione dell'utile.
+train,summary,Descrivi in breve il quadro di riserve tecniche.
+train,summary,Fammi una sintesi delle informazioni su MCR.
+train,summary,Qual è il quadro generale relativo a destinazione dell'utile?
+train,summary,Sintetizza il contenuto relativo a rendiconto finanziario.
+train,summary,Dammi una panoramica di relazione della società di revisione.
+train,summary,Descrivi in breve il quadro di gestione Danni.
+train,summary,Riassumi cosa dice il documento su distribuzione all'Azionista Unico.
+train,summary,Cosa dice in generale il bilancio riguardo a passivo?
+train,summary,Fammi una sintesi delle informazioni su debiti.
+train,summary,Fammi un riepilogo su flussi dell'attività di finanziamento.
+train,summary,Riassumi i principali elementi riguardanti passivo.
+train,summary,Come viene descritto complessivamente attivo?
+train,summary,Fornisci una breve sintesi di azioni e partecipazioni.
+train,summary,Cosa dice in generale il bilancio riguardo a MCR?
+train,summary,Riassumi i principali elementi riguardanti stato patrimoniale.
+train,summary,Riassumi le informazioni più importanti su passivo.
+train,summary,Quali sono i punti principali trattati su rendiconto finanziario?
+train,summary,Sintetizza il contenuto relativo a risultato della gestione finanziaria.
+train,summary,Dammi una panoramica di onere lordo dei sinistri.
+train,summary,Cosa emerge complessivamente su risultato della gestione finanziaria?
+train,summary,Fammi un riepilogo su patrimonio netto.
+train,summary,Quali sono i punti principali trattati su crediti?
+train,summary,Fornisci una breve sintesi di destinazione dell'utile.
+train,summary,Descrivi in breve il quadro di destinazione dell'utile.
+train,summary,Qual è la sintesi del documento per investimenti?
+train,summary,Cosa emerge complessivamente su risultato dell'esercizio?
+train,summary,Riassumi i principali elementi riguardanti gestione Vita.
+train,summary,Cosa dice in generale il bilancio riguardo a premi lordi contabilizzati?
+train,summary,Quali sono i punti principali trattati su premi lordi contabilizzati?
+train,summary,Dammi una panoramica di riserva premi.
+train,summary,Dammi una panoramica di distribuzione all'Azionista Unico.
+train,summary,Fammi un riepilogo su riserva premi.
+train,summary,Fornisci una breve sintesi di riserva sinistri.
+train,summary,Riassumi i principali elementi riguardanti investimenti.
+train,summary,Cosa dice in generale il bilancio riguardo a relazione della società di revisione?
+train,summary,Descrivi in breve il quadro di riserve matematiche.
+train,summary,Cosa dice in generale il bilancio riguardo a riassicurazione?
+train,summary,Riassumi le informazioni più importanti su MCR.
+train,summary,Quali sono i punti principali trattati su relazione sulla gestione?
+train,summary,Qual è la sintesi del documento per riassicurazione?
+train,summary,Riassumi le informazioni più importanti su utile netto.
+train,summary,Come viene descritto complessivamente premi Danni?
+train,summary,Qual è la sintesi del documento per combined ratio?
+train,summary,Qual è la sintesi del documento per solvibilità?
+train,summary,Fornisci una breve sintesi di obbligazioni.
+train,summary,Riassumi le informazioni più importanti su riserve matematiche.
+train,summary,Cosa emerge complessivamente su MCR?
+train,summary,Riassumi i principali elementi riguardanti premi lordi contabilizzati.
+train,summary,Quali sono i punti principali trattati su sinistri?
+train,summary,Sintetizza il contenuto relativo a riserve tecniche.
+train,summary,Qual è la sintesi del documento per debiti?
+train,summary,Come viene descritto complessivamente riserva premi?
+train,summary,Dammi una panoramica di riserve matematiche.
+train,summary,Riassumi i principali elementi riguardanti debiti.
+train,summary,Dammi una panoramica di investimenti.
+train,summary,Quali sono i punti principali trattati su premi Vita?
+train,summary,Come viene descritto complessivamente assemblea?
+train,summary,Sintetizza il contenuto relativo a riassicurazione.
+train,summary,Quali sono i punti principali trattati su flussi dell'attività di investimento?
+train,summary,Qual è la sintesi del documento per premi Vita?
+train,summary,Fornisci una breve sintesi di debiti.
+train,summary,Qual è la sintesi del documento per riserva premi?
+train,summary,Dammi una panoramica di MCR.
+train,summary,Riassumi cosa dice il documento su debiti.
+train,summary,Sintetizza il contenuto relativo a debiti.
+train,summary,Descrivi in breve il quadro di sinistri.
+train,summary,Descrivi in breve il quadro di flussi di cassa.
+train,summary,Fammi un riepilogo su solvibilità.
+train,summary,Descrivi in breve il quadro di riserva sinistri.
+train,summary,Riassumi i principali elementi riguardanti crediti.
+train,summary,Come viene descritto complessivamente utile netto?
+train,summary,Riassumi le informazioni più importanti su azioni e partecipazioni.
+train,summary,Cosa emerge complessivamente su azioni e partecipazioni?
+train,summary,Riassumi i principali elementi riguardanti SCR.
+train,summary,Riassumi cosa dice il documento su obbligazioni.
+train,summary,Sintetizza il contenuto relativo a imposte.
+train,summary,Quali sono i punti principali trattati su riserva premi?
+train,summary,Descrivi in breve il quadro di azioni e partecipazioni.
+train,summary,Come viene descritto complessivamente expense ratio?
+train,summary,Qual è il quadro generale relativo a debiti?
+train,summary,Qual è il quadro generale relativo a risultato dell'esercizio?
+train,summary,Riassumi i principali elementi riguardanti relazione sulla gestione.
+train,summary,Cosa emerge complessivamente su stato patrimoniale?
+train,summary,Riassumi le informazioni più importanti su relazione del Collegio Sindacale.
+train,summary,Sintetizza il contenuto relativo a flussi dell'attività di investimento.
+train,summary,Fornisci una breve sintesi di risultato dell'esercizio.
+train,summary,Dammi una panoramica di risultato dell'esercizio.
+train,summary,Fammi un riepilogo su distribuzione all'Azionista Unico.
+train,summary,Fammi una sintesi delle informazioni su utile netto.
+train,summary,Cosa emerge complessivamente su relazione del Collegio Sindacale?
+train,summary,Qual è la sintesi del documento per expense ratio?
+train,summary,Cosa emerge complessivamente su combined ratio?
+train,summary,Dammi una panoramica di premi Vita.
+train,summary,Fornisci una breve sintesi di passivo.
+train,summary,Come viene descritto complessivamente flussi dell'attività di investimento?
+train,summary,Quali sono i punti principali trattati su gestione Vita?
+train,summary,Fornisci una breve sintesi di risultato della gestione finanziaria.
+train,summary,Cosa dice in generale il bilancio riguardo a investimenti?
+train,summary,Quali sono i punti principali trattati su relazione della società di revisione?
+train,summary,Quali sono i punti principali trattati su investimenti?
+train,summary,Riassumi i principali elementi riguardanti flussi di cassa.
+train,summary,Quali sono i punti principali trattati su MCR?
+train,summary,Qual è il quadro generale relativo a combined ratio?
+train,summary,Cosa emerge complessivamente su solvibilità?
+train,summary,Cosa emerge complessivamente su destinazione dell'utile?
+train,summary,Fammi una sintesi delle informazioni su passivo.
+train,summary,Descrivi in breve il quadro di distribuzione all'Azionista Unico.
+train,summary,Qual è la sintesi del documento per MCR?
+train,summary,Dammi una panoramica di stato patrimoniale.
+train,summary,Quali sono i punti principali trattati su relazione del Collegio Sindacale?
+train,summary,Riassumi le informazioni più importanti su crediti.
+train,summary,Dammi una panoramica di flussi dell'attività di finanziamento.
+train,summary,Riassumi cosa dice il documento su premi Danni.
+train,summary,Riassumi cosa dice il documento su imposte.
+train,summary,Quali sono i punti principali trattati su azioni e partecipazioni?
+train,summary,Qual è il quadro generale relativo a attivo?
+train,summary,Dammi una panoramica di combined ratio.
+train,summary,Fammi un riepilogo su obbligazioni.
+train,summary,Sintetizza il contenuto relativo a solvibilità.
+train,summary,Descrivi in breve il quadro di loss ratio.
+train,summary,Cosa dice in generale il bilancio riguardo a gestione Vita?
+train,summary,Qual è la sintesi del documento per relazione della società di revisione?
+train,summary,Riassumi i principali elementi riguardanti combined ratio.
+train,summary,Descrivi in breve il quadro di premi lordi contabilizzati.
+train,summary,Sintetizza il contenuto relativo a risultato dell'esercizio.
+train,summary,Dammi una panoramica di relazione sulla gestione.
+train,summary,Fammi una sintesi delle informazioni su patrimonio netto.
+train,summary,Qual è la sintesi del documento per riserve matematiche?
+train,summary,Riassumi le informazioni più importanti su relazione della società di revisione.
+train,summary,Fornisci una breve sintesi di premi Vita.
+train,summary,Riassumi i principali elementi riguardanti riserva premi.
+train,summary,Fammi un riepilogo su flussi di cassa.
+train,summary,Riassumi cosa dice il documento su gestione Danni.
+train,summary,Cosa emerge complessivamente su relazione sulla gestione?
+train,summary,Come viene descritto complessivamente premi lordi contabilizzati?
+train,summary,Cosa emerge complessivamente su riserva premi?
+train,summary,Qual è la sintesi del documento per azioni e partecipazioni?
+train,summary,Fammi un riepilogo su risultato della gestione industriale.
+train,summary,Qual è il quadro generale relativo a azioni e partecipazioni?
+validation,summary,Qual è la panoramica offerta dal documento su fondi pensione?
+validation,summary,Puoi sintetizzare quanto riportato su gestione Vita?
+validation,summary,Riepiloga gli aspetti principali di riserve matematiche.
+validation,summary,Fornisci il quadro d'insieme relativo a combined ratio.
+validation,summary,Qual è il messaggio complessivo sul tema flussi dell'attività di investimento?
+validation,summary,Qual è il messaggio complessivo sul tema risultato della gestione finanziaria?
+validation,summary,Riassumi i contenuti rilevanti riguardo a azioni e partecipazioni.
+validation,summary,Qual è il messaggio complessivo sul tema flussi di cassa?
+validation,summary,Qual è il messaggio complessivo sul tema gestione Danni?
+validation,summary,Riassumi i contenuti rilevanti riguardo a destinazione dell'utile.
+validation,summary,Dammi un riepilogo sintetico di stato patrimoniale.
+validation,summary,Dammi un riepilogo sintetico di relazione sulla gestione.
+validation,summary,Qual è la panoramica offerta dal documento su destinazione dell'utile?
+validation,summary,Qual è il messaggio complessivo sul tema obbligazioni?
+validation,summary,Qual è il messaggio complessivo sul tema imposte?
+validation,summary,"In breve, cosa viene detto su solvibilità?"
+validation,summary,"In breve, cosa viene detto su destinazione dell'utile?"
+validation,summary,Riepiloga gli aspetti principali di crediti.
+validation,summary,"In breve, cosa viene detto su sinistri?"
+validation,summary,"In breve, cosa viene detto su risultato dell'esercizio?"
+validation,summary,"In breve, cosa viene detto su imposte?"
+validation,summary,Qual è il messaggio complessivo sul tema passivo?
+validation,summary,Dammi un riepilogo sintetico di expense ratio.
+validation,summary,Fornisci il quadro d'insieme relativo a conto economico.
+validation,summary,Puoi sintetizzare quanto riportato su combined ratio?
+validation,summary,Riassumi i contenuti rilevanti riguardo a investimenti.
+validation,summary,Qual è il messaggio complessivo sul tema stato patrimoniale?
+validation,summary,Dammi un riepilogo sintetico di loss ratio.
+validation,summary,"In breve, cosa viene detto su relazione della società di revisione?"
+validation,summary,Qual è la panoramica offerta dal documento su solvibilità?
+validation,summary,Fornisci il quadro d'insieme relativo a riserve tecniche.
+validation,summary,Riassumi i contenuti rilevanti riguardo a debiti.
+validation,summary,Qual è la panoramica offerta dal documento su expense ratio?
+validation,summary,Dammi un riepilogo sintetico di riassicurazione.
+validation,summary,Qual è il messaggio complessivo sul tema riserva sinistri?
+validation,summary,Qual è il messaggio complessivo sul tema solvibilità?
+validation,summary,Riepiloga gli aspetti principali di loss ratio.
+validation,summary,"In breve, cosa viene detto su risultato della gestione industriale?"
+validation,summary,Riepiloga gli aspetti principali di flussi dell'attività di finanziamento.
+validation,summary,Puoi sintetizzare quanto riportato su premi Vita?
+test,summary,Quali sono i contenuti chiave su loss ratio?
+test,summary,Quali sono i contenuti chiave su patrimonio netto?
+test,summary,Raccontami in breve cosa riporta il documento su premi Vita.
+test,summary,Mi interessa una visione d'insieme di expense ratio.
+test,summary,Qual è il riepilogo delle informazioni su stato patrimoniale?
+test,summary,Riassumi il quadro relativo a obbligazioni.
+test,summary,Spiegami in sintesi cosa viene riportato su distribuzione all'Azionista Unico.
+test,summary,Raccontami in breve cosa riporta il documento su investimenti.
+test,summary,Qual è il riepilogo delle informazioni su crediti?
+test,summary,Mi interessa una visione d'insieme di riserve matematiche.
+test,summary,Mi interessa una visione d'insieme di riserve tecniche.
+test,summary,Qual è il riepilogo delle informazioni su expense ratio?
+test,summary,Qual è il riepilogo delle informazioni su risultato della gestione finanziaria?
+test,summary,Sintesi di relazione della società di revisione: quali sono gli aspetti essenziali?
+test,summary,Raccontami in breve cosa riporta il documento su flussi dell'attività di investimento.
+test,summary,Raccontami in breve cosa riporta il documento su combined ratio.
+test,summary,Cosa bisogna sapere in sintesi su riassicurazione?
+test,summary,Cosa bisogna sapere in sintesi su imposte?
+test,summary,Riassumi il quadro relativo a onere lordo dei sinistri.
+test,summary,Qual è il riepilogo delle informazioni su gestione Danni?
+test,summary,Quali informazioni principali vengono fornite su riassicurazione?
+test,summary,Sintesi di investimenti immobiliari: quali sono gli aspetti essenziali?
+test,summary,Cosa bisogna sapere in sintesi su rendiconto finanziario?
+test,summary,Qual è il riepilogo delle informazioni su combined ratio?
+test,summary,Riassumi il quadro relativo a crediti.
+test,summary,Cosa bisogna sapere in sintesi su conto economico?
+test,summary,Riassumi il quadro relativo a riserva sinistri.
+test,summary,Mi fai una panoramica sintetica di investimenti?
+test,summary,Cosa bisogna sapere in sintesi su gestione Danni?
+test,summary,Sintesi di combined ratio: quali sono gli aspetti essenziali?
+test,summary,Mi interessa una visione d'insieme di flussi dell'attività di finanziamento.
+test,summary,Mi interessa una visione d'insieme di relazione sulla gestione.
+test,summary,Cosa bisogna sapere in sintesi su attivo?
+test,summary,Mi fai una panoramica sintetica di azioni e partecipazioni?
+test,summary,Quali informazioni principali vengono fornite su MCR?
+test,summary,Quali informazioni principali vengono fornite su gestione Vita?
+test,summary,Sintesi di investimenti: quali sono gli aspetti essenziali?
+test,summary,Raccontami in breve cosa riporta il documento su stato patrimoniale.
+test,summary,Raccontami in breve cosa riporta il documento su relazione della società di revisione.
+test,summary,Sintesi di premi Danni: quali sono gli aspetti essenziali?
+test,summary,Mi interessa una visione d'insieme di investimenti.
+test,summary,Raccontami in breve cosa riporta il documento su riserva premi.
+test,summary,Quali sono i contenuti chiave su riserve matematiche?
+test,summary,Mi interessa una visione d'insieme di riserva premi.
+test,summary,Cosa bisogna sapere in sintesi su relazione della società di revisione?
+test,summary,Riassumi il quadro relativo a flussi dell'attività di investimento.
+test,summary,Quali sono i contenuti chiave su distribuzione all'Azionista Unico?
+test,summary,Cosa bisogna sapere in sintesi su patrimonio netto?
+test,summary,Spiegami in sintesi cosa viene riportato su riserva premi.
+test,summary,Spiegami in sintesi cosa viene riportato su flussi di cassa.
+train,list,Mostra le principali componenti di debiti.
+train,list,Quali elementi rientrano in flussi di cassa?
+train,list,Elenca le informazioni distinte relative a premi lordi contabilizzati.
+train,list,Quali categorie compongono relazione sulla gestione?
+train,list,Fammi l'elenco delle voci relative a gestione Danni.
+train,list,Quali valori sono riportati per le diverse componenti di risultato della gestione finanziaria?
+train,list,Quali sono le principali voci di onere lordo dei sinistri?
+train,list,Mostra le principali componenti di crediti.
+train,list,Quali componenti vengono riportate per investimenti immobiliari?
+train,list,Mostra le principali componenti di sinistri.
+train,list,Fammi l'elenco delle voci relative a risultato dell'esercizio.
+train,list,Indica le diverse componenti di expense ratio.
+train,list,Quali sono le principali voci di relazione della società di revisione?
+train,list,Quali voci vengono considerate per onere lordo dei sinistri?
+train,list,Quali voci vengono considerate per relazione del Collegio Sindacale?
+train,list,Quali elementi rientrano in utile netto?
+train,list,Quali sono i diversi valori associati a flussi dell'attività di investimento?
+train,list,Elenca gli elementi che compongono fondi pensione.
+train,list,Quali componenti vengono riportate per flussi di cassa?
+train,list,Fammi l'elenco delle voci relative a assemblea.
+train,list,Quali voci vengono considerate per utile netto?
+train,list,Quali voci vengono considerate per relazione della società di revisione?
+train,list,Elenca gli elementi che compongono solvibilità.
+train,list,Quali sono le principali voci di stato patrimoniale?
+train,list,Quali sono i diversi valori associati a distribuzione all'Azionista Unico?
+train,list,Che voci sono incluse in rendiconto finanziario?
+train,list,Che voci sono incluse in premi Danni?
+train,list,Quali componenti vengono riportate per premi Danni?
+train,list,Quali sono i diversi valori associati a crediti?
+train,list,Quali valori sono riportati per le diverse componenti di gestione Danni?
+train,list,Quali valori sono riportati per le diverse componenti di debiti?
+train,list,Elenca gli elementi che compongono flussi dell'attività di finanziamento.
+train,list,Quali sono le principali voci di risultato dell'esercizio?
+train,list,Quali componenti vengono riportate per riserva sinistri?
+train,list,Quali voci vengono considerate per premi Vita?
+train,list,Che elementi vengono indicati sotto obbligazioni?
+train,list,Quali elementi rientrano in risultato dell'esercizio?
+train,list,Fammi l'elenco delle voci relative a passivo.
+train,list,Elenca le informazioni distinte relative a attivo.
+train,list,Quali sono le principali voci di MCR?
+train,list,Elenca le informazioni distinte relative a distribuzione all'Azionista Unico.
+train,list,Quali categorie compongono patrimonio netto?
+train,list,Elenca gli elementi che compongono flussi di cassa.
+train,list,Indica le diverse componenti di relazione del Collegio Sindacale.
+train,list,Quali valori sono riportati per le diverse componenti di premi Danni?
+train,list,Indica le diverse componenti di premi Danni.
+train,list,Mostra le principali componenti di investimenti.
+train,list,Che elementi vengono indicati sotto fondi pensione?
+train,list,Mostra le principali componenti di relazione sulla gestione.
+train,list,Dammi l'elenco delle componenti riportate per destinazione dell'utile.
+train,list,Che voci sono incluse in passivo?
+train,list,Mostra le principali componenti di obbligazioni.
+train,list,Dammi l'elenco delle componenti riportate per MCR.
+train,list,Che elementi vengono indicati sotto MCR?
+train,list,Indica le diverse componenti di solvibilità.
+train,list,Che voci sono incluse in utile netto?
+train,list,Fammi l'elenco delle voci relative a crediti.
+train,list,Quali sono i diversi valori associati a relazione del Collegio Sindacale?
+train,list,Quali valori sono riportati per le diverse componenti di premi lordi contabilizzati?
+train,list,Mostra le principali componenti di attivo.
+train,list,Fammi l'elenco delle voci relative a loss ratio.
+train,list,Quali elementi rientrano in SCR?
+train,list,Dammi l'elenco delle componenti riportate per stato patrimoniale.
+train,list,Quali voci vengono considerate per investimenti immobiliari?
+train,list,Quali voci vengono considerate per relazione sulla gestione?
+train,list,Dammi l'elenco delle componenti riportate per attivo.
+train,list,Quali categorie compongono obbligazioni?
+train,list,Elenca gli elementi che compongono imposte.
+train,list,Quali sono le principali voci di azioni e partecipazioni?
+train,list,Fammi l'elenco delle voci relative a gestione Vita.
+train,list,Fammi l'elenco delle voci relative a risultato della gestione industriale.
+train,list,Mostra le principali componenti di riserve matematiche.
+train,list,Quali sono le principali voci di expense ratio?
+train,list,Quali categorie compongono azioni e partecipazioni?
+train,list,Quali valori sono riportati per le diverse componenti di destinazione dell'utile?
+train,list,Elenca gli elementi che compongono relazione del Collegio Sindacale.
+train,list,Elenca le informazioni distinte relative a premi Vita.
+train,list,Quali valori sono riportati per le diverse componenti di riserva premi?
+train,list,Elenca gli elementi che compongono risultato dell'esercizio.
+train,list,Che elementi vengono indicati sotto sinistri?
+train,list,Elenca gli elementi che compongono riserve tecniche.
+train,list,Dammi l'elenco delle componenti riportate per azioni e partecipazioni.
+train,list,Che elementi vengono indicati sotto premi Vita?
+train,list,Quali sono i diversi valori associati a patrimonio netto?
+train,list,Quali componenti vengono riportate per riassicurazione?
+train,list,Quali voci vengono considerate per riserve matematiche?
+train,list,Fammi l'elenco delle voci relative a attivo.
+train,list,Quali componenti vengono riportate per flussi dell'attività di finanziamento?
+train,list,Quali componenti vengono riportate per azioni e partecipazioni?
+train,list,Quali sono le principali voci di gestione Vita?
+train,list,Elenca gli elementi che compongono flussi dell'attività di investimento.
+train,list,Quali sono i diversi valori associati a SCR?
+train,list,Quali valori sono riportati per le diverse componenti di loss ratio?
+train,list,Elenca gli elementi che compongono riserve matematiche.
+train,list,Fammi l'elenco delle voci relative a risultato della gestione finanziaria.
+train,list,Indica le diverse componenti di passivo.
+train,list,Dammi l'elenco delle componenti riportate per assemblea.
+train,list,Dammi l'elenco delle componenti riportate per loss ratio.
+train,list,Mostra le principali componenti di riserve tecniche.
+train,list,Elenca gli elementi che compongono destinazione dell'utile.
+train,list,Quali componenti vengono riportate per debiti?
+train,list,Quali sono le principali voci di premi Vita?
+train,list,Che elementi vengono indicati sotto expense ratio?
+train,list,Che voci sono incluse in fondi pensione?
+train,list,Quali voci vengono considerate per investimenti?
+train,list,Indica le diverse componenti di obbligazioni.
+train,list,Quali componenti vengono riportate per stato patrimoniale?
+train,list,Quali componenti vengono riportate per imposte?
+train,list,Dammi l'elenco delle componenti riportate per relazione della società di revisione.
+train,list,Quali elementi rientrano in obbligazioni?
+train,list,Quali sono i diversi valori associati a relazione sulla gestione?
+train,list,Quali componenti vengono riportate per crediti?
+train,list,Indica le diverse componenti di utile netto.
+train,list,Quali sono le principali voci di gestione Danni?
+train,list,Quali sono i diversi valori associati a riserve matematiche?
+train,list,Mostra le principali componenti di utile netto.
+train,list,Quali voci vengono considerate per stato patrimoniale?
+train,list,Quali voci vengono considerate per risultato dell'esercizio?
+train,list,Quali voci vengono considerate per gestione Danni?
+train,list,Quali sono le principali voci di passivo?
+train,list,Elenca gli elementi che compongono combined ratio.
+train,list,Dammi l'elenco delle componenti riportate per debiti.
+train,list,Quali elementi rientrano in destinazione dell'utile?
+train,list,Indica le diverse componenti di riassicurazione.
+train,list,Elenca gli elementi che compongono expense ratio.
+train,list,Quali valori sono riportati per le diverse componenti di fondi pensione?
+train,list,Che voci sono incluse in riassicurazione?
+train,list,Elenca gli elementi che compongono riserva sinistri.
+train,list,Quali categorie compongono conto economico?
+train,list,Quali valori sono riportati per le diverse componenti di azioni e partecipazioni?
+train,list,Che elementi vengono indicati sotto conto economico?
+train,list,Mostra le principali componenti di risultato della gestione industriale.
+train,list,Elenca le informazioni distinte relative a riserva premi.
+train,list,Quali valori sono riportati per le diverse componenti di flussi dell'attività di investimento?
+train,list,Fammi l'elenco delle voci relative a expense ratio.
+train,list,Elenca le informazioni distinte relative a destinazione dell'utile.
+train,list,Elenca gli elementi che compongono risultato della gestione industriale.
+train,list,Indica le diverse componenti di azioni e partecipazioni.
+train,list,Quali voci vengono considerate per flussi dell'attività di investimento?
+train,list,Che elementi vengono indicati sotto riassicurazione?
+train,list,Fammi l'elenco delle voci relative a obbligazioni.
+train,list,Elenca le informazioni distinte relative a flussi di cassa.
+train,list,Che elementi vengono indicati sotto debiti?
+train,list,Quali componenti vengono riportate per sinistri?
+train,list,Mostra le principali componenti di gestione Danni.
+train,list,Quali valori sono riportati per le diverse componenti di expense ratio?
+train,list,Mostra le principali componenti di combined ratio.
+train,list,Quali componenti vengono riportate per passivo?
+train,list,Dammi l'elenco delle componenti riportate per riserve tecniche.
+train,list,Quali elementi rientrano in investimenti immobiliari?
+train,list,Elenca gli elementi che compongono investimenti.
+train,list,Elenca le informazioni distinte relative a rendiconto finanziario.
+train,list,Mostra le principali componenti di assemblea.
+train,list,Indica le diverse componenti di attivo.
+train,list,Indica le diverse componenti di relazione della società di revisione.
+train,list,Fammi l'elenco delle voci relative a solvibilità.
+train,list,Quali valori sono riportati per le diverse componenti di crediti?
+train,list,Dammi l'elenco delle componenti riportate per flussi dell'attività di finanziamento.
+train,list,Che voci sono incluse in attivo?
+train,list,Che voci sono incluse in azioni e partecipazioni?
+train,list,Quali sono le principali voci di SCR?
+train,list,Fammi l'elenco delle voci relative a stato patrimoniale.
+train,list,Che voci sono incluse in flussi dell'attività di investimento?
+train,list,Che elementi vengono indicati sotto riserva sinistri?
+train,list,Indica le diverse componenti di gestione Danni.
+train,list,Mostra le principali componenti di risultato dell'esercizio.
+train,list,Quali componenti vengono riportate per gestione Vita?
+train,list,Fammi l'elenco delle voci relative a onere lordo dei sinistri.
+train,list,Dammi l'elenco delle componenti riportate per passivo.
+train,list,Fammi l'elenco delle voci relative a premi Vita.
+train,list,Che voci sono incluse in expense ratio?
+train,list,Dammi l'elenco delle componenti riportate per distribuzione all'Azionista Unico.
+train,list,Quali valori sono riportati per le diverse componenti di premi Vita?
+train,list,Quali sono le principali voci di riassicurazione?
+train,list,Quali sono i diversi valori associati a flussi di cassa?
+train,list,Indica le diverse componenti di riserve tecniche.
+train,list,Elenca gli elementi che compongono assemblea.
+train,list,Quali elementi rientrano in riserve matematiche?
+train,list,Quali voci vengono considerate per expense ratio?
+train,list,Indica le diverse componenti di premi Vita.
+train,list,Indica le diverse componenti di crediti.
+train,list,Quali valori sono riportati per le diverse componenti di risultato della gestione industriale?
+train,list,Fammi l'elenco delle voci relative a combined ratio.
+train,list,Quali elementi rientrano in stato patrimoniale?
+train,list,Quali voci vengono considerate per rendiconto finanziario?
+train,list,Quali sono i diversi valori associati a fondi pensione?
+train,list,Quali componenti vengono riportate per MCR?
+train,list,Quali componenti vengono riportate per expense ratio?
+train,list,Quali voci vengono considerate per risultato della gestione finanziaria?
+train,list,Quali componenti vengono riportate per onere lordo dei sinistri?
+train,list,Quali sono i diversi valori associati a investimenti?
+train,list,Quali elementi rientrano in premi Vita?
+train,list,Quali componenti vengono riportate per relazione della società di revisione?
+train,list,Quali sono i diversi valori associati a investimenti immobiliari?
+train,list,Che elementi vengono indicati sotto azioni e partecipazioni?
+train,list,Quali voci vengono considerate per risultato della gestione industriale?
+train,list,Dammi l'elenco delle componenti riportate per fondi pensione.
+train,list,Che elementi vengono indicati sotto imposte?
+train,list,Elenca le informazioni distinte relative a combined ratio.
+train,list,Che voci sono incluse in stato patrimoniale?
+train,list,Fammi l'elenco delle voci relative a imposte.
+train,list,Indica le diverse componenti di risultato della gestione finanziaria.
+train,list,Elenca gli elementi che compongono MCR.
+train,list,Elenca gli elementi che compongono stato patrimoniale.
+train,list,Che voci sono incluse in investimenti?
+train,list,Dammi l'elenco delle componenti riportate per utile netto.
+train,list,Mostra le principali componenti di expense ratio.
+train,list,Quali elementi rientrano in riassicurazione?
+train,list,Quali voci vengono considerate per loss ratio?
+train,list,Quali componenti vengono riportate per gestione Danni?
+validation,list,Quali elementi sono presenti nella voce premi Danni?
+validation,list,Quali elementi sono presenti nella voce passivo?
+validation,list,Quali elementi sono presenti nella voce premi lordi contabilizzati?
+validation,list,Quali sono le voci riportate sotto MCR?
+validation,list,Che cosa comprende relazione sulla gestione?
+validation,list,Da quali voci è composto onere lordo dei sinistri?
+validation,list,Quali dati distinti vengono presentati per relazione della società di revisione?
+validation,list,Fammi una lista degli elementi di SCR.
+validation,list,Quali sono le voci riportate sotto investimenti immobiliari?
+validation,list,Quali elementi sono presenti nella voce flussi di cassa?
+validation,list,Da quali voci è composto SCR?
+validation,list,Da quali voci è composto imposte?
+validation,list,Individua le componenti principali di MCR.
+validation,list,Individua le componenti principali di premi Danni.
+validation,list,Puoi elencare le componenti di loss ratio?
+validation,list,Da quali voci è composto investimenti immobiliari?
+validation,list,Quali elementi sono presenti nella voce onere lordo dei sinistri?
+validation,list,Individua le componenti principali di loss ratio.
+validation,list,Individua le componenti principali di gestione Vita.
+validation,list,Individua le componenti principali di sinistri.
+validation,list,Quali elementi sono presenti nella voce investimenti?
+validation,list,Quali dati distinti vengono presentati per gestione Danni?
+validation,list,Quali dati distinti vengono presentati per premi lordi contabilizzati?
+validation,list,Puoi elencare le componenti di azioni e partecipazioni?
+validation,list,Fammi una lista degli elementi di combined ratio.
+validation,list,Individua le componenti principali di relazione sulla gestione.
+validation,list,Quali dati distinti vengono presentati per relazione sulla gestione?
+validation,list,Individua le componenti principali di rendiconto finanziario.
+validation,list,Quali elementi sono presenti nella voce gestione Vita?
+validation,list,Quali dati distinti vengono presentati per sinistri?
+validation,list,Che cosa comprende riassicurazione?
+validation,list,Individua le componenti principali di utile netto.
+validation,list,Quali sono le voci riportate sotto fondi pensione?
+validation,list,Da quali voci è composto flussi di cassa?
+validation,list,Che cosa comprende risultato dell'esercizio?
+validation,list,Fammi una lista degli elementi di solvibilità.
+validation,list,Quali dati distinti vengono presentati per attivo?
+validation,list,Individua le componenti principali di obbligazioni.
+validation,list,Individua le componenti principali di passivo.
+validation,list,Quali elementi sono presenti nella voce azioni e partecipazioni?
+test,list,Quali valori distinti compaiono per debiti?
+test,list,Indica tutte le componenti riportate per gestione Danni.
+test,list,Quali informazioni compongono combined ratio?
+test,list,Quali valori distinti compaiono per gestione Danni?
+test,list,Quali sono le singole voci relative a onere lordo dei sinistri?
+test,list,Elenca ciò che viene riportato per riserva sinistri.
+test,list,Quali informazioni compongono riserve tecniche?
+test,list,Indica tutte le componenti riportate per passivo.
+test,list,Quali valori distinti compaiono per passivo?
+test,list,"Cosa include, voce per voce, relazione sulla gestione?"
+test,list,Quali informazioni compongono conto economico?
+test,list,Indica tutte le componenti riportate per flussi dell'attività di investimento.
+test,list,Quali valori distinti compaiono per relazione della società di revisione?
+test,list,Quali informazioni compongono risultato dell'esercizio?
+test,list,Mi elenchi gli elementi associati a MCR?
+test,list,Quali sono le singole voci relative a SCR?
+test,list,Indica tutte le componenti riportate per combined ratio.
+test,list,Quali parti formano premi Danni?
+test,list,Mi elenchi gli elementi associati a sinistri?
+test,list,"Cosa include, voce per voce, azioni e partecipazioni?"
+test,list,Che componenti comprende onere lordo dei sinistri?
+test,list,Indica tutte le componenti riportate per sinistri.
+test,list,Quali sono gli elementi principali che costituiscono relazione del Collegio Sindacale?
+test,list,"Cosa include, voce per voce, destinazione dell'utile?"
+test,list,Indica tutte le componenti riportate per risultato della gestione finanziaria.
+test,list,Che componenti comprende riassicurazione?
+test,list,Quali parti formano flussi di cassa?
+test,list,Elenca ciò che viene riportato per attivo.
+test,list,Quali sono le singole voci relative a relazione della società di revisione?
+test,list,Che componenti comprende risultato della gestione finanziaria?
+test,list,Mi elenchi gli elementi associati a utile netto?
+test,list,Quali sono gli elementi principali che costituiscono solvibilità?
+test,list,Elenca ciò che viene riportato per MCR.
+test,list,Quali informazioni compongono flussi di cassa?
+test,list,Quali informazioni compongono assemblea?
+test,list,Quali parti formano riserve matematiche?
+test,list,Indica tutte le componenti riportate per relazione della società di revisione.
+test,list,Quali valori distinti compaiono per loss ratio?
+test,list,Mi elenchi gli elementi associati a risultato della gestione finanziaria?
+test,list,Quali valori distinti compaiono per relazione sulla gestione?
+test,list,Quali sono gli elementi principali che costituiscono flussi dell'attività di investimento?
+test,list,Quali sono le singole voci relative a obbligazioni?
+test,list,Che componenti comprende flussi dell'attività di finanziamento?
+test,list,Quali sono gli elementi principali che costituiscono sinistri?
+test,list,Quali parti formano stato patrimoniale?
+test,list,Mi elenchi gli elementi associati a investimenti?
+test,list,Indica tutte le componenti riportate per utile netto.
+test,list,Quali sono le singole voci relative a flussi dell'attività di investimento?
+test,list,Quali informazioni compongono relazione della società di revisione?
+test,list,Quali sono gli elementi principali che costituiscono premi lordi contabilizzati?
+train,location,Dove è riportata l'informazione su destinazione dell'utile?
+train,location,Dove devo andare per trovare riserve tecniche?
+train,location,In che punto del bilancio si trova rendiconto finanziario?
+train,location,Dove si trova risultato della gestione finanziaria nel bilancio?
+train,location,Individua la posizione di riassicurazione nel bilancio.
+train,location,Dove viene descritto riserva sinistri?
+train,location,In quale pagina viene riportato investimenti immobiliari?
+train,location,Qual è la sezione che contiene expense ratio?
+train,location,Quali pagine contengono imposte?
+train,location,Su quali pagine viene trattato imposte?
+train,location,Quali pagine contengono loss ratio?
+train,location,Localizza gestione Vita nel documento.
+train,location,Dove viene descritto investimenti immobiliari?
+train,location,Indicami dove cercare distribuzione all'Azionista Unico nel documento.
+train,location,Indicami dove cercare premi Vita nel documento.
+train,location,Su quali pagine viene trattato riassicurazione?
+train,location,In quale parte del documento compare rendiconto finanziario?
+train,location,Quali pagine contengono gestione Vita?
+train,location,Qual è la sezione che contiene riassicurazione?
+train,location,Individua la posizione di utile netto nel bilancio.
+train,location,Localizza distribuzione all'Azionista Unico nel documento.
+train,location,Qual è la sezione che contiene relazione della società di revisione?
+train,location,Dove si trova relazione sulla gestione nel bilancio?
+train,location,Indicami dove cercare relazione della società di revisione nel documento.
+train,location,Individua la posizione di risultato della gestione finanziaria nel bilancio.
+train,location,Qual è la sezione che contiene riserve matematiche?
+train,location,Dove viene descritto investimenti?
+train,location,In che punto del bilancio si trova riserve matematiche?
+train,location,Dove devo andare per trovare azioni e partecipazioni?
+train,location,Localizza risultato della gestione finanziaria nel documento.
+train,location,In che punto del bilancio si trova combined ratio?
+train,location,Quali pagine contengono relazione della società di revisione?
+train,location,Dove si trova distribuzione all'Azionista Unico nel bilancio?
+train,location,Dove è riportata l'informazione su SCR?
+train,location,Dove viene descritto crediti?
+train,location,Quali pagine contengono distribuzione all'Azionista Unico?
+train,location,Qual è la sezione che contiene riserva premi?
+train,location,Dove viene descritto MCR?
+train,location,Quali pagine contengono risultato della gestione industriale?
+train,location,In che punto del bilancio si trova distribuzione all'Azionista Unico?
+train,location,Individua la posizione di premi Danni nel bilancio.
+train,location,Qual è la sezione che contiene imposte?
+train,location,Dove viene descritto conto economico?
+train,location,In quale parte del documento compare riassicurazione?
+train,location,In quale parte del documento compare risultato dell'esercizio?
+train,location,In quale parte del documento compare sinistri?
+train,location,Localizza premi Vita nel documento.
+train,location,In quale pagina viene riportato flussi dell'attività di finanziamento?
+train,location,Dove si trova premi Vita nel bilancio?
+train,location,Dove posso leggere la parte relativa a utile netto?
+train,location,Dove devo andare per trovare expense ratio?
+train,location,Localizza rendiconto finanziario nel documento.
+train,location,In quale sezione posso trovare relazione della società di revisione?
+train,location,Su quali pagine viene trattato stato patrimoniale?
+train,location,Dove è riportata l'informazione su risultato della gestione finanziaria?
+train,location,Indicami dove cercare MCR nel documento.
+train,location,Individua la posizione di relazione del Collegio Sindacale nel bilancio.
+train,location,Quali pagine contengono relazione sulla gestione?
+train,location,Localizza expense ratio nel documento.
+train,location,In quale pagina viene riportato gestione Vita?
+train,location,Dove posso leggere la parte relativa a patrimonio netto?
+train,location,Qual è la sezione che contiene destinazione dell'utile?
+train,location,In quale pagina viene riportato stato patrimoniale?
+train,location,In che punto del bilancio si trova utile netto?
+train,location,In quale pagina viene riportato flussi di cassa?
+train,location,In che punto del bilancio si trova expense ratio?
+train,location,In quale sezione posso trovare distribuzione all'Azionista Unico?
+train,location,Su quali pagine viene trattato flussi di cassa?
+train,location,Dove viene descritto SCR?
+train,location,In quale parte del documento compare destinazione dell'utile?
+train,location,Dove viene descritto passivo?
+train,location,Individua la posizione di onere lordo dei sinistri nel bilancio.
+train,location,Indicami dove cercare imposte nel documento.
+train,location,Localizza MCR nel documento.
+train,location,Qual è la sezione che contiene riserve tecniche?
+train,location,Localizza riassicurazione nel documento.
+train,location,In che punto del bilancio si trova conto economico?
+train,location,Su quali pagine viene trattato solvibilità?
+train,location,Indicami dove cercare relazione del Collegio Sindacale nel documento.
+train,location,Indicami dove cercare azioni e partecipazioni nel documento.
+train,location,In che punto del bilancio si trova premi Vita?
+train,location,Localizza stato patrimoniale nel documento.
+train,location,Quali pagine contengono premi Danni?
+train,location,Dove si trova riserve matematiche nel bilancio?
+train,location,In quale parte del documento compare stato patrimoniale?
+train,location,Dove si trova obbligazioni nel bilancio?
+train,location,Qual è la sezione che contiene fondi pensione?
+train,location,In quale parte del documento compare onere lordo dei sinistri?
+train,location,Dove viene descritto risultato della gestione finanziaria?
+train,location,Dove si trova sinistri nel bilancio?
+train,location,Dove si trova patrimonio netto nel bilancio?
+train,location,Individua la posizione di destinazione dell'utile nel bilancio.
+train,location,Indicami dove cercare riserva sinistri nel documento.
+train,location,Dove devo andare per trovare risultato dell'esercizio?
+train,location,In quale pagina viene riportato loss ratio?
+train,location,In quale pagina viene riportato riassicurazione?
+train,location,Dove si trova riserve tecniche nel bilancio?
+train,location,In che punto del bilancio si trova flussi dell'attività di finanziamento?
+train,location,In quale sezione posso trovare flussi dell'attività di investimento?
+train,location,In quale sezione posso trovare crediti?
+train,location,In quale sezione posso trovare patrimonio netto?
+train,location,Dove è riportata l'informazione su sinistri?
+train,location,In che punto del bilancio si trova fondi pensione?
+train,location,In quale pagina viene riportato risultato della gestione finanziaria?
+train,location,Quali pagine contengono crediti?
+train,location,In quale sezione posso trovare gestione Danni?
+train,location,Qual è la sezione che contiene riserva sinistri?
+train,location,Dove posso leggere la parte relativa a risultato della gestione industriale?
+train,location,Quali pagine contengono combined ratio?
+train,location,Indicami dove cercare passivo nel documento.
+train,location,Individua la posizione di conto economico nel bilancio.
+train,location,Individua la posizione di solvibilità nel bilancio.
+train,location,Dove viene descritto riserve tecniche?
+train,location,Dove devo andare per trovare flussi dell'attività di finanziamento?
+train,location,Quali pagine contengono rendiconto finanziario?
+train,location,Localizza investimenti immobiliari nel documento.
+train,location,Dove è riportata l'informazione su premi Danni?
+train,location,In quale pagina viene riportato relazione della società di revisione?
+train,location,Su quali pagine viene trattato onere lordo dei sinistri?
+train,location,Indicami dove cercare risultato della gestione finanziaria nel documento.
+train,location,Dove posso leggere la parte relativa a flussi dell'attività di investimento?
+train,location,Indicami dove cercare riserve matematiche nel documento.
+train,location,Su quali pagine viene trattato riserva sinistri?
+train,location,Qual è la sezione che contiene relazione sulla gestione?
+train,location,Individua la posizione di risultato dell'esercizio nel bilancio.
+train,location,In quale parte del documento compare flussi di cassa?
+train,location,Dove posso leggere la parte relativa a riserva sinistri?
+train,location,In quale sezione posso trovare investimenti?
+train,location,In quale pagina viene riportato azioni e partecipazioni?
+train,location,In quale pagina viene riportato investimenti?
+train,location,In che punto del bilancio si trova debiti?
+train,location,In quale parte del documento compare riserve tecniche?
+train,location,Dove viene descritto onere lordo dei sinistri?
+train,location,In che punto del bilancio si trova riserva sinistri?
+train,location,In quale parte del documento compare passivo?
+train,location,Individua la posizione di investimenti nel bilancio.
+train,location,Indicami dove cercare loss ratio nel documento.
+train,location,In quale parte del documento compare relazione della società di revisione?
+train,location,Su quali pagine viene trattato flussi dell'attività di finanziamento?
+train,location,Quali pagine contengono conto economico?
+train,location,Dove si trova risultato dell'esercizio nel bilancio?
+train,location,Quali pagine contengono gestione Danni?
+train,location,Su quali pagine viene trattato attivo?
+train,location,Dove viene descritto expense ratio?
+train,location,Qual è la sezione che contiene conto economico?
+train,location,Localizza azioni e partecipazioni nel documento.
+train,location,Localizza riserva premi nel documento.
+train,location,Qual è la sezione che contiene onere lordo dei sinistri?
+train,location,Indicami dove cercare utile netto nel documento.
+train,location,Localizza gestione Danni nel documento.
+train,location,In quale pagina viene riportato riserva sinistri?
+train,location,Dove si trova investimenti nel bilancio?
+train,location,In quale pagina viene riportato MCR?
+train,location,In quale pagina viene riportato combined ratio?
+train,location,In quale pagina viene riportato premi lordi contabilizzati?
+train,location,In quale sezione posso trovare conto economico?
+train,location,Su quali pagine viene trattato fondi pensione?
+train,location,In quale pagina viene riportato sinistri?
+train,location,In quale parte del documento compare gestione Vita?
+train,location,In che punto del bilancio si trova onere lordo dei sinistri?
+train,location,In quale parte del documento compare riserve matematiche?
+train,location,In che punto del bilancio si trova attivo?
+train,location,Dove posso leggere la parte relativa a loss ratio?
+train,location,In quale sezione posso trovare assemblea?
+train,location,In quale parte del documento compare relazione del Collegio Sindacale?
+train,location,Individua la posizione di riserva sinistri nel bilancio.
+train,location,Qual è la sezione che contiene premi Danni?
+train,location,Dove è riportata l'informazione su combined ratio?
+train,location,Localizza premi Danni nel documento.
+train,location,Quali pagine contengono relazione del Collegio Sindacale?
+train,location,Su quali pagine viene trattato relazione della società di revisione?
+train,location,Dove viene descritto relazione del Collegio Sindacale?
+train,location,Dove si trova riserva sinistri nel bilancio?
+train,location,Dove devo andare per trovare passivo?
+train,location,Dove si trova loss ratio nel bilancio?
+train,location,In quale pagina viene riportato SCR?
+train,location,In quale parte del documento compare attivo?
+train,location,Dove si trova riassicurazione nel bilancio?
+train,location,Dove viene descritto premi Danni?
+train,location,Dove viene descritto combined ratio?
+train,location,Dove viene descritto gestione Vita?
+train,location,In quale parte del documento compare SCR?
+train,location,Dove si trova flussi di cassa nel bilancio?
+train,location,Individua la posizione di premi Vita nel bilancio.
+train,location,Localizza attivo nel documento.
+train,location,Dove viene descritto utile netto?
+train,location,Individua la posizione di passivo nel bilancio.
+train,location,Dove è riportata l'informazione su solvibilità?
+train,location,In che punto del bilancio si trova obbligazioni?
+train,location,Individua la posizione di flussi dell'attività di investimento nel bilancio.
+train,location,In che punto del bilancio si trova relazione della società di revisione?
+train,location,In quale pagina viene riportato imposte?
+train,location,In quale parte del documento compare flussi dell'attività di investimento?
+train,location,Individua la posizione di flussi dell'attività di finanziamento nel bilancio.
+train,location,In quale sezione posso trovare imposte?
+train,location,Dove viene descritto riserve matematiche?
+train,location,In quale parte del documento compare MCR?
+train,location,Dove devo andare per trovare stato patrimoniale?
+train,location,Indicami dove cercare obbligazioni nel documento.
+train,location,Su quali pagine viene trattato destinazione dell'utile?
+train,location,Quali pagine contengono flussi dell'attività di finanziamento?
+train,location,Dove si trova azioni e partecipazioni nel bilancio?
+train,location,Dove è riportata l'informazione su flussi di cassa?
+train,location,Dove posso leggere la parte relativa a assemblea?
+train,location,Quali pagine contengono azioni e partecipazioni?
+train,location,In quale sezione posso trovare investimenti immobiliari?
+train,location,Dove posso leggere la parte relativa a debiti?
+train,location,Dove devo andare per trovare sinistri?
+train,location,In quale pagina viene riportato riserve tecniche?
+train,location,Localizza flussi dell'attività di investimento nel documento.
+validation,location,Qual è la pagina di riferimento per patrimonio netto?
+validation,location,Dove posso trovare le informazioni relative a premi Danni?
+validation,location,Dove compare la voce patrimonio netto?
+validation,location,Qual è la pagina di riferimento per premi lordi contabilizzati?
+validation,location,Mi dici dove è collocato MCR nel documento?
+validation,location,In quale punto viene presentato distribuzione all'Azionista Unico?
+validation,location,In quale sezione è presente debiti?
+validation,location,Localizza la sezione dedicata a assemblea.
+validation,location,Dove compare la voce premi Danni?
+validation,location,Mi dici dove è collocato stato patrimoniale nel documento?
+validation,location,In quale punto viene presentato combined ratio?
+validation,location,Qual è la pagina di riferimento per debiti?
+validation,location,Qual è la pagina di riferimento per riserve tecniche?
+validation,location,Dove compare la voce riserva premi?
+validation,location,In quale sezione è presente patrimonio netto?
+validation,location,Quali sono le pagine di riferimento per onere lordo dei sinistri?
+validation,location,Qual è la pagina di riferimento per fondi pensione?
+validation,location,Dove posso trovare le informazioni relative a combined ratio?
+validation,location,Localizza la sezione dedicata a riserva premi.
+validation,location,Dove posso trovare le informazioni relative a relazione del Collegio Sindacale?
+validation,location,Quali sono le pagine di riferimento per investimenti?
+validation,location,Mi dici dove è collocato gestione Danni nel documento?
+validation,location,In quale punto viene presentato premi lordi contabilizzati?
+validation,location,In quale sezione è presente relazione del Collegio Sindacale?
+validation,location,Dove compare la voce riserve tecniche?
+validation,location,In quale sezione è presente riserva sinistri?
+validation,location,Quali sono le pagine di riferimento per attivo?
+validation,location,Mi dici dove è collocato conto economico nel documento?
+validation,location,Qual è la pagina di riferimento per premi Vita?
+validation,location,Dove compare la voce rendiconto finanziario?
+validation,location,Qual è la pagina di riferimento per stato patrimoniale?
+validation,location,In quale punto viene presentato gestione Danni?
+validation,location,Mi dici dove è collocato utile netto nel documento?
+validation,location,Dove posso trovare le informazioni relative a relazione della società di revisione?
+validation,location,Dove posso trovare le informazioni relative a SCR?
+validation,location,Qual è la pagina di riferimento per MCR?
+validation,location,Localizza la sezione dedicata a riserve tecniche.
+validation,location,In quale sezione è presente relazione sulla gestione?
+validation,location,In quale sezione è presente gestione Danni?
+validation,location,Mi dici dove è collocato combined ratio nel documento?
+test,location,A che pagina si trova risultato della gestione industriale?
+test,location,Quale parte del bilancio devo consultare per riassicurazione?
+test,location,Indicami la posizione nel documento di SCR.
+test,location,Indicami la posizione nel documento di gestione Vita.
+test,location,In che sezione viene affrontato expense ratio?
+test,location,Su quale pagina compare loss ratio?
+test,location,Su quale pagina compare relazione della società di revisione?
+test,location,Indicami la posizione nel documento di imposte.
+test,location,Quali pagine devo consultare per risultato della gestione finanziaria?
+test,location,Dove viene presentata la sezione su sinistri?
+test,location,A che pagina si trova premi lordi contabilizzati?
+test,location,Quali pagine devo consultare per relazione del Collegio Sindacale?
+test,location,Dove è possibile trovare distribuzione all'Azionista Unico?
+test,location,Dove è inserita la voce azioni e partecipazioni?
+test,location,Dove viene presentata la sezione su attivo?
+test,location,Dove è possibile trovare patrimonio netto?
+test,location,In che sezione viene affrontato investimenti immobiliari?
+test,location,In che sezione viene affrontato gestione Danni?
+test,location,Mi serve sapere dove cercare relazione sulla gestione.
+test,location,Dove è possibile trovare flussi dell'attività di investimento?
+test,location,Su quale pagina compare investimenti immobiliari?
+test,location,Quali pagine devo consultare per sinistri?
+test,location,Indicami la posizione nel documento di premi Vita.
+test,location,Quali pagine devo consultare per onere lordo dei sinistri?
+test,location,Dove è inserita la voce fondi pensione?
+test,location,Indicami la posizione nel documento di MCR.
+test,location,A che pagina si trova combined ratio?
+test,location,Mi serve sapere dove cercare assemblea.
+test,location,Quali pagine devo consultare per risultato della gestione industriale?
+test,location,Dove è inserita la voce premi Vita?
+test,location,Mi serve sapere dove cercare passivo.
+test,location,Dove viene presentata la sezione su gestione Vita?
+test,location,A che pagina si trova solvibilità?
+test,location,Dove viene presentata la sezione su risultato dell'esercizio?
+test,location,In che sezione viene affrontato gestione Vita?
+test,location,Dove è possibile trovare relazione del Collegio Sindacale?
+test,location,In che sezione viene affrontato fondi pensione?
+test,location,Dove è possibile trovare investimenti?
+test,location,A che pagina si trova destinazione dell'utile?
+test,location,A che pagina si trova gestione Danni?
+test,location,Dove è possibile trovare rendiconto finanziario?
+test,location,Dove viene presentata la sezione su assemblea?
+test,location,Su quale pagina compare premi Danni?
+test,location,Quale parte del bilancio devo consultare per fondi pensione?
+test,location,Quale parte del bilancio devo consultare per conto economico?
+test,location,Indicami la posizione nel documento di risultato dell'esercizio.
+test,location,Dove viene presentata la sezione su destinazione dell'utile?
+test,location,Dove è inserita la voce relazione della società di revisione?
+test,location,A che pagina si trova attivo?
+test,location,Su quale pagina compare risultato della gestione finanziaria?
+train,comparison,Confronta l'utile del 2023 con quello del 2025.
+train,comparison,Come sono cambiati i premi tra il 2023 e il 2024?
+train,comparison,Qual è la differenza nelle riserve tecniche tra il 2024 e il 2025?
+train,comparison,Confronta il risultato della Gestione Danni del 2023 con quello del 2025.
+train,comparison,Com'è cambiata la situazione patrimoniale tra il 2023 e il 2025?
+train,comparison,Quali differenze emergono negli investimenti tra il 2024 e il 2025?
+train,comparison,Confronta l'utile netto del 2023 con quello del 2024.
+train,comparison,Confronta l'utile netto del 2024 con quello del 2025.
+train,comparison,Come è cambiato l'utile tra il 2023 e il 2025?
+train,comparison,Qual è la variazione dell'utile della Gestione Vita tra il 2023 e il 2025?
+train,comparison,Come è cambiato il risultato della Gestione Danni dal 2023 al 2024?
+train,comparison,Qual è la differenza nel risultato della Gestione Vita tra il 2024 e il 2025?
+train,comparison,Confronta i premi contabilizzati del 2023 e del 2025.
+train,comparison,Come è cambiata la raccolta premi dal 2023 al 2024?
+train,comparison,I premi sono aumentati o diminuiti tra il 2024 e il 2025?
+train,comparison,Qual è la variazione dei premi della Gestione Danni tra il 2023 e il 2025?
+train,comparison,Confronta le riserve tecniche del 2023 con quelle del 2024.
+train,comparison,Come sono cambiate le riserve tecniche tra il 2023 e il 2025?
+train,comparison,Qual è la differenza nelle riserve sinistri tra il 2024 e il 2025?
+train,comparison,Confronta le riserve della Gestione Vita tra il 2023 e il 2025.
+train,comparison,Come è cambiato il patrimonio netto dal 2023 al 2025?
+train,comparison,Confronta l'attivo del 2023 con quello del 2024.
+train,comparison,Qual è la differenza nel passivo tra il 2024 e il 2025?
+train,comparison,Come è cambiata la situazione patrimoniale rispetto all'esercizio precedente?
+train,comparison,Confronta la composizione degli investimenti del 2023 e del 2025.
+train,comparison,Come sono variati gli investimenti tra il 2024 e il 2025?
+train,comparison,Quali differenze ci sono negli investimenti obbligazionari tra il 2023 e il 2025?
+train,comparison,Confronta i sinistri del 2023 con quelli del 2025.
+train,comparison,Come è cambiato il loss ratio tra il 2024 e il 2025?
+train,comparison,Qual è la variazione del combined ratio rispetto all'esercizio precedente?
