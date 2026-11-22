@@ -50,10 +50,12 @@ def extract_hybrid_pdf(pdf_path):
 def process_document_adaptive(year, document_info):
     cached = load_existing_ocr(document_info.get('ocr_path'))
     if cached is not None:
+        print("cached")
         df = cached.copy()
         df['page_extraction_method'] = 'ocr_cached'
         method = 'ocr_cached'
     else:
+        print("not cached")
         df = extract_hybrid_pdf(document_info['pdf_path'])
         method = 'hybrid_native_ocr'
     df['year'] = int(year)
