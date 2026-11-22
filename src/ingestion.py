@@ -1,3 +1,4 @@
+"""Indice 1: discovery PDF e associazione OCR, senza input interattivi Colab."""
 from pathlib import Path
 import re
 

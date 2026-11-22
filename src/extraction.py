@@ -1,7 +1,7 @@
 """Indice 2, estrazione nativa+OCR: porting delle funzioni del notebook."""
 from pathlib import Path
 import pandas as pd
-import fitz
+import pymupdf as fitz
 from PIL import Image
 import pytesseract
 
@@ -14,7 +14,7 @@ def load_existing_ocr(ocr_path):
         return None
     path = Path(ocr_path)
     if path.suffix.lower() == '.pkl':
-        df = pd.read_pickle(path) 
+        df = pd.read_pickle(path)  # Solo OCR pickle fidati: pickle può eseguire codice.
     elif path.suffix.lower() == '.csv':
         df = pd.read_csv(path)
     else:
