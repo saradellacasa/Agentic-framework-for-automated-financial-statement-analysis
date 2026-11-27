@@ -1,0 +1,43 @@
+# Esecuzione Colab notturna, TESI FINAL
+
+Questa modifica riguarda `src/full_pipeline.py` e **non cambia gli algoritmi** del notebook.
+
+## Che cosa fa
+
+- `--drive-root` indirizza tutti gli artefatti gestiti dalla CLI verso `TESI FINAL/artifacts` e i file visuali verso `TESI FINAL/visual`.
+- Prima del run salva su Drive una copia dei checkpoint della fase 2 in `TESI FINAL/processed`, ripristinando i checkpoint **mancanti** in `data/processed` quando necessario.
+- Conserva il caricamento automatico dei modelli Topic e Intent già previsto nella precedente revisione.
+- Il Visual Retrieval continua a usare le cache CSV incrementali già previste dal modulo originale.
+- Controlla prima dell'esecuzione che i PDF siano realmente disponibili nei percorsi del registro.
+
+## Limite importante
+
+**Non è un resume completo per stage**: le funzioni tra 03 e 10 condividono variabili e devono essere ricostruite nello stesso processo. In un nuovo run, 03 e 04 si rieseguono, i classificatori riutilizzano i modelli salvati, lo stage 09 può riprendere le proprie scansioni già presenti su Drive. L'intero stage 09 può comunque ripetere ulteriori operazioni. `execution_status.json` rimane descrittivo, non decide cosa saltare.
+
+## Colab, eseguire dopo aver fatto push e aggiornato la clone
+
+```python
+from google.colab import drive
+drive.mount('/content/drive')
+%cd /content/Agentic-framework-for-automated-financial-statement-analysis
+!pip install -q -r requirements.txt
+!python -m src.full_pipeline run --drive-root '/content/drive/MyDrive/TESI FINAL'
+```
+
+Assicurati che `data/raw/` contenga i tre PDF e che `data/processed` abbia i file prodotti dalla fase 2 (se erano stati salvati su Drive da una precedente esecuzione con `--drive-root`, vengono ripristinati automaticamente). Gli OCR non sono ricalcolati da questa CLI.
+
+**Prima esecuzione:** il training dei classificatori può essere ripetuto se il precedente runtime li aveva salvati solo in `/content/`; i checkpoint non si recuperano retroattivamente se sono andati perduti.
+
+**Disconnessione Colab:** il processo si interrompe. I file già scritti su Drive rimangono; il comando va avviato di nuovo manualmente, non riprende da solo in background.
+
+## Controllo file su Drive
+
+```python
+from pathlib import Path
+p = Path('/content/drive/MyDrive/TESI FINAL')
+for folder in ['processed', 'artifacts/models/topic', 'artifacts/models/intent', 'visual']:
+    q = p/folder
+    print(folder, q.exists(), len(list(q.iterdir())) if q.is_dir() else 0)
+```
+
+Non pubblicare su GitHub PDF, file di Drive, token o checkpoint.

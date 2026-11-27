@@ -9,6 +9,7 @@ import argparse
 import json
 import os
 import sys
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,6 +18,68 @@ STAGES = [
     "06_intent_classifier", "07_hybrid_retrieval", "08_text_generation",
     "09_visual_retrieval", "10_agent_orchestration",
 ]
+
+def _sync_processed(processed: Path, durable: Path) -> None:
+    """Restore missing stage-2 checkpoints, then back up local outputs to Drive.
+
+    This is storage synchronization, NOT a mechanism to skip execution stages.
+    Only files in data/processed are copied. Source PDFs must still exist locally.
+    """
+    processed.mkdir(parents=True, exist_ok=True)
+    durable.mkdir(parents=True, exist_ok=True)
+    names = ("documents_registry.json", "df_pages_final.pkl", "df_pages_2_3.pkl",
+             "df_pages.pkl", "df_pages_segmented.pkl", "df_pages_structurally_checked.pkl")
+    for name in names:
+        local, saved = processed / name, durable / name
+        if not local.exists() and saved.is_file():
+            shutil.copy2(saved, local)
+            print(f"[RESTORED stage2] {name}", flush=True)
+        if local.is_file() and (not saved.exists() or
+                local.stat().st_size != saved.stat().st_size or
+                local.stat().st_mtime > saved.stat().st_mtime + 1):
+            temp = saved.with_name(saved.name + ".incomplete")
+            shutil.copy2(local, temp)
+            os.replace(temp, saved)
+            print(f"[BACKUP stage2] {name}", flush=True)
+
+
+def _check_pdfs(project: Path, processed: Path) -> None:
+    registry_path = processed / "documents_registry.json"
+    if not registry_path.exists():
+        raise FileNotFoundError(f"Missing {registry_path}. Run `python -m src.cli import` first.")
+    registry = json.loads(registry_path.read_text(encoding="utf8"))
+    missing = [f"{year}: {info.get('pdf_path')}" for year, info in registry.items()
+               if not Path(info.get("pdf_path", "")).is_file()]
+    if missing:
+        raise FileNotFoundError("PDF files missing from recorded paths: " + "; ".join(missing)
+                                + ". Restore data/raw and rerun `python -m src.cli import`.")
+
+
+def _storage(project: Path, artifacts_dir: str, visual_dir: str | None,
+             drive_root: str | None) -> tuple[Path, Path, Path | None]:
+    if drive_root:
+        root = Path(drive_root).expanduser().resolve()
+        if not Path("/content/drive/MyDrive").is_dir():
+            raise FileNotFoundError("Google Drive is not mounted. Call drive.mount('/content/drive') first.")
+        if not root.is_relative_to(Path("/content/drive/MyDrive")):
+            raise ValueError("--drive-root must be within /content/drive/MyDrive")
+        root.mkdir(parents=True, exist_ok=True)
+        output = root / "artifacts"
+        visual_root = root / "visual"
+    else:
+        root = None
+        output = Path(artifacts_dir).expanduser()
+        if not output.is_absolute():
+            output = project / output
+        visual_root = Path(visual_dir).expanduser() if visual_dir else output / "visual"
+        if not visual_root.is_absolute():
+            visual_root = project / visual_root
+    output = output.resolve()
+    visual_root = visual_root.resolve()
+    output.mkdir(parents=True,exist_ok=True)
+    visual_root.mkdir(parents=True,exist_ok=True)
+    return output, visual_root, root
+
 
 def _bootstrap(project: Path, processed: Path, datasets: Path):
     import numpy as np
@@ -62,23 +125,17 @@ def _bootstrap(project: Path, processed: Path, datasets: Path):
 def run_until(until: str="10_agent_orchestration", project: str=".",
               processed: str="data/processed", datasets: str="data/datasets",
               artifacts_dir: str="data/artifacts", visual_dir: str | None=None,
-              force_train: bool=False):
+              force_train: bool=False, drive_root: str | None=None):
     import pandas as pd
     import faiss
     project=Path(project).resolve()
     processed=(project/processed).resolve()
     datasets=(project/datasets).resolve()
+    output, visual_root, durable_root = _storage(project,artifacts_dir,visual_dir,drive_root)
+    if durable_root is not None:
+        _sync_processed(processed, durable_root / "processed")
+    _check_pdfs(project,processed)
     ctx=_bootstrap(project,processed,datasets)
-    output=Path(artifacts_dir).expanduser()
-    if not output.is_absolute():
-        output=project/output
-    output=output.resolve()
-    output.mkdir(parents=True,exist_ok=True)
-    visual_root=(Path(visual_dir).expanduser() if visual_dir else output / "visual")
-    if not visual_root.is_absolute():
-        visual_root=project/visual_root
-    visual_root=visual_root.resolve()
-    visual_root.mkdir(parents=True,exist_ok=True)
     # The original notebook modules share one namespace. Cached models are loaded
     # into that namespace instead of pretending each stage is process-independent.
     ctx.update({"ARTIFACTS_DIR":output, "VISUAL_ROOT":visual_root,
@@ -123,17 +180,19 @@ def main():
     run.add_argument("--artifacts-dir",default="data/artifacts",help="Persistent folder for model checkpoints and indices")
     run.add_argument("--visual-dir",default=None,help="Persistent folder for visual CSV/crops (default: artifacts/visual)")
     run.add_argument("--force-train",action="store_true",help="Re-train classifiers even if cached weights exist")
+    run.add_argument("--drive-root",default=None,help="Drive folder containing artifacts/, visual/, processed/ (e.g. /content/drive/MyDrive/TESI FINAL)")
     ask=sub.add_parser("ask",help="Run pipeline and ask one question (loads models)")
     ask.add_argument("question")
     ask.add_argument("--project",default=".")
     ask.add_argument("--artifacts-dir",default="data/artifacts")
     ask.add_argument("--visual-dir",default=None)
+    ask.add_argument("--drive-root",default=None)
     args=parser.parse_args()
     if args.command=="run":
         run_until(args.until,args.project,args.processed,args.datasets,
-                  args.artifacts_dir,args.visual_dir,args.force_train)
+                  args.artifacts_dir,args.visual_dir,args.force_train,args.drive_root)
     else:
-        ctx=run_until(project=args.project,artifacts_dir=args.artifacts_dir,visual_dir=args.visual_dir)
+        ctx=run_until(project=args.project,artifacts_dir=args.artifacts_dir,visual_dir=args.visual_dir,drive_root=args.drive_root)
         names=["agentic_financial_assistant", "run_agentic_financial_assistant",
                "agentic_pipeline", "answer_financial_question"]
         found={key:ctx[key] for key in names if callable(ctx.get(key))}
