@@ -177,15 +177,22 @@ def compute_intent_metrics(eval_pred):
     }
 
 
+intent_model_dir = Path(ARTIFACTS_DIR) / "models" / "intent"
+intent_model_dir.mkdir(parents=True, exist_ok=True)
+intent_cached = (intent_model_dir / "config.json").exists() and any(
+    (intent_model_dir / name).exists() for name in ("model.safetensors", "pytorch_model.bin")
+) and not FORCE_TRAIN
+print(f"Intent model: {'loading cached checkpoint' if intent_cached else 'training required'}: {intent_model_dir}")
+
 intent_model = AutoModelForSequenceClassification.from_pretrained(
-    INTENT_MODEL_CHECKPOINT,
+    str(intent_model_dir) if intent_cached else INTENT_MODEL_CHECKPOINT,
     num_labels=len(INTENT_LABEL_MAP),
     id2label=INTENT_ID2LABEL,
     label2id=INTENT_LABEL_MAP
 )
 
 intent_training_args = TrainingArguments(
-    output_dir="./deberta_intent_classifier",
+    output_dir=str(intent_model_dir / "training"),
     learning_rate=2e-5,
     per_device_train_batch_size=8,
     per_device_eval_batch_size=8,
@@ -208,8 +215,13 @@ intent_trainer = Trainer(
     compute_metrics=compute_intent_metrics
 )
 
-print("Training DeBERTa Intent...")
-intent_trainer.train()
+if not intent_cached:
+    print("Training DeBERTa Intent...")
+    intent_trainer.train()
+    intent_trainer.save_model(str(intent_model_dir))
+    intent_tokenizer.save_pretrained(str(intent_model_dir))
+else:
+    print("[CACHE] Intent classifier: skipping training, model restored.")
 
 # ==================================================================
 # Original notebook cell 89 | 06_intent_classifier

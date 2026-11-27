@@ -269,7 +269,13 @@ def compute_metrics(eval_pred):
 # ==================================================================
 import shutil
 
-shutil.rmtree("./deberta_query_classifier", ignore_errors=True)
+# Training checkpoints are persistent; never delete them on normal runs.
+topic_model_dir = Path(ARTIFACTS_DIR) / "models" / "topic"
+topic_model_dir.mkdir(parents=True, exist_ok=True)
+topic_cached = (topic_model_dir / "config.json").exists() and any(
+    (topic_model_dir / name).exists() for name in ("model.safetensors", "pytorch_model.bin")
+) and not FORCE_TRAIN
+print(f"Topic model: {'loading cached checkpoint' if topic_cached else 'training required'}: {topic_model_dir}")
 
 if "trainer" in globals():
     del trainer
@@ -278,12 +284,12 @@ if "model" in globals():
     del model
 
 model = AutoModelForSequenceClassification.from_pretrained(
-    model_checkpoint,
+    str(topic_model_dir) if topic_cached else model_checkpoint,
     num_labels=13
 ).to(device)
 
 training_args = TrainingArguments(
-    output_dir="./deberta_query_classifier",
+    output_dir=str(topic_model_dir / "training"),
     learning_rate=2e-5,
     per_device_train_batch_size=8,
     per_device_eval_batch_size=8,
@@ -312,15 +318,18 @@ print("Device:", next(model.parameters()).device)
 # ==================================================================
 # Original notebook cell 67 | 05_topic_classifier
 # ==================================================================
-trainer.train()
+if not topic_cached:
+    trainer.train()
+else:
+    print("[CACHE] Topic classifier: skipping training, model restored.")
 
 # ==================================================================
 # Original notebook cell 72 | 05_topic_classifier
 # ==================================================================
-save_path = "deberta_query_classifier"
-
-trainer.save_model(save_path)
-tokenizer.save_pretrained(save_path)
+save_path = str(topic_model_dir)
+if not topic_cached:
+    trainer.save_model(save_path)
+    tokenizer.save_pretrained(save_path)
 
 print(f"Modello DeBERTa salvato in: {save_path}")
 

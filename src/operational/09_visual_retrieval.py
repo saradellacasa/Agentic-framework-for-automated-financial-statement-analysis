@@ -66,7 +66,7 @@ import fitz
 
 def get_visual_screening_path(year):
     return os.path.join(
-        "/content/drive/MyDrive/TESI",
+        str(Path(VISUAL_ROOT)),
         f"visual_page_screening_{int(year)}.csv"
     )
 
@@ -556,7 +556,7 @@ def describe_pdf_page_for_retrieval(
 # 14.4 BUILD VISUAL DESCRIPTION KB - MULTI-YEAR
 # ============================================================
 
-VISUAL_KB_PATH = "/content/drive/MyDrive/TESI/visual_descriptions_kb.csv"
+VISUAL_KB_PATH = str(Path(VISUAL_ROOT) / 'visual_descriptions_kb.csv')
 VISUAL_BATCH_SIZE = 124
 
 if os.path.exists(VISUAL_KB_PATH):
@@ -739,7 +739,7 @@ print(df_visual_descriptions.groupby("year").size())
 # 14.5 PREPARE VISUAL RETRIEVAL KB - MULTI-YEAR
 # ============================================================
 
-VISUAL_KB_PATH = "/content/drive/MyDrive/TESI/visual_descriptions_kb.csv"
+VISUAL_KB_PATH = str(Path(VISUAL_ROOT) / 'visual_descriptions_kb.csv')
 
 if not os.path.exists(VISUAL_KB_PATH):
     raise FileNotFoundError("Visual Description KB non trovata.")
@@ -2043,7 +2043,7 @@ def rank_table_descriptions(query, table_descriptions, semantic_weight=0.75, lex
 # ==================================================================
 # Original notebook cell 189 | 09_visual_retrieval
 # ==================================================================
-CONSERVATIVE_VISUAL_DIR = "/content/drive/MyDrive/TESI/conservative_visual_evidence"
+CONSERVATIVE_VISUAL_DIR = str(Path(VISUAL_ROOT) / 'conservative_visual_evidence')
 os.makedirs(CONSERVATIVE_VISUAL_DIR, exist_ok=True)
 
 def save_full_page_evidence(pdf_path, year, page_number, output_dir, zoom=3, rotation=0):
@@ -2211,18 +2211,18 @@ def resolve_visual_page(pdf_path, year, page_number, expected_table_count, zoom=
 import os
 import pandas as pd
 
-TABLE_CROP_DIR = "/content/drive/MyDrive/TESI/localized_table_crops"
+TABLE_CROP_DIR = str(Path(VISUAL_ROOT) / 'localized_table_crops')
 
 TABLE_MAP_PROGRESS_PATH = (
-    "/content/drive/MyDrive/TESI/table_localization_map_progress.csv"
+    str(Path(VISUAL_ROOT) / 'table_localization_map_progress.csv')
 )
 
 TABLE_STATUS_PATH = (
-    "/content/drive/MyDrive/TESI/table_localization_status.csv"
+    str(Path(VISUAL_ROOT) / 'table_localization_status.csv')
 )
 
 TABLE_MAP_FINAL_PATH = (
-    "/content/drive/MyDrive/TESI/table_localization_map_final.csv"
+    str(Path(VISUAL_ROOT) / 'table_localization_map_final.csv')
 )
 
 
@@ -2247,10 +2247,10 @@ for path in [TABLE_STATUS_PATH, TABLE_MAP_PROGRESS_PATH, TABLE_MAP_FINAL_PATH]:
 # ==================================================================
 # Original notebook cell 192 | 09_visual_retrieval
 # ==================================================================
-TABLE_CROP_DIR = "/content/drive/MyDrive/TESI/localized_table_crops"
-TABLE_MAP_PROGRESS_PATH = "/content/drive/MyDrive/TESI/table_localization_map_progress.csv"
-TABLE_STATUS_PATH = "/content/drive/MyDrive/TESI/table_localization_status.csv"
-TABLE_MAP_FINAL_PATH = "/content/drive/MyDrive/TESI/table_localization_map_final.csv"
+TABLE_CROP_DIR = str(Path(VISUAL_ROOT) / 'localized_table_crops')
+TABLE_MAP_PROGRESS_PATH = str(Path(VISUAL_ROOT) / 'table_localization_map_progress.csv')
+TABLE_STATUS_PATH = str(Path(VISUAL_ROOT) / 'table_localization_status.csv')
+TABLE_MAP_FINAL_PATH = str(Path(VISUAL_ROOT) / 'table_localization_map_final.csv')
 
 def build_table_localization_map(pages_by_year, output_dir, progress_path, status_path, final_path, zoom=3):
     os.makedirs(output_dir, exist_ok=True)

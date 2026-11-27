@@ -1,1 +1,20 @@
-tmp.txt
+# Python caches and local settings
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+# Generated artifacts and runtime output
+data/processed/
+data/artifacts/
+data/evaluation_outputs/
+*.py.bak
+*.py.pre_cache_backup
+# Model weights/checkpoints
+/deberta_query_classifier/
+/deberta_intent_classifier/
+/outputs/
+*.log

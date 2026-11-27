@@ -9,6 +9,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 STAGES = [
@@ -59,15 +60,31 @@ def _bootstrap(project: Path, processed: Path, datasets: Path):
     return ctx
 
 def run_until(until: str="10_agent_orchestration", project: str=".",
-              processed: str="data/processed", datasets: str="data/datasets"):
+              processed: str="data/processed", datasets: str="data/datasets",
+              artifacts_dir: str="data/artifacts", visual_dir: str | None=None,
+              force_train: bool=False):
     import pandas as pd
     import faiss
     project=Path(project).resolve()
     processed=(project/processed).resolve()
     datasets=(project/datasets).resolve()
     ctx=_bootstrap(project,processed,datasets)
-    output=project/"data/artifacts"
+    output=Path(artifacts_dir).expanduser()
+    if not output.is_absolute():
+        output=project/output
+    output=output.resolve()
     output.mkdir(parents=True,exist_ok=True)
+    visual_root=(Path(visual_dir).expanduser() if visual_dir else output / "visual")
+    if not visual_root.is_absolute():
+        visual_root=project/visual_root
+    visual_root=visual_root.resolve()
+    visual_root.mkdir(parents=True,exist_ok=True)
+    # The original notebook modules share one namespace. Cached models are loaded
+    # into that namespace instead of pretending each stage is process-independent.
+    ctx.update({"ARTIFACTS_DIR":output, "VISUAL_ROOT":visual_root,
+                "FORCE_TRAIN":force_train, "Path":Path})
+    print(f"Persistent artifacts directory: {output}",flush=True)
+    print(f"Visual files directory: {visual_root}",flush=True)
     modules=Path(__file__).parent/"operational"
     for name in STAGES:
         print(f"\n{'='*72}\nRunning stage {name}\n{'='*72}",flush=True)
@@ -85,6 +102,11 @@ def run_until(until: str="10_agent_orchestration", project: str=".",
             faiss.write_index(ctx["index"],str(output/"text_index.faiss"))
         if name=="09_visual_retrieval" and "visual_index" in ctx:
             faiss.write_index(ctx["visual_index"],str(output/"visual_index.faiss"))
+        # Observational manifest only: this is not used to skip stages.
+        manifest_path=output/"execution_status.json"
+        status=json.loads(manifest_path.read_text(encoding="utf8")) if manifest_path.exists() else {}
+        status[name]={"state":"completed", "timestamp_utc":datetime.now(timezone.utc).isoformat()}
+        manifest_path.write_text(json.dumps(status,indent=2),encoding="utf8")
         (output/"last_completed_stage.txt").write_text(name,encoding="utf8")
         if name==until:
             break
@@ -98,14 +120,20 @@ def main():
     run.add_argument("--project",default=".")
     run.add_argument("--processed",default="data/processed")
     run.add_argument("--datasets",default="data/datasets")
+    run.add_argument("--artifacts-dir",default="data/artifacts",help="Persistent folder for model checkpoints and indices")
+    run.add_argument("--visual-dir",default=None,help="Persistent folder for visual CSV/crops (default: artifacts/visual)")
+    run.add_argument("--force-train",action="store_true",help="Re-train classifiers even if cached weights exist")
     ask=sub.add_parser("ask",help="Run pipeline and ask one question (loads models)")
     ask.add_argument("question")
     ask.add_argument("--project",default=".")
+    ask.add_argument("--artifacts-dir",default="data/artifacts")
+    ask.add_argument("--visual-dir",default=None)
     args=parser.parse_args()
     if args.command=="run":
-        run_until(args.until,args.project,args.processed,args.datasets)
+        run_until(args.until,args.project,args.processed,args.datasets,
+                  args.artifacts_dir,args.visual_dir,args.force_train)
     else:
-        ctx=run_until(project=args.project)
+        ctx=run_until(project=args.project,artifacts_dir=args.artifacts_dir,visual_dir=args.visual_dir)
         names=["agentic_financial_assistant", "run_agentic_financial_assistant",
                "agentic_pipeline", "answer_financial_question"]
         found={key:ctx[key] for key in names if callable(ctx.get(key))}
