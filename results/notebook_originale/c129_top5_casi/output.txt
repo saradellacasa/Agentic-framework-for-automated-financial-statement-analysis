@@ -1,0 +1,83 @@
+CASES WITHOUT AN ANNOTATED PAGE IN B TOP 5: 2
+
+=====================================================================================
+CASE: C15
+QUESTION: Qual è l'utile netto complessivo nel 2025?
+TARGET YEARS: [2025]
+ANNOTATED PAGES: {2025: [313, 314]}
+
+ A - Operational
+
+1. Year=2025 | Page=220 | Section=Relazione sulla gestione | Annotated=False
+TEXT: Relazione sulla Gestione 9 L'andamento economico complessivo Utile netto A 15482 migliia L'utile nelto dl periodo è in aumento di 15.482 migliaia rispetto al precedente esercizio grazie in parliolare al netto miglioramento della gestione finanziaria, 1.180.954 migliaia Risultato della gestione industriale | saldo cella gestione industile regisia un
+
+2. Year=2025 | Page=25 | Section=Prospetti contabili | Annotated=False
+TEXT: 88 Generali talia lancio d'Esercizio 2025 CONTO ECONOMICO Valori dell'esercizio È. CONTO TECNICO DEI RAMI DANNI 4. PREMI DI COMPETENZA, AL NETTO DELLE CESSIONI IN RIASSICURAZIONE a) Premi lordi contabilizzati 1___B.649.447.220, b) (-) Premi ceduti in riassicurazione ‘271.677. 465.930 ) Variazione dell'importo lordo della riserva premi 3___309.,637.
+
+3. Year=2025 | Page=123 | Section=Nota integrativa | Annotated=False
+TEXT: 186 Generali italia Bilancio c'Eserozio 2025 Direzione e coordinamento Informazioni ai sensi dell’art. 2497 bis del codice civile La Società è sottoposta allattità di direzione e coordinamento — Perquanto riguarda TIVA, sì corda che la Società dal 1° genneio di Assicurazioni Generali S.p.A., di cui sî riporta il prospetto 2020 ha aderto al “Gruppo 
+
+4. Year=2025 | Page=315 | Section=Verbale assemblea | Annotated=False
+TEXT: - udite l'esposizione dell'argomento di cui al primo punto della Parte Ordinaria all'Ordine del Giorno e la proposta di deliberazione; - visto il Bilancio chiuso al 31 (trentuno) dicembre 2025 (duemi lavent icinque) ; - preso atto della relazione del Consiglio di Amministra- zione, nonché delle relazioni del Collegio Sindacale e della Società di Re
+
+5. Year=2025 | Page=73 | Section=Nota integrativa | Annotated=False
+TEXT: 196 Generali talia soci c'ESerczio 202 8.4 c) Riepilogo dei movimenti del patrimonio netto degli ultimi tre esercizi e TETEED) Risena Riserva da Riserva Riserva Risena di Riserva di" "di sovsp, "Gi "gi alia. valuta. rai Capitale © emisioni cvalutez. rimtaz, "LAS" L266 "Di sociale ‘zioni Visentini _ Cespti 30/12/1991 23/12/2008 18612008 Apertura del
+
+ B - Grid Search
+
+1. Year=2025 | Page=25 | Section=Prospetti contabili | Annotated=False
+TEXT: 88 Generali talia lancio d'Esercizio 2025 CONTO ECONOMICO Valori dell'esercizio È. CONTO TECNICO DEI RAMI DANNI 4. PREMI DI COMPETENZA, AL NETTO DELLE CESSIONI IN RIASSICURAZIONE a) Premi lordi contabilizzati 1___B.649.447.220, b) (-) Premi ceduti in riassicurazione ‘271.677. 465.930 ) Variazione dell'importo lordo della riserva premi 3___309.,637.
+
+2. Year=2025 | Page=123 | Section=Nota integrativa | Annotated=False
+TEXT: 186 Generali italia Bilancio c'Eserozio 2025 Direzione e coordinamento Informazioni ai sensi dell’art. 2497 bis del codice civile La Società è sottoposta allattità di direzione e coordinamento — Perquanto riguarda TIVA, sì corda che la Società dal 1° genneio di Assicurazioni Generali S.p.A., di cui sî riporta il prospetto 2020 ha aderto al “Gruppo 
+
+3. Year=2025 | Page=73 | Section=Nota integrativa | Annotated=False
+TEXT: 196 Generali talia soci c'ESerczio 202 8.4 c) Riepilogo dei movimenti del patrimonio netto degli ultimi tre esercizi e TETEED) Risena Riserva da Riserva Riserva Risena di Riserva di" "di sovsp, "Gi "gi alia. valuta. rai Capitale © emisioni cvalutez. rimtaz, "LAS" L266 "Di sociale ‘zioni Visentini _ Cespti 30/12/1991 23/12/2008 18612008 Apertura del
+
+4. Year=2025 | Page=59 | Section=Nota integrativa | Annotated=False
+TEXT: sul recdito provenienti da INA annuali del debito maturato al 31 dicembre 2024. Il Assitalia per 47.780 migliaia © il credito d'imposta per versamento della prima quota, assolto entro il termine di Ecobonus 110% per 707.037 migliia. | credili per imposte giugno 2025, ha comportato la contestuale rilevazione della anticipate si riferiscono a poste c
+
+5. Year=2025 | Page=120 | Section=Nota integrativa | Annotated=False
+TEXT: Bilancio d'Esercizio 188 22.4 Trasferimento dei titoli dal comparto 22.5 Risultati conseguiti sull’operatività in durevole a quello non durevole e viceversa o strumenti finanziari derivati dismissione anticipata di titoli durevoli Nel corso dell'esercizio la Compagnia ha efttato raserimerti _ Le operazioni di copertura dell altilà e passività (4 ri
+
+=====================================================================================
+CASE: C22
+QUESTION: Confronta i premi contabilizzati dei rami Danni tra il 2023 e il 2025
+TARGET YEARS: [2023, 2025]
+ANNOTATED PAGES: {2023: [99, 100], 2025: [94, 95]}
+
+ A - Operational
+
+1. Year=2025 | Page=118 | Section=Nota integrativa | Annotated=False
+TEXT: Bilancio d'Esercizio 181 22.2 Prospetto riepilogativo dei premi contabilizzati del lavoro diretto — (allegato 31) e = e]ee\]\e\m {n migliaia ci euro) Gestione danni Gestione vita Totale Stabilimento, LP.S.__ Stabilimento LP.S._ Stabilimento LPS Premi contabilizzati i talia 8.144.472 010.132.330 0 18276802 o in atri Stati dell'Unione Europea 0) 88.7
+
+2. Year=2023 | Page=117 | Section=Nota integrativa | Annotated=False
+TEXT: tes Generali tati Bianco Cso 2023 Direzione e coordinamento Informazioni ai sensi dell'art. 2497 bis del Codice civile La Sogetà è sotopostaalltivtà i direzione e coordinamento | replogalivo del dl essenziali del'limo biancio d'esercizio dI Assicurazioni General SpA. dicu sì riporta i prospetto approvato Sq 0) Dridenco complessivo 17605 Cine a “Fre
+
+3. Year=2025 | Page=123 | Section=Nota integrativa | Annotated=False
+TEXT: 186 Generali italia Bilancio c'Eserozio 2025 Direzione e coordinamento Informazioni ai sensi dell’art. 2497 bis del codice civile La Società è sottoposta allattità di direzione e coordinamento — Perquanto riguarda TIVA, sì corda che la Società dal 1° genneio di Assicurazioni Generali S.p.A., di cui sî riporta il prospetto 2020 ha aderto al “Gruppo 
+
+4. Year=2023 | Page=37 | Section=Nota integrativa | Annotated=False
+TEXT: ll'eercizio successivo a quello in La slma delle risemve per siisiri avvenuti ma non ancora esame. denunciati (IBNR) poggia su una metodologia statistico attuariale do i 06 tai parte di nata tecnica trovano | E SETA li rumero ateso delle denunce tardive, a cui iene Hiancio corrente, tali me + licato un costo medio specifico per Ramo/Tipologia in li
+
+5. Year=2025 | Page=108 | Section=Nota integrativa | Annotated=False
+TEXT: Bilancio d'Esercizio mi 20.3 Assicurazioni danni e vita 20.3.1. Prospetto di sintesi dei conti tecnici riepilogativi di tutti i rami danni e vita — portafoglio estero — (allegato 29) (in miglia di euro) Rami danni Rami vita Lavoro diretto al lordo (#) Premi contabilizzati 1.190 DI ()_ Variazione della riserva premi dei rami danni 256 c)_ Onerîrelat
+
+ B - Grid Search
+
+1. Year=2023 | Page=37 | Section=Nota integrativa | Annotated=False
+TEXT: ll'eercizio successivo a quello in La slma delle risemve per siisiri avvenuti ma non ancora esame. denunciati (IBNR) poggia su una metodologia statistico attuariale do i 06 tai parte di nata tecnica trovano | E SETA li rumero ateso delle denunce tardive, a cui iene Hiancio corrente, tali me + licato un costo medio specifico per Ramo/Tipologia in li
+
+2. Year=2023 | Page=39 | Section=Nota integrativa | Annotated=False
+TEXT: n premio. Gli annullamenti, derivanti da stoni riassicurazione, quale contropariia delle operazioni rilevate nei _ tecnici di ito emessi nell'esercizio, sono portati in detrazione del conti correnti intestati alle compagnie cedenti. Per maggiori premi. mente. gli annullamenti dervani da” valutazioni dettagli si rinvia a quanto riportato nella parte
+
+3. Year=2025 | Page=41 | Section=Nota integrativa | Annotated=False
+TEXT: Gli annullamenti derivanti da stomi riassicurazione, quale controparita delle operazioni rlevale nei _ tecnici i oli emessi nell'esercizio, sono portati i detrazione dei conti correnti intestati alle compagnie cedenti, Per maggiori premi; mentre, gli annulement derivanti da_ valutazioni deltagi si invia a quanto riportato nell parte B punti 6.3 e 1
+
+4. Year=2025 | Page=118 | Section=Nota integrativa | Annotated=False
+TEXT: Bilancio d'Esercizio 181 22.2 Prospetto riepilogativo dei premi contabilizzati del lavoro diretto — (allegato 31) e = e]ee\]\e\m {n migliaia ci euro) Gestione danni Gestione vita Totale Stabilimento, LP.S.__ Stabilimento LP.S._ Stabilimento LPS Premi contabilizzati i talia 8.144.472 010.132.330 0 18276802 o in atri Stati dell'Unione Europea 0) 88.7
+
+5. Year=2025 | Page=25 | Section=Prospetti contabili | Annotated=False
+TEXT: 88 Generali talia lancio d'Esercizio 2025 CONTO ECONOMICO Valori dell'esercizio È. CONTO TECNICO DEI RAMI DANNI 4. PREMI DI COMPETENZA, AL NETTO DELLE CESSIONI IN RIASSICURAZIONE a) Premi lordi contabilizzati 1___B.649.447.220, b) (-) Premi ceduti in riassicurazione ‘271.677. 465.930 ) Variazione dell'importo lordo della riserva premi 3___309.,637.
+
+ANALYSIS COMPLETED

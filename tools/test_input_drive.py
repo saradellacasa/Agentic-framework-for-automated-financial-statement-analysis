@@ -730,18 +730,20 @@ class Results(Base):
         self.export("09")
         folder = self.paths.results / "09_retrieval_visuale"
         self.assertEqual(list(folder.glob("log_esecuzione*")), [])
-        cmp_ = self.table("09", "confronto_tesi.csv")
-        row = cmp_[cmp_["grandezza"] == "pagine candidate dallo screening"].iloc[0]
-        self.assertEqual((int(float(row["esecuzione"])), row["fonte"]), (598, "log fase 09 (vecchia esecuzione)"))
+        # no value is taken from a log: without the screening files there is no number to compare
+        self.assertFalse((folder / "confronto_tesi.csv").exists() and "pagine candidate dallo screening"
+                         in (folder / "confronto_tesi.csv").read_text())
 
-    def test_phase_07_configuration_can_come_from_the_old_log(self):
-        self.old_log("Running stage 07_hybrid_retrieval\nOperational text retrieval: {'faiss_weight': 0.15, "
-                     "'bm25_weight': 0.5, 'metadata_weight': 0.35} threshold: 0.4\n")
+    def test_phase_07_configuration_comes_from_the_code_never_from_the_old_log(self):
+        self.old_log("Running stage 07_hybrid_retrieval\nOperational text retrieval: {'faiss_weight': 0.99, "
+                     "'bm25_weight': 0.0, 'metadata_weight': 0.01} threshold: 0.9\n")
         self.export("07")
+        cmp_ = self.table("07", "confronto_tesi.csv")
+        row = cmp_[cmp_["grandezza"] == "faiss_weight"].iloc[0]
+        self.assertEqual((float(row["esecuzione"]), row["origine"]), (0.15, "CODICE"))
         status = self.table("07")
         row = status[status["name"] == "Configurazione finale del retrieval testuale"].iloc[0]
-        self.assertEqual(row["status"], "RIUSATO")
-        self.assertIn("vecchia", row["note"])
+        self.assertEqual((row["status"], row["origin"]), ("GENERATO", "CODICE"))
 
     def test_new_results_never_share_the_folder_of_the_previous_version(self):
         self.assertEqual(self.paths.results, self.paths.final / "risultati_tesi_segmentazione_corretta")
@@ -752,18 +754,16 @@ class Results(Base):
         self.assertEqual(old.read_text(), "vecchio")
         self.assertEqual([p.name for p in old.parent.iterdir()], [old.name])
 
-    def test_values_from_the_old_log_are_labelled_in_the_files_themselves(self):
-        self.old_log("Running stage 07_hybrid_retrieval\nOperational text retrieval: {'faiss_weight': 0.15, "
-                     "'bm25_weight': 0.5, 'metadata_weight': 0.35} threshold: 0.4\n"
-                     "Running stage 08_text_generation\nCompute dtype: float16\n"
-                     "Running stage 10_agent_orchestration\n15.11 caricata\n")
+    def test_nothing_from_the_old_log_reaches_the_new_results(self):
+        self.old_log("Running stage 07_hybrid_retrieval\nMARCATORE_VECCHIO\n"
+                     "Running stage 08_text_generation\nCompute dtype: float16 MARCATORE_VECCHIO\n"
+                     "Running stage 10_agent_orchestration\n15.11 caricata MARCATORE_VECCHIO\n")
         self.export("07", "08", "10")
-        r = self.paths.results
-        for path in (r / "07_retrieval_ibrido" / "configurazione_finale_retrieval.json",
-                     r / "08_generazione_testuale" / "configurazione_generatore.json",
-                     r / "10_orchestrazione_routing" / "componenti_agentici_caricati.csv"):
-            with self.subTest(file=path.name):
-                self.assertIn("vecchia esecuzione", path.read_text(encoding="utf-8"))
+        for path in self.paths.results.rglob("*"):
+            if path.is_file() and path.suffix in (".json", ".csv", ".txt", ".md"):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotIn("MARCATORE_VECCHIO", text, path.name)
+                self.assertNotIn("float16", text, path.name)
 
     def test_phase_05_records_which_topic_model_is_used(self):
         for fill, expected in ((2, "originale"), (1, "attuale")):
@@ -791,7 +791,7 @@ class Results(Base):
         self.export("05", verify_models=True)
         status = self.table("05")
         self.assertEqual(list(status[status["status"] == "MANCANTE"]["note"].str.contains("errore")).count(True), 0)
-        metrics = self.table("05", "verifica_modello_tesi_metriche.csv")
+        metrics = self.table("05", "metriche_ricalcolate.csv")
         self.assertEqual(int(metrics["n"].iloc[0]), 13)
 
     def test_kb_comparison_detects_different_sections(self):

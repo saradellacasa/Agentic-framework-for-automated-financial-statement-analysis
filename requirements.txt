@@ -20,3 +20,6 @@ plotly
 sentencepiece 
 protobuf
 rank_bm25
+opencv-python-headless
+scipy
+ipython

@@ -1,0 +1,2 @@
+,faiss_weight,bm25_weight,metadata_weight,objective,year_hit@5,mrr,complete@5,comparison_complete@5,selected_complete,min_family_hit@5,min_style_hit@5
+0,0.15,0.25,0.6,0.5366,0.8125,0.3049,0.7083,0.0,0.75,0.7778,0.6667

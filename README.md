@@ -61,7 +61,7 @@ La cartella visuale (`--visual-dir`) contiene screening, descrizioni delle pagin
 ## Limitazioni documentate
 
 - Le celle originarie contengono effetti collaterali e dipendenze tra stage; mantenuti per fedeltà all'implementazione della ricerca.
-- Non sono stati aggiunti i benchmark e le molteplici revisioni di LLM-as-a-Judge, assenti dall'archivio della repository ricevuta. Non dichiarare riproducibili tali valutazioni finché non vengono migrate dal notebook originale.
+- **Riproducibilità dei risultati della tesi:** vedi `RIPRODUCIBILITA.md`. Il notebook `notebooks/TESI_pipeline_fasi_01_10_e_risultati.ipynb` si esegue in ordine B (pipeline), A (analisi e confronto), C (end-to-end, disattivato). Il protocollo LLM-as-a-Judge è nella parte C e non è mai stato rieseguito in questa revisione.
 - I file originali possono contenere dati da non distribuire pubblicamente. Valuta prima di rendere pubblica la repository.
 - Nessuna esecuzione end-to-end con GPU è stata condotta durante questa revisione.
 

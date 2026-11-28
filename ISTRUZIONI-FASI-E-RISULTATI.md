@@ -64,30 +64,42 @@ Nessuno viene cancellato o sovrascritto dalla parte B.
 
 I 1.346 chunk finali e i loro metadati restano identici; cambia solo il numero progressivo `id`, che le fasi 04–10 non usano. Chunking, pulizia e configurazioni non sono stati toccati.
 
-## Cosa fa
+## Cosa fa (ordine di esecuzione: B, poi A, poi C)
 
-- **Parte A, risultati.** Crea `TESI FINAL/risultati_tesi_segmentazione_corretta/` con una cartella per fase (`00_inventario` … `11_end_to_end_llm_judge`). Ogni cartella contiene `report_fase_NN.pdf`, `LEGGIMI.md`, `confronto_tesi.csv` (valore della tesi accanto a quello trovato), PNG e CSV. L'indice generale è `INDICE_risultati_tesi.pdf`. Usa solo file già esistenti; non serve la GPU.
-  Si può lanciare anche da riga di comando: `python -m src.results.export --fasi 00-11`.
 - **Parte B, pipeline.** I moduli `src/operational/` girano una fase per cella (`src/phases.py`). Il runner si ferma invece di addestrare classificatori o rifare lo screening visuale, e scrive artefatti e log in `TESI FINAL/artifacts_segmentazione_corretta` e `logs_segmentazione_corretta`.
-- **Parte C, LLM-as-a-Judge.** Le celle del protocollo della tesi (CELLA 1–8) usano le 30 domande di `e2e_thesis_corrected_v3/benchmark_30_v3.csv` e scrivono in una cartella nuova. Sono bloccate da `ESEGUI_LLM_JUDGE = False`.
+- **Parte A, analisi e confronto.** Crea `TESI FINAL/risultati_tesi_segmentazione_corretta/` con una cartella per fase (`00_inventario` … `12_latenza`): `report_fase_NN.pdf`, `LEGGIMI.md`, `confronto_tesi.csv` (con l'**origine** di ogni valore), `input_usati.csv`. Nella radice: `INDICE_risultati_tesi.pdf`, `provenienza_metriche.csv`, `input_usati.csv`, `ambiente_esecuzione.json`. Con la sessione della parte B riesegue calibrazione, ranking testuali e visuali e routing, con Qwen bloccato. I classificatori vengono sempre ricalcolati in sola inferenza. Il contenuto precedente di una cartella va in `_archivio/`.
+  Da riga di comando (senza le riesecuzioni che richiedono la sessione): `python -m src.results.export --fasi 00-12`.
+- **Parte C, LLM-as-a-Judge.** Le celle del protocollo della tesi (CELLA 1–8) usano le 30 domande di `e2e_thesis_corrected_v3/benchmark_30_v3.csv` e scrivono in una cartella nuova. Sono bloccate da `ESEGUI_LLM_JUDGE = False`. La cella «Controllo di eseguibilità» (`src/results/e2e_preflight.py`) verifica i prerequisiti senza avviare nulla. Per riprendere un'esecuzione interrotta si scrive il nome della sua cartella in `RIPRENDI_RUN_ID`.
+
+## Come leggere un confronto
+
+Solo **«uguale: riprodotto»** vuol dire che il numero è stato riottenuto rieseguendo il codice. «uguale: ricalcolata su dati salvati» ricalcola la metrica ma non l'esperimento. «coincide: NON prova la riproducibilità» è un numero copiato.
 
 ## Da dove vengono i risultati
 
-| Fase | Fonte |
+La mappa completa, risultato per risultato, con i limiti, è in [`RIPRODUCIBILITA-tecnico.md`](RIPRODUCIBILITA-tecnico.md); la sintesi è in [`RIPRODUCIBILITA.md`](RIPRODUCIBILITA.md). I valori della tesi non vengono più ripresi dai log, nemmeno da quello della vecchia esecuzione: i log sono solo allegati.
+
+## File che la parte A legge in più (su Drive)
+
+| File | A cosa serve |
 |---|---|
-| 01–04 | segmentazione corretta, `artifacts_segmentazione_corretta/`, PDF; la fase 03 rifà solo il chunking (pochi secondi) per le statistiche di pulizia |
-| 02, 03, 07, 09 storici | output salvati del notebook originale, in `results/notebook_originale/` (EDA, Tabella 3.2, soglia, Figura 3.5) |
-| 05, 06 | confusion matrix e report salvati del notebook originale; verifica facoltativa di sola inferenza |
-| 07, 10 | celle di valutazione originali (`src/results/thesis_cells/`, copie identiche) eseguite sui file di `TESI/evaluation` |
-| 09 Tab. 4.5 | `visual_retrieval_metrics.csv`, oppure la stessa funzione della cella 273 applicata ai risultati salvati |
-| 11 | `e2e_thesis_corrected_v3/judge_scores_30_v3.csv`; l'audit manuale è ripreso dal testo della tesi (non esiste in alcun file) |
+| `TESI/retrieval_validation_30_reviewed.csv` | A/B e Tabella 3.2 |
+| `TESI/evaluation/visual_retrieval_qrels_pdf_confirmed_targeted.csv` (con benchmark e jsonl) | Tabella 4.5 |
+| `TESI/evaluation/e2e_thesis_corrected_v3/judgments_30_v3.jsonl`, `responses_30_v3.jsonl` | controllo dei giudizi |
+| `TESI/evaluation/latenza_L4/latency_records_L4.jsonl` (o lo zip dei risultati) | Tabelle 5.1 e 5.2 |
+
+Se un file manca, il risultato è `MANCANTE`: non viene sostituito.
 
 ## Prima di usarlo su Colab
 
-Il notebook clona il repository da GitHub: serve il push di questa versione (`src/` intero, compreso `src/drive_inputs.py`, `results/notebook_originale/`, `notebooks/`, `tools/`).
+Il notebook clona il repository da GitHub: serve il push di questa versione (`src/` intero, compresi `src/results/verify/` e `src/results/thesis_cells/originale/`, poi `results/notebook_originale/`, `notebooks/`, `tools/`).
 
-Ordine consigliato: setup → verifica degli input → parte A (facoltativa) → parte B → di nuovo parte A. Parte C solo quando deciso.
+Ordine: setup → verifica degli input → parte B → parte A. Parte C solo quando deciso.
 
 ## Controlli del codice
 
-`python tools/test_input_drive.py` prova i controlli con dati fittizi e un modello minuscolo creato sul momento: non esegue la pipeline e non usa Qwen né addestramenti.
+- `python tools/test_input_drive.py`: controlli sugli input, con dati fittizi.
+- `python tools/test_verifiche.py`: livello di riproducibilità (senza modelli, senza Drive).
+- `python tools/estrai_celle_originali.py`: rigenera le copie delle celle originali e le tabelle storiche (serve `references/`).
+
+Nessuno esegue la pipeline, usa Qwen o addestra modelli.

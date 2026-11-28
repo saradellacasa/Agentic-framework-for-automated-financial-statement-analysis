@@ -1,12 +1,16 @@
-"""Results of phases 05-11, built from files that already exist.
+"""Results of phases 05-12.
 
-- Classifiers (05, 06): the thesis confusion matrices and reports are the saved
-  outputs of the original notebook; figures and macro metrics are derived from
-  them. An optional check re-runs only inference (no training) on the test split.
-- Retrieval (07, 09) and routing (10): the original thesis evaluation cells are
-  executed unchanged on the saved evaluation files; nothing is retrieved again.
-- End-to-end (11): saved Gemini judgments are aggregated as in the thesis;
-  the manual audit is taken from the thesis text, where it is the only source.
+Every number declares its origin (see provenance.py). In short:
+- classifiers (05, 06): recalculated by inference on the original checkpoints;
+  the saved outputs of the original notebook are shown beside them as history;
+- textual retrieval (07): calibration executed again with the original cells when
+  the pipeline is loaded; Tables 4.3/4.4 computed by the thesis cells on the
+  saved rankings and, when possible, on regenerated ones;
+- visual retrieval (09) and routing (10): metrics on the saved results and on
+  results generated again by the loaded pipeline;
+- end-to-end (11): saved Gemini judgments only; nothing is generated or judged;
+- latency (12): recalculated from the raw records of the L4 measurement.
+No function here trains, runs OCR or screening, or calls Qwen or Gemini.
 """
 from __future__ import annotations
 
@@ -18,10 +22,12 @@ import types
 from pathlib import Path
 
 from .. import drive_inputs as di
+from . import provenance as prov
 from . import thesis_reference as T
 from .core import ResultsWriter, capture
 from .paths import Paths
-from .run_logs import find_int, latest_pipeline_log, split_by_stage
+from .run_logs import latest_pipeline_log, split_by_stage
+from .verify import calibration, classifiers, common, latency, routing, text_retrieval, visual, visual_kb
 
 REPO_SRC = Path(__file__).resolve().parent.parent
 REFERENCE_DIR = REPO_SRC.parent / "results" / "notebook_originale"
@@ -44,25 +50,9 @@ def attach_run_log(w: ResultsWriter, paths: Paths):
         return None
     f = w.save_text(parts[stage], f"log_esecuzione_fase_{w.phase}.txt")
     w.add("Log dell'ultima esecuzione della pipeline (solo questa fase, senza barre di avanzamento)",
-          "RIUSATO", [f.name], source=str(log))
+          "RIUSATO", [f.name], source=str(log), origin=prov.DRIVE,
+          note="allegato come traccia: nessun valore viene letto dal log")
     return parts[stage]
-
-
-def values_log(w: ResultsWriter, paths: Paths, current_log):
-    """Log text for values that do not depend on the sections (configuration, screening counts).
-
-    Returns (text, suffix for the source). The log of the previous run is used only
-    when there is no new one, it is declared as such and it is never copied.
-    """
-    if current_log:
-        return current_log, ""
-    log = latest_pipeline_log(paths.legacy_logs)
-    text = split_by_stage(log).get(STAGE_FOR_PHASE[w.phase]) if log else None
-    if not text:
-        return "", ""
-    w.add("Valori ripresi dal log della vecchia esecuzione", "RIUSATO", source=str(log),
-          note="solo valori che non dipendono dalle sezioni; dopo la parte B rigenera per usare il log nuovo")
-    return text, " (vecchia esecuzione)"
 
 
 def reference_files(key):
@@ -81,9 +71,10 @@ def copy_reference(w: ResultsWriter, key, thesis_ref="", prefix="tesi_"):
         w.add(f"Output storico '{key}'", "MANCANTE", note="non presente in results/notebook_originale")
         return []
     entry, files = ref
-    out = [w.copy_file(p, f"{prefix}{entry['folder']}_{p.name}") for p in files if p.exists()]
-    w.add(f"{entry['title']} (output salvato del notebook originale, cella {entry['cell']})", "RIUSATO",
-          [p.name for p in out], thesis_ref, source="results/notebook_originale")
+    out = [w.copy_file(p, f"storico/{prefix}{entry['folder']}_{p.name}") for p in files if p.exists()]
+    w.add(f"{entry['title']} - STORICO (output salvato del notebook originale, cella {entry['cell']})", "RIUSATO",
+          [str(p.relative_to(w.folder)) for p in out], thesis_ref, source="results/notebook_originale",
+          origin=prov.NOTEBOOK, note="non rieseguito: non dimostra la riproducibilità")
     return out
 
 
@@ -137,7 +128,7 @@ def _stub_colab():
 COLAB_TESI = "/content/drive/MyDrive/TESI"
 
 
-def run_thesis_cell(number, ns, tesi_root=None):
+def run_thesis_cell(number, ns, tesi_root=None, replacements=None):
     """Execute a verbatim thesis evaluation cell in namespace `ns`.
 
     If the TESI folder is not at its Colab location, only the folder prefix in
@@ -146,10 +137,17 @@ def run_thesis_cell(number, ns, tesi_root=None):
     _stub_colab()
     path = CELLS_DIR / f"cell_{number}.py"
     source = path.read_text(encoding="utf-8")
+    for old, new in (replacements or {}).items():
+        if old not in source:
+            raise RuntimeError(f"cella {number}: testo da ricollocare non trovato: {old}")
+        source = source.replace(old, new)
     if tesi_root is not None and str(tesi_root) != COLAB_TESI:
         source = source.replace(COLAB_TESI, str(tesi_root))
     exec(compile(source, str(path), "exec"), ns)
     return ns
+
+
+CELL_248_OUTPUT = 'OUT = DIR / "recalculated_4_3_pdf_confirmed"'
 
 
 # ---------------------------------------------------------------------- 05 / 06 classifiers
@@ -164,116 +162,57 @@ def _classifier_phase(paths: Paths, phase: str, verify_models: bool):
         in_use = "attuale (pesi identici all'originale)" if choice["use"] == "current" else \
             f"originale della tesi ({choice['reason']})"
         w.add("Checkpoint Topic: confronto SHA256 con l'originale della tesi (sola lettura)", "RIUSATO",
-              [f.name], "par. 3.4.2", source=str(paths.topic_original_dir), note=f"in uso il modello {in_use}")
-    if key == "intent":
+              [f.name], "par. 3.4.2", source=str(paths.topic_original_dir), origin=prov.DRIVE,
+              note=f"in uso il modello {in_use}")
+    else:
         report = di.check_intent_checkpoint(paths.intent_dir,
                                             retrained_dir=paths.legacy_artifacts / "models" / "intent")
         f = w.save_json(report, "checkpoint_intent_originale.json")
         w.add("Checkpoint Intent originale della tesi usato dalla pipeline (verificato, sola lettura)", "RIUSATO",
-              [f.name], "par. 3.4.2", source=str(paths.intent_dir), note=f"SHA256 {report['sha256']}")
+              [f.name], "par. 3.4.2", source=str(paths.intent_dir), origin=prov.DRIVE,
+              note=f"SHA256 {report['sha256']}")
     thesis = T.TOPIC if phase == "05" else T.INTENT
     fig_name = "Fig. 4.1" if phase == "05" else "Fig. 4.2"
-    copy_reference(w, f"{key}_test", "Tab. 4.2")
+    reference = copy_reference(w, f"{key}_test", "Tab. 4.2")
+    historical_text = "\n".join(p.read_text(encoding="utf-8") for p in reference if p.suffix == ".txt")
+    matrix, labels, entry = None, None, None
     ref = reference_files(f"{key}_cm")
     if ref:
         entry, files = ref
         data = json.loads(files[0].read_text(encoding="utf-8"))
-        cm, labels = data["matrix"], data["labels"]
-        pd.DataFrame(cm, index=labels, columns=labels).to_csv(w.path(f"confusion_matrix_{key}_tesi.csv"))
-        fig = confusion_figure(cm, labels, f"{key.capitalize()} classifier - test set confusion matrix (tesi)")
-        f_png = w.save_fig(fig, f"confusion_matrix_{key}_tesi.png")
-        summary, per_class = metrics_from_cm(cm, labels)
-        w.save_df(pd.DataFrame([summary]).round(4), f"metriche_{key}_tesi.csv", "Metriche sul test set (tesi)")
-        w.save_df(per_class.round(4), f"metriche_per_classe_{key}_tesi.csv", "Metriche per classe (tesi)")
-        for k in ("n", "correct", "accuracy", "macro_precision", "macro_recall", "macro_f1"):
-            w.compare(k, thesis[k], round(summary[k], 4) if isinstance(summary[k], float) else summary[k],
-                      f"confusion matrix salvata, cella {entry['cell']}", tol=5e-5)
-        w.add(f"Confusion matrix del test set ({fig_name}) e metriche macro", "GENERATO",
-              [f_png.name, f"confusion_matrix_{key}_tesi.csv", f"metriche_{key}_tesi.csv"], f"{fig_name}, Tab. 4.2",
-              source=f"matrice salvata nell'output della cella {entry['cell']} del notebook originale")
-    else:
-        w.add(f"Confusion matrix {key}", "MANCANTE", note="matrice non presente nell'archivio")
+        matrix, labels = data["matrix"], data["labels"]
+        pd.DataFrame(matrix, index=labels, columns=labels).to_csv(w.path(f"storico/confusion_matrix_{key}.csv"))
+        fig = confusion_figure(matrix, labels, f"{key.capitalize()} classifier - STORICO (notebook originale, "
+                                               "non ricalcolata)")
+        f_png = w.save_fig(fig, f"storico/confusion_matrix_{key}.png")
+        w.add(f"STORICO: confusion matrix salvata nell'output della cella {entry['cell']} ({fig_name})", "RIUSATO",
+              [f"storico/{f_png.name}", f"storico/confusion_matrix_{key}.csv"], fig_name,
+              source="results/notebook_originale", origin=prov.NOTEBOOK)
+    done = None
     if verify_models:
-        _verify_classifier(w, paths, key)
+        try:
+            done = classifiers.verify(w, paths, key, matrix, historical_text)
+        except di.InputError:
+            raise
+        except Exception as exc:
+            w.add(f"Verifica del classificatore {key} sul test set", "MANCANTE",
+                  note=f"errore: {type(exc).__name__}: {exc}")
     else:
-        w.add("Verifica dei modelli salvati sul test set (solo inferenza)", "PREDISPOSTO",
-              note="rilanciare con verify_models=True")
+        w.add("Ricalcolo sul test set (sola inferenza)", "PREDISPOSTO",
+              note="disattivato: rilanciare con verify_models=True")
+    if done is None and matrix is not None:
+        summary, _ = metrics_from_cm(matrix, labels)
+        for k in ("n", "correct", "accuracy", "macro_precision", "macro_recall", "macro_f1"):
+            w.compare(k, thesis[k], summary[k], f"matrice storica, cella {entry['cell']}", origin=prov.NOTEBOOK,
+                      decimals=None if k in ("n", "correct") else 4)
     return w.finish()
 
 
-def _predict(model_dir, texts, batch=32):
-    import numpy as np
-    import torch
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    tok = AutoTokenizer.from_pretrained(str(model_dir))
-    model = AutoModelForSequenceClassification.from_pretrained(str(model_dir)).to(device).eval()
-    preds = []
-    with torch.no_grad():
-        for i in range(0, len(texts), batch):
-            enc = tok(texts[i:i + batch], truncation=True, padding=True, max_length=128, return_tensors="pt").to(device)
-            preds.extend(model(**enc).logits.argmax(-1).cpu().numpy().tolist())
-    del model
-    if device == "cuda":
-        torch.cuda.empty_cache()
-    return np.array(preds)
-
-
-def weights_differ(paths: Paths) -> bool:
-    return di.select_topic_checkpoint(paths.topic_original_dir, paths.topic_model)["identical"] is False
-
-
-def _verify_classifier(w, paths, key):
-    """Inference only, on the saved test split, for the thesis model and the model used by the pipeline."""
-    import pandas as pd
-    ds_name = "topic_classifier.csv" if key == "topic" else "intent_classifier.csv"
-    ds = next((p for p in (paths.project / "data" / "datasets" / ds_name, paths.inputs / "datasets" / ds_name)
-               if p.exists()), None)
-    if ds is None:
-        w.add("Verifica dei modelli sul test set", "MANCANTE", note=f"dataset {ds_name} non trovato")
-        return
-    df = pd.read_csv(ds)
-    df["split"] = df["split"].astype(str).str.strip().str.lower()
-    test = df[df["split"] == "test"].copy()
-    # both thesis datasets use "question" (stage 05 renames it to "text" only after reading)
-    text_col = "question" if "question" in df.columns else "text"
-    if key == "topic":
-        labels = ["assemblea_destinazione_utile", "indicatori_economici", "investimenti", "premi",
-                  "relazione_collegio_sindacale", "relazione_gestione", "relazione_revisione",
-                  "rendiconto_finanziario", "riserve_tecniche", "risultato_esercizio",
-                  "sinistri_indicatori_danni", "sintesi_generale", "situazione_patrimoniale"]
-    else:
-        labels = ["lookup", "explanation", "comparison", "summary", "list", "location"]
-    y_true = test["label"].astype(str).str.strip().map({l: i for i, l in enumerate(labels)})
-    if y_true.isna().any():
-        w.add("Verifica dei modelli sul test set", "MANCANTE", note="etichette del dataset non riconosciute")
-        return
-    from sklearn.metrics import confusion_matrix
-    candidates = {"modello_tesi": paths.final_artifacts / "classifiers" / key}
-    if key == "topic" and weights_differ(paths):
-        # not used by the pipeline: verified only as a comparison with the original
-        candidates["modello_vecchia_pipeline"] = paths.topic_model
-    for name, folder in candidates.items():
-        if not (folder / "config.json").exists():
-            w.add(f"Verifica {name} sul test set", "MANCANTE", note=f"{folder} non trovato")
-            continue
-        y_pred = _predict(folder, test[text_col].astype(str).tolist())
-        cm = confusion_matrix(y_true.astype(int), y_pred, labels=list(range(len(labels))))
-        summary, _ = metrics_from_cm(cm, labels)
-        pd.DataFrame(cm, index=labels, columns=labels).to_csv(w.path(f"verifica_{name}_confusion_matrix.csv"))
-        w.save_df(pd.DataFrame([summary]).round(4), f"verifica_{name}_metriche.csv", f"Verifica {name}")
-        w.compare(f"accuracy {name} (verifica)", T.TOPIC["accuracy"] if key == "topic" else T.INTENT["accuracy"],
-                  round(summary["accuracy"], 4), str(folder), tol=5e-5)
-        w.add(f"Verifica {name} sul test set ({len(test)} domande, solo inferenza)", "GENERATO",
-              [f"verifica_{name}_metriche.csv", f"verifica_{name}_confusion_matrix.csv"],
-              source=str(folder), note="non sostituisce i risultati della tesi")
-
-
-def export_05_topic(paths: Paths, verify_models: bool = False):
+def export_05_topic(paths: Paths, verify_models: bool = True):
     return _classifier_phase(paths, "05", verify_models)
 
 
-def export_06_intent(paths: Paths, verify_models: bool = False):
+def export_06_intent(paths: Paths, verify_models: bool = True):
     return _classifier_phase(paths, "06", verify_models)
 
 
@@ -282,83 +221,161 @@ def module_text(name):
     return (REPO_SRC / "operational" / f"{name}.py").read_text(encoding="utf-8")
 
 
-def export_07_retrieval(paths: Paths, historical_keys=()):
+def module_constant(module, name):
+    """Value of a top-level constant of an operational module, read from its code."""
+    import ast
+    value = None
+    for node in ast.parse(module_text(module)).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == name for t in node.targets):
+            value = ast.literal_eval(node.value)
+    if value is None:
+        raise RuntimeError(f"{name} non trovata in {module}.py")
+    return value
+
+
+def export_07_retrieval(paths: Paths, historical_keys=(), session=None, rerun: bool = True):
     import pandas as pd
     w = ResultsWriter(paths.results, "07")
-    log, old = values_log(w, paths, attach_run_log(w, paths))
-    # final configuration as printed by the module in the last run
-    m = re.search(r"Operational text retrieval: (\{[^}]*\}) threshold: ([\d.]+)", log)
-    if m:
-        weights = json.loads(m.group(1).replace("'", '"'))
-        thr = float(m.group(2))
-        for k, v in T.TEXT_WEIGHTS.items():
-            w.compare(k, v, weights.get(k), "log fase 07" + old)
-        w.compare("soglia di selezione", T.TEXT_THRESHOLD, thr, "log fase 07" + old)
-        w.save_json({"weights": weights, "threshold": thr,
-                     "source": "log della vecchia esecuzione" if old else "log dell'ultima esecuzione"},
-                    "configurazione_finale_retrieval.json")
-        w.add("Configurazione finale del retrieval testuale", "RIUSATO", ["configurazione_finale_retrieval.json"],
-              "par. 3.4.3", note="dal log della vecchia esecuzione: pesi e soglia non dipendono dalle sezioni"
-              if old else "")
-    else:
-        w.add("Configurazione finale del retrieval testuale", "MANCANTE", note="riga di configurazione non trovata nel log")
+    attach_run_log(w, paths)
+    weights = module_constant("07_hybrid_retrieval", "FINAL_HYBRID_WEIGHTS")
+    threshold = module_constant("07_hybrid_retrieval", "FINAL_HYBRID_THRESHOLD")
+    for k, v in T.TEXT_WEIGHTS.items():
+        w.compare(k, v, weights.get(k), "FINAL_HYBRID_WEIGHTS, modulo 07", origin=prov.CODICE)
+    w.compare("soglia di selezione", T.TEXT_THRESHOLD, threshold, "FINAL_HYBRID_THRESHOLD, modulo 07",
+              origin=prov.CODICE)
+    f = w.save_json({"weights": weights, "threshold": threshold}, "configurazione_finale_retrieval.json")
+    w.add("Configurazione finale del retrieval testuale", "GENERATO", [f.name], "par. 3.4.3",
+          source="src/operational/07_hybrid_retrieval.py", origin=prov.CODICE)
 
-    for key in historical_keys:  # calibration experiments of section 3.4.3 (historical, not rerun)
-        copy_reference(w, key, "par. 3.4.3, Tab. 3.2")
-    w.add("Tabella 3.2 (valori riportati nella tesi)", "RIUSATO",
-          [w.save_df(pd.DataFrame(T.TABLE_3_2, columns=["Configuration", "FAISS", "BM25", "Metadata", "Objective"]),
-                     "tabella_3_2_tesi.csv", "Tabella 3.2 (tesi)").name], "Tab. 3.2",
-          note="esperimento storico: non rieseguito")
+    live = session if rerun else None
+    try:
+        calibration.verify(w, paths, live, historical_keys)
+    except Exception as exc:
+        w.add("Riesecuzione della calibrazione", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
 
-    # Table 4.3 and 4.4: thesis cells 248-251 and 258 executed unchanged on the saved files
+    reviewed = calibration.reviewed_path(paths)
+    if reviewed.is_file():
+        years = pd.read_csv(reviewed, encoding="utf-8-sig")["target_years"].map(lambda v: len(json.loads(v)))
+        w.compare("validazione: domande su un solo esercizio", T.VALIDATION_SET["single_year"],
+                  int((years == 1).sum()), reviewed.name, origin=prov.SU_SALVATI)
+        w.compare("validazione: domande di confronto", T.VALIDATION_SET["comparison"], int((years > 1).sum()),
+                  reviewed.name, origin=prov.SU_SALVATI)
+
+    # Tables 4.3 and 4.4: thesis cells 248-251 and 258 executed unchanged on the saved files
     ev = paths.evaluation
-    needed = [ev / "QRELS_60_CT_CORREZIONI_PDF_CONFERMATE.csv", ev / "retrieval_source_judgments_900_provisional.csv",
-              ev / "text_evidence_selection_results.csv"]
+    needed = [ev / text_retrieval.QRELS, ev / text_retrieval.RANKING, ev / text_retrieval.SELECTION]
     missing = [p.name for p in needed if not p.exists()]
     if missing:
         w.add("Tabelle 4.3 e 4.4", "MANCANTE", note="file mancanti in TESI/evaluation: " + ", ".join(missing))
         return w.finish()
-    ns = {"__name__": "__thesis_eval__"}
+    for p, role in zip(needed, ("qrels del retrieval testuale", "ranking testuali salvati",
+                                "selezione delle evidenze salvata")):
+        w.input(p, role)
     try:
-        with capture(w, "valutazione_retrieval_testuale_output.txt", "retrieval_testuale_figura") as disp:
-            ns["display"] = disp
-            run_thesis_cell(248, ns, paths.tesi)
-            ns["OUT"] = w.folder  # results are written here, not into TESI/evaluation
-            for c in (249, 250, 251):
-                run_thesis_cell(c, ns, paths.tesi)
-            q = ns["qrels"]
-            if not {"pool_pages", "selected_pages"}.issubset(q.columns):
-                sel = ns["selection"]
-                cols = [c for c in ("pool_pages", "selected_pages") if c in sel.columns]
-                if len(cols) == 2:
-                    ns["qrels"] = q.merge(sel[["id"] + cols], on="id", how="left")
-                    w.add("pool_pages/selected_pages presi da text_evidence_selection_results.csv", "GENERATO",
-                          note="la ground truth QRELS non contiene queste colonne; unione per id, logica invariata")
-            run_thesis_cell(258, ns, paths.tesi)
+        saved = _tables_4_3_4_4(w, paths, w.folder, "valutazione_retrieval_testuale", prov.SU_SALVATI, "")
     except Exception as exc:
         w.add("Valutazione del retrieval testuale (celle 248-251, 258)", "MANCANTE",
               note=f"errore: {type(exc).__name__}: {exc}")
         return w.finish()
+    routes = saved["qrels"]["expected_route"].value_counts()
+    for route, n in T.TEXT_BENCHMARK.items():
+        w.compare(f"domande del benchmark testuale {route} (Tab. 4.1)", n, int(routes.get(route, 0)),
+                  text_retrieval.QRELS, origin=prov.SU_SALVATI)
+    try:
+        text_retrieval.independence(w, paths, saved["qrels"], calibration.reviewed_path(paths))
+    except Exception as exc:
+        w.add("Indipendenza del benchmark testuale", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
+    reason = common.missing_stage(live, "07_hybrid_retrieval")
+    if reason:
+        w.add("Ranking testuali rigenerati con la pipeline attuale", "PREDISPOSTO", thesis_ref="Tab. 4.3-4.4",
+              note=reason)
+        return w.finish()
+    try:
+        _regenerated_text_retrieval(w, paths, live, saved)
+    except Exception as exc:
+        w.add("Rigenerazione dei ranking testuali", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
+    return w.finish()
+
+
+def _tables_4_3_4_4(w, paths, folder, log_name, origin, suffix, ranking=None, selection=None):
+    """Thesis cells 248-251 and 258. With `ranking`/`selection`, they evaluate regenerated results."""
+    import pandas as pd
+    ns = {"__name__": "__thesis_eval__"}
+    out = Path(folder)
+    out.mkdir(parents=True, exist_ok=True)
+    with capture(w, f"{log_name}_output.txt", f"{log_name}_figura") as disp:
+        ns["display"] = disp
+        ns["RELOCATED_OUT"] = out
+        run_thesis_cell(248, ns, paths.tesi, replacements={CELL_248_OUTPUT: "OUT = RELOCATED_OUT"})
+        saved = {"qrels": ns["qrels"].copy(), "ranktext": ns["ranktext"].copy(), "selection": ns["selection"].copy()}
+        if ranking is not None:
+            ns["ranktext"] = ranking
+        for c in (249, 250, 251):
+            run_thesis_cell(c, ns, paths.tesi)
+        q = ns["qrels"]
+        source_selection = selection if selection is not None else ns["selection"]
+        columns = ["pool_pages", "selected_pages"]
+        if selection is not None or not set(columns).issubset(q.columns):
+            if set(columns).issubset(source_selection.columns):
+                ns["qrels"] = q.drop(columns=[c for c in columns if c in q.columns]).merge(
+                    source_selection[["id"] + columns], on="id", how="left")
+        run_thesis_cell(258, ns, paths.tesi)
     by_type = ns["df_text_retrieval_by_type"].reset_index() if "df_text_retrieval_by_type" in ns else None
-    summ = ns.get("df_text_retrieval_summary")
-    w.add("Tabella 4.3 - BM25 vs Final Hybrid (celle originali 248-251)", "GENERATO",
-          ["text_retrieval_metrics_summary_verified.csv", "text_retrieval_metrics_by_type_verified.csv",
-           "text_retrieval_metrics_by_question_verified.csv", "valutazione_retrieval_testuale_output.txt"],
-          "Tab. 4.3", source="TESI/evaluation: QRELS_60..., retrieval_source_judgments_900..., text_evidence_selection_results.csv")
-    _compare_table_4_3(w, summ, by_type)
+    source = ("ranking rigenerati in questa sessione" if ranking is not None
+              else "TESI/evaluation: ranking e selezione salvati, qrels confermati sul PDF")
+    origins = origin if isinstance(origin, dict) else dict.fromkeys(("BM25", "Hybrid", "selection"), origin)
+    _compare_table_4_3(w, ns.get("df_text_retrieval_summary"), by_type, origins, suffix, source)
     sel = ns.get("results")
     if isinstance(sel, pd.DataFrame):
         g = sel.groupby("expected_route")[["Pool Hit", "Selected Hit", "Complete Evidence"]].mean()
         for route, vals in T.TABLE_4_4.items():
             if route in g.index:
                 for name, v in zip(["Pool Hit", "Selected Hit", "Complete Evidence"], vals):
-                    w.compare(f"{name} {route}", v, round(float(g.loc[route, name]), 4), "cella 258", tol=5e-5)
-        w.add("Tabella 4.4 - Final Evidence Selection (cella originale 258)", "GENERATO",
-              ["final_evidence_selection_verified.csv"], "Tab. 4.4")
-    return w.finish()
+                    w.compare(f"{name} {route}{suffix}", v, float(g.loc[route, name]), f"cella 258, {source}",
+                              origin=origins["selection"], decimals=4)
+    files = [str(p.relative_to(w.folder)) for p in sorted(out.glob("*_verified.csv"))]
+    unconfirmed = [k for k, v in origins.items() if v == prov.RICOSTRUITO]
+    w.add(f"Tabelle 4.3 e 4.4 calcolate dalle celle della tesi (248-251, 258){suffix}",
+          "ATTENZIONE" if unconfirmed else "GENERATO", files + [f"{log_name}_output.txt"], "Tab. 4.3-4.4",
+          source=source, origin=prov.RICOSTRUITO if unconfirmed else origins["Hybrid"],
+          note=f"procedura non confermata per: {', '.join(unconfirmed)}" if unconfirmed else "")
+    return saved
 
 
-def _compare_table_4_3(w, summary, by_type):
+def _regenerated_text_retrieval(w, paths, session, saved):
+    ranking, selection = text_retrieval.regenerate(session, saved["qrels"])
+    w.save_df(ranking, "rigenerati/ranking_testuali_rigenerati.csv")
+    w.save_df(selection, "rigenerati/selezione_rigenerata.csv")
+    table = text_retrieval.agreement(saved["ranktext"], ranking, saved["selection"], selection)
+    w.save_df(table, "rigenerati/confronto_con_i_file_salvati.csv")
+    source = "pipeline di questa sessione (procedura di generazione ricostruita)"
+    counts = {}
+    for column, label in (("hybrid_top5_identico", "Top 5 Hybrid"), ("bm25_top5_identico", "Top 5 BM25"),
+                          ("pool_pages_identico", "pool"), ("selected_pages_identico", "selezione finale")):
+        if column in table.columns:
+            counts[label] = int(table[column].sum())
+            w.check(f"domande con {label} rigenerato identico a quello salvato (su {len(table)})", len(table),
+                    counts[label], source, origin=prov.RICALCOLATO)
+
+    def confirmed(*labels):
+        """A row counts as reproduced only if the regenerated pages are the saved ones for every question."""
+        same = all(counts.get(label) == len(table) for label in labels)
+        return prov.RICALCOLATO if same else prov.RICOSTRUITO
+
+    origins = {"BM25": confirmed("Top 5 BM25"), "Hybrid": confirmed("Top 5 Hybrid"),
+               "selection": confirmed("pool", "selezione finale")}
+    _tables_4_3_4_4(w, paths, w.folder / "rigenerati", "rigenerati_retrieval_testuale", origins,
+                    " [ranking rigenerati]", ranking=ranking, selection=selection)
+    complete = all(v == prov.RICALCOLATO for v in origins.values())
+    w.add("Ranking e selezione testuali RIGENERATI e confrontati con i file salvati",
+          "GENERATO" if complete else "ATTENZIONE",
+          ["rigenerati/confronto_con_i_file_salvati.csv", "rigenerati/ranking_testuali_rigenerati.csv"],
+          "Tab. 4.3-4.4", source=source, origin=prov.RICALCOLATO,
+          note="identici: " + "; ".join(f"{k} {v}/{len(table)}" for k, v in counts.items())
+               + ". La cella che ha creato i file salvati non è nel notebook originale")
+
+
+def _compare_table_4_3(w, summary, by_type, origins, suffix="", source="cella 251"):
     import pandas as pd
     if not isinstance(summary, pd.DataFrame):
         return
@@ -384,7 +401,7 @@ def _compare_table_4_3(w, summary, by_type):
         mcol = next((c for c in d.columns if c.lower().replace(" ", "") == metric.lower().replace(" ", "")), None)
         if mcol is None or d.empty:
             return None
-        return round(float(d[mcol].iloc[0]), 4)
+        return float(d[mcol].iloc[0])
 
     for (scope, retr), vals in T.TABLE_4_3.items():
         system = [k for k, v in sysmap.items() if v == retr][0]
@@ -394,14 +411,14 @@ def _compare_table_4_3(w, summary, by_type):
             continue
         for metric, i in names.items():
             obs = find(src, system, metric, route)
-            w.compare(f"{metric} {scope} {retr}", vals[i], obs, "cella 251", tol=6e-4)
+            w.compare(f"{metric} {scope} {retr}{suffix}", vals[i], obs, f"cella 251, {source}",
+                      origin=origins[retr], decimals=4 if metric in ("Hit@5", "Complete Evidence@5") else 3)
 
 
 # ---------------------------------------------------------------------- 08 generation
 def export_08_generation(paths: Paths):
     w = ResultsWriter(paths.results, "08")
-    log, old = values_log(w, paths, attach_run_log(w, paths))
-    log_used = ("log della vecchia esecuzione" if old else "log dell'ultima esecuzione") if log else "nessun log"
+    attach_run_log(w, paths)
     src8 = module_text("08_text_generation")
     src10 = module_text("10_agent_orchestration")
     cfg = {
@@ -415,213 +432,188 @@ def export_08_generation(paths: Paths):
         "do_sample_values": sorted(set(re.findall(r"do_sample\s*=\s*(\w+)", src8 + src10))),
         "max_new_tokens_values": sorted(set(int(x) for x in re.findall(r"max_new_tokens\s*=\s*(\d+)", src8 + src10))),
         "comparison_answer_tokens": int((re.search(r"COMPARISON_ANSWER_TOKENS\s*=\s*(\d+)", src10) or [0, 0])[1]),
-        "compute_dtype_last_run": (re.search(r"Compute dtype: (\S+)", log) or [None, None])[1],
-        "memory_footprint_gb_last_run": (re.search(r"Memory footprint GB: ([\d.]+)", log) or [None, None])[1],
-        "log_usato_per_i_valori_last_run": log_used,
     }
     f = w.save_json(cfg, "configurazione_generatore.json")
-    w.compare("modello generatore", T.QWEN_MODEL_ID, cfg["model_id"], "08_text_generation.py")
-    w.compare("quantizzazione", "nf4", cfg["bnb_4bit_quant_type"], "08_text_generation.py")
-    w.compare("limite contesto (caratteri)", T.CONTEXT_MAX_CHARS, cfg["context_max_chars"], "build_augmented_context")
-    w.compare("limite per passaggio (caratteri)", T.CONTEXT_MAX_CHARS_PER_DOC, cfg["context_max_chars_per_doc"], "build_augmented_context")
+    w.compare("modello generatore", T.QWEN_MODEL_ID, cfg["model_id"], "08_text_generation.py", origin=prov.CODICE)
+    w.compare("quantizzazione", "nf4", cfg["bnb_4bit_quant_type"], "08_text_generation.py", origin=prov.CODICE)
+    w.compare("limite contesto (caratteri)", T.CONTEXT_MAX_CHARS, cfg["context_max_chars"],
+              "build_augmented_context", origin=prov.CODICE)
+    w.compare("limite per passaggio (caratteri)", T.CONTEXT_MAX_CHARS_PER_DOC, cfg["context_max_chars_per_doc"],
+              "build_augmented_context", origin=prov.CODICE)
     w.compare("repetition penalty 1.10 presente", True, "1.1" in cfg["repetition_penalty_values"] or
-              "1.10" in cfg["repetition_penalty_values"], "codice")
-    w.compare("token massimi per le risposte comparative", T.GEN_MAX_TOKENS_COMPARISON, cfg["comparison_answer_tokens"],
-              "COMPARISON_ANSWER_TOKENS (modulo 10)")
+              "1.10" in cfg["repetition_penalty_values"], "codice", origin=prov.CODICE)
+    w.compare("token massimi per le risposte comparative", T.GEN_MAX_TOKENS_COMPARISON,
+              cfg["comparison_answer_tokens"], "COMPARISON_ANSWER_TOKENS (modulo 10)", origin=prov.CODICE)
     w.add("Configurazione del generatore Qwen", "GENERATO", [f.name], "par. 3.5",
-          source=f"testo dei moduli 08 e 10 + {log_used}")
+          source="testo dei moduli 08 e 10", origin=prov.CODICE)
+    w.add("Confronto preliminare Mistral 7B / Qwen (par. 3.5)", "PREDISPOSTO",
+          note="osservazioni qualitative della tesi: nessuna metrica da riprodurre, non rieseguito")
     return w.finish()
 
 
 # ---------------------------------------------------------------------- 09 visual retrieval
-def export_09_visual(paths: Paths, historical_keys=()):
+def visual_default_weights() -> dict:
+    """Default weights of retrieve_visual_descriptions, the ones used by the operational calls."""
+    import ast
+    for node in ast.parse(module_text("09_visual_retrieval")).body:
+        if isinstance(node, ast.FunctionDef) and node.name == "retrieve_visual_descriptions":
+            defaults = node.args.defaults
+            names = [a.arg for a in node.args.args][-len(defaults):]
+            return {n.replace("_weight", ""): ast.literal_eval(d) for n, d in zip(names, defaults)
+                    if n.endswith("_weight")}
+    raise RuntimeError("retrieve_visual_descriptions non trovata")
+
+
+def export_09_visual(paths: Paths, historical_keys=(), session=None, rerun: bool = True):
     import pandas as pd
     w = ResultsWriter(paths.results, "09")
-    log, old = values_log(w, paths, attach_run_log(w, paths))
-    w.compare("pagine candidate dallo screening", T.SCREENING_CANDIDATES,
-              find_int(log, r"Pagine visuali rilevate: (\d+)"), "log fase 09" + old)
-    w.compare("pagine attive nella Visual KB", T.VISUAL_KB_ACTIVE,
-              find_int(log, r"Description strutturate attive: (\d+)"), "log fase 09" + old)
-    w.compare("pagine 'chart'", T.VISUAL_CHART, find_int(log, r"\nchart\s+(\d+)"), "log fase 09" + old)
-    w.compare("pagine 'mixed'", T.VISUAL_MIXED, find_int(log, r"\nmixed\s+(\d+)"), "log fase 09" + old)
-    m = re.search(r"Candidate per anno:\s*\nyear\s*\n2023\s+(\d+)\s*\n2024\s+(\d+)\s*\n2025\s+(\d+)", log)
-    if m:
-        for y, v in zip((2023, 2024, 2025), m.groups()):
-            w.compare(f"candidate {y}", T.SCREENING_CANDIDATES_PER_YEAR[y], int(v), "log fase 09" + old)
-    # files of the visual KB
-    vis = paths.visual
-    rows = []
-    for y in (2023, 2024, 2025):
-        p = vis / f"visual_page_screening_{y}.csv"
-        if p.exists():
-            df = pd.read_csv(p)
-            rows.append({"year": y, "pagine_analizzate": len(df), "pagine_attese": T.PAGES_PER_YEAR[y]})
-    if rows:
-        w.save_df(pd.DataFrame(rows), "screening_per_anno.csv", "Screening multimodale per anno")
-        w.add("Screening delle 939 pagine (file salvati, non rieseguito)", "RIUSATO", ["screening_per_anno.csv"],
-              "par. 3.6.1", source=str(vis))
-    kb = vis / "visual_descriptions_kb.csv"
-    if kb.exists():
-        dkb = pd.read_csv(kb)
-        w.save_df(dkb.groupby("year").size().rename("descrizioni").reset_index(), "descrizioni_per_anno.csv",
-                  "Descrizioni visuali per anno")
-        sample_cols = [c for c in dkb.columns if c in ("year", "page", "description", "visual_description")]
-        w.save_df(dkb[sample_cols].head(20), "esempi_descrizioni_visuali.csv", "Esempi di descrizioni strutturate")
-        w.add("Visual description KB (file salvato)", "RIUSATO", ["descrizioni_per_anno.csv", "esempi_descrizioni_visuali.csv"],
-              "par. 3.6.1", source=str(kb))
-    tmap = vis / "table_localization_map_final.csv"
+    attach_run_log(w, paths)
+    try:
+        visual_kb.verify(w, paths)
+    except Exception as exc:
+        w.add("Conteggi dello screening e della Visual KB", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
+    tmap = paths.visual / "table_localization_map_final.csv"
     if tmap.exists():
+        w.input(tmap, "mappa delle tabelle localizzate")
         dt = pd.read_csv(tmap)
         w.save_df(dt, "table_localization_map_final.csv", "Mappa delle tabelle localizzate")
-        w.add("Localizzazione delle tabelle (mappa salvata)", "RIUSATO", ["table_localization_map_final.csv"],
-              "par. 3.6.2", note=f"{len(dt)} righe")
-    w.compare("tabelle localizzate", None, find_int(log, r"Tabelle localizzate: (\d+)"), "log fase 09" + old)
-    # visual weights used by the retriever (module text) vs thesis
-    src9 = module_text("09_visual_retrieval") + module_text("10_agent_orchestration")
+        w.add("Localizzazione delle tabelle (mappa salvata, non rieseguita)", "RIUSATO",
+              ["table_localization_map_final.csv"], "par. 3.6.2", source=str(tmap), origin=prov.DRIVE,
+              note=f"{len(dt)} righe")
+    weights = visual_default_weights()
     for k, v in T.VISUAL_WEIGHTS.items():
-        found = re.findall(rf"{k}_weight\s*=\s*([\d.]+)", src9)
-        w.compare(f"peso visuale {k}", v, float(found[0]) if found else None, "codice fasi 09-10 (prima occorrenza)")
+        w.compare(f"peso visuale {k}", v, weights.get(k), "default di retrieve_visual_descriptions",
+                  origin=prov.CODICE)
     for key in historical_keys:
         copy_reference(w, key, "par. 3.6")
 
-    # Table 4.5 from the saved visual retrieval results (metric function of thesis cell 273)
-    ev = paths.evaluation
-    saved_metrics = ev / "visual_retrieval_metrics.csv"
-    bench = ev / "visual_retrieval_benchmark_30_revisionato.csv"
-    res = ev / "visual_retrieval_results_30.jsonl"
-    if saved_metrics.exists():
-        dm = pd.read_csv(saved_metrics)
-        w.copy_file(saved_metrics, "visual_retrieval_metrics_per_domanda.csv")
-        w.add("Metriche del retrieval visuale per domanda (file della tesi)", "RIUSATO",
-              ["visual_retrieval_metrics_per_domanda.csv"], "Tab. 4.5", source=str(saved_metrics))
-    elif bench.exists() and res.exists():
-        dm = _visual_metrics_from_saved(bench, res)
-        w.save_df(dm, "visual_retrieval_metrics_per_domanda.csv", "Metriche per domanda")
-        w.add("Metriche del retrieval visuale calcolate dai risultati salvati (funzione della cella 273)",
-              "GENERATO", ["visual_retrieval_metrics_per_domanda.csv"], "Tab. 4.5",
-              note="controllo di appartenenza alla Visual KB attiva omesso (richiede la fase 09 in memoria)")
-    else:
-        w.add("Tabella 4.5", "MANCANTE", note="servono visual_retrieval_benchmark_30_revisionato.csv e visual_retrieval_results_30.jsonl")
-        return w.finish()
-    cols = ["Hit@5", "MRR@5", "nDCG@5", "Complete Visual Evidence@5"]
-    overall = dm[cols].mean()
-    by = dm.groupby("query_type")[cols].mean()
-    table = pd.concat([overall.to_frame("Overall").T, by.rename(index={"AV": "Annual", "CV": "Comparison"})])
-    w.save_df(table.round(4).reset_index().rename(columns={"index": "Query type"}), "tabella_4_5.csv", "Tabella 4.5")
-    for scope, vals in T.TABLE_4_5.items():
-        if scope in table.index:
-            for c, v in zip(cols, vals):
-                w.compare(f"{c} {scope}", v, round(float(table.loc[scope, c]), 4), "risultati salvati", tol=6e-4)
-    w.add("Tabella 4.5 - retrieval visuale", "GENERATO", ["tabella_4_5.csv"], "Tab. 4.5")
+    # Table 4.5: saved rankings on the PDF-confirmed ground truth, then regenerated rankings
+    context = None
+    try:
+        context = visual.evaluate_saved(w, paths.evaluation)
+        if context is not None:
+            table = pd.read_csv(w.path("tabella_4_5.csv")).set_index("Query type")
+            visual.plot(w, table, "Visual retrieval (saved rankings, PDF-confirmed qrels)", "figura_tabella_4_5.png")
+            w.add("Grafico della Tabella 4.5", "GENERATO", ["figura_tabella_4_5.png"], "Tab. 4.5",
+                  origin=prov.SU_SALVATI)
+    except Exception as exc:
+        w.add("Tabella 4.5", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
+    try:
+        visual.rerun(w, paths, session if rerun else None, context)
+    except Exception as exc:
+        w.add("Rigenerazione dei ranking visuali", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
     return w.finish()
 
 
-def _visual_metrics_from_saved(bench_path, results_path):
-    """Same metric definitions as thesis cell 273, applied to the saved jsonl."""
-    import numpy as np
-    import pandas as pd
-    df = pd.read_csv(bench_path, encoding="utf-8-sig").fillna("")
-    latest = {}
-    for line in Path(results_path).read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            r = json.loads(line)
-            latest[str(r["id"])] = r
-
-    def metrics(ranking, relevant_pages, target_years):
-        relevant = {(int(y), int(p)) for y, pages in relevant_pages.items() for p in pages}
-        retrieved = [(int(y), int(p)) for y, p in ranking]
-        hit = lambda k: float(any(p in relevant for p in retrieved[:k]))
-        def mrr(k):
-            for rank, p in enumerate(retrieved[:k], 1):
-                if p in relevant:
-                    return 1.0 / rank
-            return 0.0
-        def ndcg(k):
-            hits = [int(p in relevant) for p in retrieved[:k]]
-            dcg = sum(h / np.log2(r + 1) for r, h in enumerate(hits, 1))
-            idcg = sum(1.0 / np.log2(r + 1) for r in range(1, min(len(relevant), k) + 1))
-            return dcg / idcg if idcg else 0.0
-        top5 = set(retrieved[:5])
-        cov = [any((int(y), int(p)) in top5 for p in relevant_pages.get(str(y), [])) for y in target_years]
-        return {"Hit@1": hit(1), "Hit@5": hit(5), "MRR@5": mrr(5), "nDCG@5": ndcg(5),
-                "Year Evidence Coverage@5": float(np.mean(cov)), "Complete Visual Evidence@5": float(all(cov))}
-
-    rows = []
-    for _, row in df.iterrows():
-        if str(row["annotation_status"]).upper() != "VERIFIED":
-            continue
-        cid = str(row["id"])
-        r = latest.get(cid)
-        if not r or r.get("status") != "completed":
-            raise ValueError(f"Risultato mancante per {cid}")
-        rows.append({"id": cid, "query_type": row["expected_route"],
-                     **metrics(r["retrieved_pages"], json.loads(row["relevant_pages"]), json.loads(row["target_years"]))})
-    return pd.DataFrame(rows)
-
-
 # ---------------------------------------------------------------------- 10 routing
-def export_10_routing(paths: Paths):
+ROUTING_COMPONENTS = ["agent_planner", "agentic_financial_assistant", "comparison_agent", "comparison_target_years",
+                      "comparison_output_mode", "comparison_collect_evidence", "comparison_dual_read",
+                      "comparison_structured_read", "comparison_visual_evidence"]
+
+
+def _routing_metrics(w, paths, results, suffix, origin, source, prefix):
+    """Thesis cell 245 (metrics, confusion matrix) on a table of predictions."""
+    ns = {"__name__": "__thesis_eval__"}
+    with capture(w, f"{prefix}_output.txt", f"{prefix}_figura") as disp:
+        ns["display"] = disp
+        run_thesis_cell(242, ns, paths.tesi)
+        ns["df_routing_results"] = results
+        run_thesis_cell(245, ns, paths.tesi)
+    met = ns["df_routing_metrics"].iloc[0]
+    w.save_df(ns["df_routing_metrics"].round(4), f"{prefix}_metriche.csv", f"Routing - metriche{suffix}")
+    w.save_df(ns["df_routing_per_route"].round(4).reset_index(), f"{prefix}_per_percorso.csv",
+              f"Routing - per percorso{suffix}")
+    errors = results[~results["correct"].astype(bool)]
+    w.save_df(errors[[c for c in ("id", "question", "expected_route", "predicted_route", "primary_intent",
+                                  "target_years", "comparison_years", "visual_mode") if c in errors.columns]],
+              f"{prefix}_errori.csv", f"Routing - errori{suffix}")
+    for k, col in [("n", "Questions"), ("correct", "Correct"), ("accuracy", "Accuracy"),
+                   ("macro_precision", "Precision Macro"), ("macro_recall", "Recall Macro"), ("macro_f1", "F1 Macro")]:
+        integer = k in ("n", "correct")
+        w.compare(k + suffix, T.ROUTING[k], int(met[col]) if integer else float(met[col]), f"cella 245, {source}",
+                  origin=origin, decimals=None if integer else 4)
+    for route, v in T.ROUTING_CORRECT_PER_ROUTE.items():
+        w.compare(f"corrette {route}{suffix}", v, int(ns["df_routing_per_route"].loc[route, "Correct"]),
+                  f"cella 245, {source}", origin=origin)
+    routing.compare_error_breakdown(w, results, source, origin, suffix)
+    w.add(f"Routing: metriche, confusion matrix (Fig. 4.3), errori{suffix}", "GENERATO",
+          [f"{prefix}_metriche.csv", f"{prefix}_per_percorso.csv", f"{prefix}_errori.csv",
+           f"{prefix}_figura_01.png", f"{prefix}_output.txt"], "Tab. 4.2, Fig. 4.3", source=source, origin=origin)
+
+
+def export_10_routing(paths: Paths, session=None, rerun: bool = True):
+    import hashlib
     import pandas as pd
     w = ResultsWriter(paths.results, "10")
-    log, old = values_log(w, paths, attach_run_log(w, paths))
-    log_used = ("log della vecchia esecuzione" if old else "log dell'ultima esecuzione") if log else "nessun log"
-    checks = ["LangChain tools disponibili", "Planner agentico temporal-aware disponibile",
-              "Esecutore dei tool multi-year disponibile", "PATCH A+B INSTALLATA",
-              "15.11 caricata", "15.12 Comparison Agent pronto", "15.12A Lettura contabile strutturata pronta",
-              "15.13 correzioni v12", "15.14 correzioni v13"]
-    rows = [{"componente": c, "caricato_nell_ultima_esecuzione": c in log, "fonte_log": log_used} for c in checks]
-    w.save_df(pd.DataFrame(rows), "componenti_agentici_caricati.csv", "Componenti dell'orchestrazione")
-    w.add("Componenti dell'orchestrazione caricati (dal log)", "GENERATO" if log else "MANCANTE",
-          ["componenti_agentici_caricati.csv"], "par. 3.7-3.8")
+    attach_run_log(w, paths)
+    live = session if rerun else None
+    reason = common.missing_stage(live, "10_agent_orchestration")
+    if reason is None:
+        rows = [{"componente": c, "definito_in_questa_sessione": callable(live.get(c))} for c in ROUTING_COMPONENTS]
+        w.save_df(pd.DataFrame(rows), "componenti_agentici_definiti.csv", "Componenti dell'orchestrazione")
+        w.compare("componenti dell'orchestrazione definiti nella sessione", None,
+                  sum(r["definito_in_questa_sessione"] for r in rows), "namespace della sessione",
+                  origin=prov.RICALCOLATO)
+        w.add("Componenti dell'orchestrazione presenti nella sessione", "GENERATO",
+              ["componenti_agentici_definiti.csv"], "par. 3.7-3.8", origin=prov.RICALCOLATO)
 
     bench = paths.tesi / "routing_benchmark_120_verifica_bilanci.csv"
     preds = paths.evaluation / "routing_predictions_provisional.csv"
-    if not (bench.exists() and preds.exists()):
-        w.add("Valutazione del routing (Tab. 4.2, Fig. 4.3)", "MANCANTE",
-              note=f"servono {bench.name} e {preds.name}; per ricalcolarle serve la pipeline caricata (celle 4.2.2)")
+    if not bench.exists():
+        w.add("Valutazione del routing (Tab. 4.2, Fig. 4.3)", "MANCANTE", note=f"manca {bench}")
         return w.finish()
-    ns = {"__name__": "__thesis_eval__"}
-    try:
-        with capture(w, "valutazione_routing_output.txt", "routing_figura") as disp:
-            ns["display"] = disp
-            run_thesis_cell(242, ns, paths.tesi)
-            # read-only version of the resume/finalize steps of cell 244 (no planner call, no file written)
-            import hashlib
-            def case_hash(row):
+    w.input(bench, "benchmark di routing (120 domande)")
+    benchmark = pd.read_csv(bench, encoding="utf-8-sig")
+    for col in ["id", "expected_route", "question"]:
+        benchmark[col] = benchmark[col].fillna("").astype(str).str.strip()
+    w.compare("domande del benchmark di routing", T.ROUTING["n"], int(len(benchmark)), bench.name,
+              origin=prov.SU_SALVATI)
+    for route in ("AT", "AV", "CT", "CV"):
+        w.compare(f"domande del benchmark di routing {route} (Tab. 4.1)", 30,
+                  int((benchmark["expected_route"] == route).sum()), bench.name, origin=prov.SU_SALVATI)
+
+    saved = None
+    if preds.exists():
+        try:
+            w.input(preds, "predizioni di routing salvate")
+
+            def case_hash(row):  # same hash as original cell 242
                 payload = json.dumps({"id": row["id"], "question": row["question"],
                                       "expected_route": row["expected_route"]}, ensure_ascii=False, sort_keys=True)
                 return hashlib.sha256(payload.encode("utf-8")).hexdigest()
-            b = ns["df_routing_benchmark"]
-            hashes = {r["id"]: case_hash(r) for _, r in b.iterrows()}
+            hashes = {r["id"]: case_hash(r) for _, r in benchmark.iterrows()}
             prev = pd.read_csv(preds)
             prev["id"] = prev["id"].astype(str)
             bad = [r["id"] for _, r in prev.iterrows() if hashes.get(r["id"]) != r["case_hash"]]
-            if bad or set(prev["id"]) != set(b["id"]):
+            if bad or set(prev["id"]) != set(benchmark["id"]):
                 raise ValueError(f"predizioni salvate non allineate al benchmark ({len(bad)} hash diversi)")
-            res = prev.set_index("id").loc[b["id"]].reset_index()
-            res["correct"] = res["expected_route"] == res["predicted_route"]
-            ns["df_routing_results"] = res
-            run_thesis_cell(245, ns, paths.tesi)
-    except Exception as exc:
-        w.add("Valutazione del routing (celle 242, 245)", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
+            saved = prev.set_index("id").loc[benchmark["id"]].reset_index()
+            saved["correct"] = saved["expected_route"] == saved["predicted_route"]
+            _routing_metrics(w, paths, saved, "", prov.SU_SALVATI, f"predizioni salvate {preds.name}", "routing_salvato")
+        except Exception as exc:
+            w.add("Routing dalle predizioni salvate", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
+    else:
+        w.add("Routing dalle predizioni salvate", "MANCANTE", note=f"manca {preds}")
+
+    if reason:
+        w.add("Routing RIESEGUITO sulle 120 domande", "PREDISPOSTO", thesis_ref="Tab. 4.2, Fig. 4.3", note=reason)
         return w.finish()
-    met = ns["df_routing_metrics"].iloc[0]
-    w.save_df(ns["df_routing_metrics"].round(4), "routing_metriche.csv", "Routing - metriche")
-    w.save_df(ns["df_routing_per_route"].round(4).reset_index(), "routing_per_percorso.csv", "Routing - per percorso")
-    w.save_df(ns["df_routing_results"], "routing_predizioni_120.csv", "Routing - predizioni")
-    errors = ns["df_routing_results"][~ns["df_routing_results"]["correct"]]
-    w.save_df(errors[[c for c in ("id", "question", "expected_route", "predicted_route", "primary_intent",
-                                  "target_years", "comparison_years", "visual_mode") if c in errors.columns]],
-              "routing_errori.csv", "Routing - errori")
-    for k, col in [("n", "Questions"), ("correct", "Correct"), ("accuracy", "Accuracy"),
-                   ("macro_precision", "Precision Macro"), ("macro_recall", "Recall Macro"), ("macro_f1", "F1 Macro")]:
-        v = met[col]
-        w.compare(k, T.ROUTING[k], round(float(v), 4) if isinstance(T.ROUTING[k], float) else int(v), "cella 245", tol=5e-5)
-    for route, v in T.ROUTING_CORRECT_PER_ROUTE.items():
-        w.compare(f"corrette {route}", v, int(ns["df_routing_per_route"].loc[route, "Correct"]), "cella 245")
-    w.add("Routing: metriche, confusion matrix (Fig. 4.3), errori (celle originali 242 e 245)", "GENERATO",
-          ["routing_metriche.csv", "routing_per_percorso.csv", "routing_errori.csv", "routing_figura_01.png",
-           "valutazione_routing_output.txt"], "Tab. 4.2, Fig. 4.3", source=str(preds))
+    try:
+        results = routing.predict(live, benchmark)
+        w.save_df(results, "routing_rieseguito_predizioni_120.csv")
+        _routing_metrics(w, paths, results, " [routing rieseguito]", prov.RICALCOLATO,
+                         "planner di questa sessione (funzione della cella 242)", "routing_rieseguito")
+        if saved is not None:
+            table = routing.compare_predictions(saved, results)
+            w.save_df(table, "routing_rieseguito_contro_salvato.csv")
+            same = int(table["stesso_percorso"].sum())
+            w.check("domande con lo stesso percorso delle predizioni salvate (su 120)", 120, same,
+                    "planner di questa sessione", origin=prov.RICALCOLATO)
+            w.add("Confronto tra routing rieseguito e predizioni salvate", "GENERATO" if same == 120 else "ATTENZIONE",
+                  ["routing_rieseguito_contro_salvato.csv"], "Tab. 4.2", origin=prov.RICALCOLATO,
+                  note=f"stesso percorso per {same} domande su 120")
+    except Exception as exc:
+        w.add("Routing rieseguito", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
     return w.finish()
 
 
@@ -635,7 +627,9 @@ def export_11_end_to_end(paths: Paths):
     metrics = ["correctness", "faithfulness", "completeness", "citation_quality"]
     scores_file = v3 / "judge_scores_30_v3.csv"
     if scores_file.exists():
+        w.input(scores_file, "punteggi Gemini salvati (V3)")
         df = pd.read_csv(scores_file, encoding="utf-8-sig")
+        _check_judgment_chain(w, v3, df, metrics)
         route_col = "route" if "route" in df.columns else "expected_route"
         for c in metrics:
             df[c] = pd.to_numeric(df[c], errors="coerce")
@@ -652,9 +646,17 @@ def export_11_end_to_end(paths: Paths):
             for m, v in zip(metrics, vals):
                 obs = summary.loc[route, (m, "mean")]
                 w.compare(f"{m} {route}", "N/A" if v is None else v,
-                          "N/A" if pd.isna(obs) else round(float(obs), 2), "judge_scores_30_v3.csv", tol=0.005)
+                          "N/A" if pd.isna(obs) else float(df[df[route_col] == route][m].mean()),
+                          "judge_scores_30_v3.csv (giudizi non rieseguiti)", origin=prov.SU_SALVATI, decimals=2)
             w.compare(f"faithfulness disponibili {route}", T.FAITHFULNESS_AVAILABLE[route],
-                      int(summary.loc[route, ("faithfulness", "count")]), "judge_scores_30_v3.csv")
+                      int(summary.loc[route, ("faithfulness", "count")]), "judge_scores_30_v3.csv",
+                      origin=prov.SU_SALVATI)
+        w.compare("faithfulness disponibili in totale", T.FAITHFULNESS_TOTAL, int(df["faithfulness"].count()),
+                  "judge_scores_30_v3.csv", origin=prov.SU_SALVATI)
+        composition = df[route_col].value_counts()
+        for route, n in T.E2E_COMPOSITION.items():
+            w.compare(f"domande end-to-end {route}", n, int(composition.get(route, 0)), "judge_scores_30_v3.csv",
+                      origin=prov.SU_SALVATI)
         means = df.groupby(route_col)[metrics].mean().reindex(["AT", "AV", "CT", "CV"])
         fig, ax = plt.subplots(figsize=(10, 5))
         means.plot(kind="bar", ax=ax, rot=0)
@@ -662,9 +664,10 @@ def export_11_end_to_end(paths: Paths):
         ax.set_ylabel("Mean score (1-5)")
         ax.set_title("LLM-as-a-Judge (Gemini) - mean scores by query category")
         w.save_fig(fig, "punteggi_medi_per_categoria.png")
-        w.add("Tabella 4.6 - punteggi medi Gemini (versione V3 della tesi)", "GENERATO",
+        w.add("Tabella 4.6 - medie ricalcolate sui punteggi Gemini salvati (versione V3 della tesi)", "GENERATO",
               ["tabella_4_6_medie_per_categoria.csv", "punteggi_medi_per_categoria.png", "punteggi_gemini_30_v3.csv"],
-              "Tab. 4.6", source=str(scores_file))
+              "Tab. 4.6", source=str(scores_file), origin=prov.SU_SALVATI,
+              note="risposte di Qwen e giudizi di Gemini NON rigenerati")
     else:
         w.add("Tabella 4.6 - punteggi Gemini", "MANCANTE",
               note=f"{scores_file} non trovato (prodotto dalla cella 4.5.I del notebook originale)")
@@ -674,6 +677,16 @@ def export_11_end_to_end(paths: Paths):
     w.save_df(audit, "audit_manuale_conteggi_tesi.csv", "Audit manuale per categoria (tesi)")
     w.save_df(pd.DataFrame(T.AUDIT_CASES, columns=["case", "outcome", "rationale"]), "tabella_4_7_audit_tesi.csv",
               "Tabella 4.7 (tesi)")
+    cases = pd.DataFrame(T.AUDIT_CASES, columns=["case", "outcome", "rationale"])
+    totals = audit[["PASS", "WARNING", "FAIL"]].sum()
+    for outcome, value in T.AUDIT_TOTALS.items():
+        w.compare(f"audit manuale: {outcome} totali", value, int(totals[outcome]),
+                  "conteggi per categoria trascritti dal testo della tesi", origin=prov.TESI)
+    listed = cases.assign(route=cases["case"].str[:2]).groupby(["route", "outcome"]).size()
+    coherent = all(int(listed.get((r, o), 0)) == int(audit.set_index("route").loc[r, o])
+                   for r in T.AUDIT_COUNTS for o in ("WARNING", "FAIL"))
+    w.check("Tab. 4.7 e conteggi per categoria coerenti tra loro", True, bool(coherent), "testo della tesi",
+            origin=prov.TESI)
     pct = audit.set_index("route")[["PASS", "WARNING", "FAIL"]]
     pct = pct.div(pct.sum(axis=1), axis=0) * 100
     fig, ax = plt.subplots(figsize=(9, 5))
@@ -681,9 +694,11 @@ def export_11_end_to_end(paths: Paths):
     ax.set_ylabel("% of responses")
     ax.set_title("Manual audit outcomes by query category")
     w.save_fig(fig, "figura_4_4_audit_manuale.png")
-    w.add("Audit manuale PASS/WARNING/FAIL (Fig. 4.4, Tab. 4.7)", "GENERATO",
+    w.add("Audit manuale PASS/WARNING/FAIL (Fig. 4.4, Tab. 4.7): grafico ridisegnato da numeri trascritti",
+          "ATTENZIONE",
           ["audit_manuale_conteggi_tesi.csv", "tabella_4_7_audit_tesi.csv", "figura_4_4_audit_manuale.png"],
-          "Fig. 4.4, Tab. 4.7", source="testo della tesi (par. 4.5.3): l'audit non e' salvato in alcun file")
+          "Fig. 4.4, Tab. 4.7", source="testo della tesi (par. 4.5.3)", origin=prov.TESI,
+          note="NON riproducibile: l'audit non è salvato in alcun file; serve il registro dei 30 giudizi manuali")
 
     # case studies 4.5.4 (saved runs, nothing re-run)
     show = ev / "e2e_showcase_4_5_4" / "showcase_15_v3_runs.jsonl"
@@ -707,10 +722,58 @@ def export_11_end_to_end(paths: Paths):
                 if p.is_file():
                     imgs.append(w.copy_file(p, f"caso_{cid}_{i}{p.suffix or '.png'}").name)
         w.save_df(pd.DataFrame(rows), "casi_studio_4_5_4.csv", "Casi di studio 4.5.4")
+        w.input(show, "casi di studio salvati (4.5.4)")
         w.add("Casi di studio 4.5.4 (risposte e immagini salvate, non rieseguite)", "RIUSATO",
-              ["casi_studio_4_5_4.csv"] + imgs, "par. 4.5.4", source=str(show))
+              ["casi_studio_4_5_4.csv"] + imgs, "par. 4.5.4", source=str(show), origin=prov.DRIVE)
     else:
         w.add("Casi di studio 4.5.4", "MANCANTE", note=f"{show} non trovato")
     w.add("Test LLM-as-a-Judge (generazione Qwen + giudizio Gemini)", "PREDISPOSTO",
           note="celle nel notebook, sezione 'Valutazione end-to-end': non eseguite")
+    return w.finish()
+
+
+def _check_judgment_chain(w, v3, scores, metrics):
+    """Do the scores come from the saved judgments, and which judgments are they? (original cell 287)"""
+    import pandas as pd
+    judgments = v3 / "judgments_30_v3.jsonl"
+    responses = v3 / "responses_30_v3.jsonl"
+    if not judgments.exists():
+        w.add("Punteggi V3 contro i giudizi grezzi", "MANCANTE", note=f"{judgments} non trovato")
+        return
+    w.input(judgments, "giudizi Gemini grezzi (V3)")
+    records = {str(r["id"]): r for r in (json.loads(line) for line in
+                                         judgments.read_text(encoding="utf-8").splitlines() if line.strip())}
+    different = 0
+    for _, row in scores.iterrows():
+        saved = (records.get(str(row["id"])) or {}).get("scores") or {}
+        for m in metrics:
+            old, new = saved.get(m), row[m]
+            if (old is None) != bool(pd.isna(new)) or (old is not None and float(old) != float(new)):
+                different += 1
+    w.check("punteggi della tabella diversi dai giudizi grezzi (su 120)", 0,
+            different if len(records) == 30 else None, "judgments_30_v3.jsonl contro judge_scores_30_v3.csv",
+            origin=prov.SU_SALVATI)
+    models = sorted({str(r.get("model")) for r in records.values()})
+    versions = sorted({str(r.get("judge_version")) for r in records.values()})
+    w.compare("modello giudice", T.JUDGE_MODEL, ", ".join(models), "judgments_30_v3.jsonl", origin=prov.DRIVE)
+    w.compare("versione della rubrica", T.JUDGE_VERSION, ", ".join(versions), "judgments_30_v3.jsonl",
+              origin=prov.DRIVE)
+    origins = pd.Series([r.get("judgment_origin", "non indicata") for r in records.values()]).value_counts()
+    if responses.exists():
+        w.input(responses, "risposte di Qwen giudicate (V3)")
+    f = w.save_df(origins.rename("giudizi").reset_index().rename(columns={"index": "origine"}),
+                  "provenienza_dei_giudizi.csv", "Da dove vengono i 30 giudizi")
+    w.add("I 30 giudizi V3 sono un'unione di due esecuzioni (cella originale 287)", "ATTENZIONE", [f.name],
+          "Tab. 4.6", origin=prov.DRIVE,
+          note=("25 giudizi vengono da un pacchetto zip caricato a mano (tesi_e2e_v3_import_package.zip) e 5 da una "
+                "nuova esecuzione del giudice: la generazione dei 25 non è ricostruibile dal notebook"))
+
+
+# ---------------------------------------------------------------------- 12 latency
+def export_12_latency(paths: Paths):
+    w = ResultsWriter(paths.results, "12")
+    try:
+        latency.verify(w, paths)
+    except Exception as exc:
+        w.add("Tabelle 5.1 e 5.2", "MANCANTE", note=f"errore: {type(exc).__name__}: {exc}")
     return w.finish()

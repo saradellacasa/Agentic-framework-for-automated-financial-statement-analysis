@@ -140,3 +140,55 @@ AUDIT_CASES = [
     ("CT08", "FAIL", "Non equivalent accounting aggregates compared, unreliable variation."),
 ]
 CASE_STUDIES = ["E2E_AT_03", "E2E_AV_04", "E2E_AV_06", "E2E_AV_07", "E2E_CT_05", "E2E_CT_07", "E2E_CV_01", "E2E_CV_05"]
+
+# ------------------------------------------------------------------ values used by src/results/verify
+# Section 4.1 / 4.2: classifier datasets and where the errors go (thesis text)
+TOPIC_SPLIT = {"total": 3900, "train": 2730, "validation": 520, "test": 650, "per_class_test": 50}
+INTENT_SPLIT = {"total": 1830, "train": 1290, "validation": 240, "test": 300, "per_class_test": 50}
+TOPIC_ERRORS = {("assemblea_destinazione_utile", "riserve_tecniche"): 2,
+                ("sinistri_indicatori_danni", "indicatori_economici"): 4}
+INTENT_ERRORS = {("summary", "list"): 5, ("list", "summary"): 1}
+ROUTING_ERRORS = {("CV", ("CT",)): 4, ("CV", ("AT", "AV")): 2, ("CT", ("AT",)): 2, ("AV", ("AT",)): 1}
+
+# Section 3.4.3: best configuration of the grid search
+GRID_BEST_WEIGHTS = "0.15/0.25/0.60"
+
+# Section 4.4, text around Table 4.5: (questions that satisfy the metric, questions)
+TABLE_4_5_COUNTS = {
+    ("Overall", "Hit@5"): (26, 30), ("Overall", "Complete Visual Evidence@5"): (20, 30),
+    ("Annual", "Hit@5"): (14, 15), ("Comparison", "Hit@5"): (12, 15),
+    ("Comparison", "Complete Visual Evidence@5"): (6, 15),
+}
+
+# Section 4.5.3: overall audit
+AUDIT_TOTALS = {"PASS": 21, "WARNING": 5, "FAIL": 4}
+FAITHFULNESS_TOTAL = 17
+
+# Table 5.1: category: (queries, mean s, median s, P95 s, mean Qwen calls)
+TABLE_5_1 = {"AT": (11, 131.1, 44.7, 399.3, 6.2), "AV": (9, 24.6, 24.6, 41.7, 2.1),
+             "CT": (14, 425.3, 412.6, 741.2, 20.5), "CV": (11, 440.5, 362.6, 807.8, 20.7),
+             "Overall": (45, 277.0, 269.0, 681.5, 13.4)}
+# Section 5.3.1: share of the total execution time (%), correlations, repeated runs
+LATENCY_SHARES = {("qwen_inference", None): 94.9, ("qwen_inference", "CT"): 95.7, ("qwen_inference", "CV"): 94.7,
+                  ("qwen_input_prep", None): 1.2, ("text_retrieval", None): 0.36,
+                  ("visual_retrieval", None): 0.1, ("classification", None): 0.14}
+LATENCY_CORRELATIONS = {"tokens": 0.9985, "calls": 0.9491}
+LATENCY_REPEATS = {"queries": 8, "cv_min": 0.14, "cv_max": 4.91, "measured_runs": 61}
+# Table 5.2: operation: (mean seconds per comparison query, share %)
+TABLE_5_2 = {"readings_structured": (335.5, 77.7), "readings_without_match": (61.2, 14.2),
+             "selection_followed": (9.9, 2.3), "selection_not_followed": (3.1, 0.7),
+             "final_answer": (18.4, 4.3), "visual_and_other": (3.9, 0.9), "totale": (432.0, 100.0)}
+TABLE_5_2_LABELS = {"readings_structured": "Readings triggering structured transcription",
+                    "readings_without_match": "Readings without matching values",
+                    "selection_followed": "Page selection followed by reading",
+                    "selection_not_followed": "Page selection not followed by reading",
+                    "final_answer": "Final answer generation",
+                    "visual_and_other": "Visual evidence and other operations"}
+COMPARISON_READINGS = {"queries": 25, "readings": 205, "structured": 104, "without_match": 101, "years": 58,
+                       "structured_s": 80.6, "without_match_s": 15.2, "per_year": 3.5, "reading_share": 92}
+# Section 3.3.2: outcome of the structural validator per year (WARNING, ERROR) before Qwen
+VALIDATOR_ALERTS = {2023: (1, 0), 2024: (1, 0)}
+# Section 3.4.3: composition of the 30-question validation set (single year, comparison)
+VALIDATION_SET = {"single_year": 18, "comparison": 12}
+# Table 4.1: textual retrieval benchmark
+TEXT_BENCHMARK = {"AT": 30, "CT": 30}

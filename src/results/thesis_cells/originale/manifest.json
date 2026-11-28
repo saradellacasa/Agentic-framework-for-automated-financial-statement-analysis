@@ -1,0 +1,105 @@
+{
+ "notebook": "notebook_originale_tesi.ipynb",
+ "cells": {
+  "109": {
+   "file": "cella_109.py",
+   "title": "casi di calibrazione C01-C24",
+   "sha256": "1bda2e4d6d245c287a76b3b89298196ea6a8cbb5ff4549879eb2863840c369db"
+  },
+  "110": {
+   "file": "cella_110.py",
+   "title": "cache di retrieval a K pieno",
+   "sha256": "460e01e8ae65d7cf0d1e324070a1ae6af351e790f16ebd3bea2670855f133a0d"
+  },
+  "111": {
+   "file": "cella_111.py",
+   "title": "annotazioni verificate aggiunte",
+   "sha256": "e0167d2311a01464edf764d4373d7ee69b30e6c6357b3ffea6decb732428d6d6"
+  },
+  "112": {
+   "file": "cella_112.py",
+   "title": "testo corretto di C20, C22, C24",
+   "sha256": "916c2a599414e8230e0cd82e7d1e86debd6f6d4d165d75bfbe4faeed75af8b65"
+  },
+  "113": {
+   "file": "cella_113.py",
+   "title": "cache aggiornata per C20, C22, C24",
+   "sha256": "5b440b9af3440f5aa3875a146d9ac7221ffb71c6497de8b7633cb43008adf4b4"
+  },
+  "115": {
+   "file": "cella_115.py",
+   "title": "grid search 120 combinazioni",
+   "sha256": "98635ebe47c8ec5356303b258ba2cd87ac1538fef24b29610b65e0ede1d8c32e"
+  },
+  "116": {
+   "file": "cella_116.py",
+   "title": "pesi operativi contro migliore della griglia (diagnostica)",
+   "sha256": "16b875d4635195b2b841af28941dbde4b5c361554ee1ab941254e5d5b4da008e"
+  },
+  "129": {
+   "file": "cella_129.py",
+   "title": "Top 5 dei casi senza pagina annotata (diagnostica)",
+   "sha256": "07646effb0a775b6fea53f757b6bddbefab4b9b8361a9f523a370db1a09fc76c"
+  },
+  "118": {
+   "file": "cella_118.py",
+   "title": "lettura delle 30 domande di validazione riviste",
+   "sha256": "78666b72aeb0dd122b9ddf985ef27e6a869bc65428f08a617434b2fe839b0ad4"
+  },
+  "119": {
+   "file": "cella_119.py",
+   "title": "cache di retrieval della validazione",
+   "sha256": "4971657ae8caf13ffd29fd529d993da77eaf33e6ec21a47125a9f7bb0c4f8f7c"
+  },
+  "121": {
+   "file": "cella_121.py",
+   "title": "validazione A/B (v2)",
+   "sha256": "d86238be41da09bb5763aabb887e03dcc446e07790f84a79a9d10119c9afbcf1"
+  },
+  "123": {
+   "file": "cella_123.py",
+   "title": "validazione A/B con annotazioni riviste",
+   "sha256": "ced2c7b9246f88ad0b9b47db610c74da5e48cc8a9a530ae57599617e5e722c25"
+  },
+  "124": {
+   "file": "cella_124.py",
+   "title": "cinque configurazioni (Tabella 3.2)",
+   "sha256": "007d28503b005486deb927849aa6e6f2dedac0a9964f4ea0921294132047c42b"
+  },
+  "126": {
+   "file": "cella_126.py",
+   "title": "calibrazione della soglia",
+   "sha256": "d1667986e064d53cc5843967c870fa08d65e57b2edff9368a9b6bb664cbe2120"
+  },
+  "131": {
+   "file": "cella_131.py",
+   "title": "sintesi della scelta della soglia",
+   "sha256": "a146c9f7db82f60827b4685eef865114d047fc93f1f7e54a754207f624d16af4"
+  },
+  "237": {
+   "file": "cella_237.py",
+   "title": "indipendenza dei dataset dei classificatori",
+   "sha256": "e91111edd6907cec371c009270cf41553986a447d00632e82af079fdf09857ce"
+  },
+  "242": {
+   "file": "cella_242.py",
+   "title": "esecuzione del routing (funzioni riusate)",
+   "sha256": "8085dc63861577a498ec4390ddad01648dc8826a4cf94822e4774c092dec8ace"
+  },
+  "253": {
+   "file": "cella_253.py",
+   "title": "indipendenza del benchmark di retrieval testuale (funzione riusata)",
+   "sha256": "b72bb7a0e964b2dcc3b85ccd1d8eeca30f5d864ddb7b765359bf631644b48c0b"
+  },
+  "270": {
+   "file": "cella_270.py",
+   "title": "retrieval visuale: parametri e hash dei casi (funzioni riusate)",
+   "sha256": "f28abe4d2f24099be645ec7fe8a3c9e97e46e54109d3654bc83fa87dbdb9177f"
+  },
+  "271": {
+   "file": "cella_271.py",
+   "title": "metriche del retrieval visuale (funzione riusata)",
+   "sha256": "7c754095f01a6f3d0e6c1ffa366ffffddeca47278b1391bb9ddd72f9f53cba5d"
+  }
+ }
+}

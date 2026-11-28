@@ -57,7 +57,9 @@
   "folder": "c115_grid_search",
   "title": "Grid search su 120 combinazioni di pesi, 24 domande C01-C24 (par. 3.4.3)",
   "items": [
-   "output.txt"
+   "output.txt",
+   "tabella_plateau.csv",
+   "tabella_top15.csv"
   ]
  },
  "validazione_ab": {
@@ -65,7 +67,9 @@
   "folder": "c121_validazione_ab",
   "title": "Validazione indipendente A vs B (par. 3.4.3)",
   "items": [
-   "output.txt"
+   "output.txt",
+   "tabella_differenza_B_meno_A.csv",
+   "tabella_metriche.csv"
   ]
  },
  "tabella_3_2": {
@@ -73,7 +77,8 @@
   "folder": "c124_tabella_3_2",
   "title": "Validazione su 30 domande delle configurazioni A-E (Tabella 3.2)",
   "items": [
-   "output.txt"
+   "output.txt",
+   "tabella_configurazioni.csv"
   ]
  },
  "soglia": {
@@ -81,7 +86,9 @@
   "folder": "c126_soglia",
   "title": "Calibrazione della soglia di selezione, 13 valori (par. 3.4.3)",
   "items": [
-   "output.txt"
+   "output.txt",
+   "tabella_plateau.csv",
+   "tabella_soglie.csv"
   ]
  },
  "soglia_sintesi": {
@@ -137,5 +144,21 @@
    "confusion_matrix.json"
   ],
   "title": "Intent classifier: confusion matrix del test set (Fig. 4.2)"
+ },
+ "top5_casi": {
+  "cell": 129,
+  "folder": "c129_top5_casi",
+  "items": [
+   "output.txt"
+  ],
+  "title": "Top 5 dei casi di calibrazione senza pagina annotata (diagnostica)"
+ },
+ "validatore": {
+  "cell": 19,
+  "folder": "c019_validatore",
+  "items": [
+   "output.txt"
+  ],
+  "title": "Validazione strutturale della segmentazione: alert prima di Qwen (par. 3.3.2)"
  }
 }

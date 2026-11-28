@@ -7,6 +7,15 @@ Every phase gets its own folder with:
   figures, readable directly in the Google Drive preview.
 The root gets `indice_risultati.csv` and `INDICE_risultati_tesi.pdf`.
 
+Every output and every comparison also declares its ORIGIN (see provenance.py):
+recalculated now, recalculated over saved results, from Drive, from the original
+notebook, from the thesis text or from the source code. Only a recalculated value
+that matches the thesis counts as reproduced. The root also gets
+`provenienza_metriche.csv` (every compared number with its origin),
+`input_usati.csv` (SHA256 of every input file) and `ambiente_esecuzione.json`.
+The previous content of a phase folder is moved to `_archivio/`, so that files
+of an older run can never be read as results of the new one.
+
 Status of each output:
 - RIUSATO      existing file or existing saved output, copied/shown as is
 - GENERATO     figure/table produced now from existing data (no training,
@@ -26,6 +35,8 @@ from dataclasses import dataclass, field, asdict
 from datetime import datetime
 from pathlib import Path
 
+from . import provenance as prov
+
 PHASES = {
     "00": "00_inventario",
     "01": "01_import_documenti",
@@ -39,6 +50,7 @@ PHASES = {
     "09": "09_retrieval_visuale",
     "10": "10_orchestrazione_routing",
     "11": "11_end_to_end_llm_judge",
+    "12": "12_latenza",
 }
 
 PHASE_TITLES = {
@@ -54,6 +66,7 @@ PHASE_TITLES = {
     "09": "Fase 09 - Retrieval visuale e localizzazione tabelle (tesi 3.6, 4.4)",
     "10": "Fase 10 - Orchestrazione agentica e routing (tesi 3.7-3.8, 4.2)",
     "11": "Valutazione end-to-end LLM-as-a-Judge (tesi 4.5)",
+    "12": "Tempi di risposta su GPU L4 (tesi 5.3.1, Tabelle 5.1 e 5.2)",
 }
 
 STATUSES = ("RIUSATO", "GENERATO", "PREDISPOSTO", "MANCANTE", "ATTENZIONE")
@@ -68,10 +81,14 @@ class Output:
     thesis_ref: str = ""
     source: str = ""
     note: str = ""
+    origin: str = prov.NESSUNA
 
 
 class ResultsWriter:
     """Collects the outputs of one phase and writes them under the results folder, NN_name/."""
+
+    # set by export.run: which pipeline session (if any) the current export is using
+    run_context = {"sessione": "senza sessione"}
 
     def __init__(self, root: str | Path, phase: str):
         if phase not in PHASES:
@@ -79,36 +96,63 @@ class ResultsWriter:
         self.root = Path(root)
         self.phase = phase
         self.folder = self.root / PHASES[phase]
+        self.archived = _archive_previous(self.root, self.folder)
         self.folder.mkdir(parents=True, exist_ok=True)
+        self.generated = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        self.project = Path(__file__).resolve().parents[2]     # the code that produces these results
+        self.code = prov.code_fingerprint(self.project)[:12]
+        self.session_label = self.run_context["sessione"]
         self.outputs: list[Output] = []
-        self.comparisons = []  # rows: grandezza, tesi, esecuzione, esito, fonte
+        self.comparisons = []  # rows: grandezza, tesi, esecuzione, esito, origine, fonte
+        self.inputs: dict = {}
         self.figures: list[Path] = []
         self.tables: list[tuple[str, Path]] = []
 
     # -------------------------------------------------------------- recording
-    def add(self, name, status, files=(), thesis_ref="", source="", note=""):
+    def add(self, name, status, files=(), thesis_ref="", source="", note="", origin=None):
         status = status.upper()
         if status not in STATUSES:
             raise ValueError(f"Stato non valido: {status}")
+        if origin is None:
+            if status not in ("MANCANTE", "PREDISPOSTO"):
+                raise ValueError(f"L'output '{name}' ({status}) deve dichiarare l'origine")
+            origin = prov.NESSUNA
+        prov.check_origin(origin)
         rel = [str(Path(f).relative_to(self.folder)) if Path(f).is_absolute() and
                str(f).startswith(str(self.folder)) else str(f) for f in files]
-        out = Output(self.phase, name, status, rel, thesis_ref, str(source), note)
+        out = Output(self.phase, name, status, rel, thesis_ref, str(source), note, origin)
         self.outputs.append(out)
-        print(f"  [{status}] {name}" + (f" -> {', '.join(rel)}" if rel else "") + (f"  ({note})" if note else ""))
+        print(f"  [{status} | {origin}] {name}" + (f" -> {', '.join(rel)}" if rel else "")
+              + (f"  ({note})" if note else ""))
         return out
 
-    def compare(self, quantity, thesis_value, observed, source="", tol=1e-6):
-        if observed is None:
-            verdict = "non disponibile"
-        elif thesis_value is None:
-            verdict = "solo esecuzione (la tesi non riporta il valore)"
-        elif isinstance(thesis_value, (int, float)) and isinstance(observed, (int, float)):
-            verdict = "uguale" if abs(float(thesis_value) - float(observed)) <= tol else "DIVERSO"
-        else:
-            verdict = "uguale" if str(thesis_value).strip() == str(observed).strip() else "DIVERSO"
+    def compare(self, quantity, thesis_value, observed, source="", tol=1e-6, *, origin, decimals=None):
+        """Compare with the thesis. `origin` is mandatory: it decides what an agreement proves."""
+        origin = prov.NESSUNA if observed is None else prov.check_origin(origin)
+        result = prov.verdict(thesis_value, observed, origin, tol, decimals)
         self.comparisons.append({"grandezza": quantity, "tesi": thesis_value, "esecuzione": observed,
-                                 "esito": verdict, "fonte": source})
-        return verdict
+                                 "esito": result, "origine": origin, "fonte": source, "tipo": "valore della tesi"})
+        return result
+
+    def check(self, quantity, expected, observed, source="", *, origin):
+        """A consistency check (e.g. 30 identical rankings): `expected` is NOT a number of the thesis."""
+        origin = prov.NESSUNA if observed is None else prov.check_origin(origin)
+        if observed is None:
+            result = prov.NON_DISPONIBILE
+        else:
+            result = prov.CONTROLLO_OK if prov.values_match(expected, observed) else prov.CONTROLLO_KO
+        self.comparisons.append({"grandezza": quantity, "tesi": expected, "esecuzione": observed, "esito": result,
+                                 "origine": origin, "fonte": source, "tipo": "controllo (atteso, non della tesi)"})
+        return result
+
+    def input(self, path, role, known=None) -> dict:
+        """Record the fingerprint of an input file: the evidence of what produced a result."""
+        info = prov.fingerprint(path, role, known)
+        self.inputs[(role, info["file"])] = info
+        if info["versione_nota"] == "DIVERSA":
+            self.add(f"{role}: versione diversa dalla copia nota", "ATTENZIONE", source=str(path),
+                     origin=prov.DRIVE, note=f"SHA256 {info['sha256']}")
+        return info
 
     # -------------------------------------------------------------- saving
     def path(self, filename) -> Path:
@@ -155,12 +199,21 @@ class ResultsWriter:
         import pandas as pd
         status_df = pd.DataFrame([asdict(o) for o in self.outputs])
         if status_df.empty:
-            status_df = pd.DataFrame(columns=["phase", "name", "status", "files", "thesis_ref", "source", "note"])
+            status_df = pd.DataFrame(columns=["phase", "name", "status", "files", "thesis_ref", "source", "note",
+                                              "origin"])
         status_df["files"] = status_df["files"].apply(lambda x: "; ".join(x) if isinstance(x, list) else x)
+        status_df["generato"] = self.generated
+        status_df["sha_codice"] = self.code
+        status_df["sessione"] = self.session_label
         status_df.to_csv(self.folder / "stato_output.csv", index=False, encoding="utf-8")
-        comp_df = pd.DataFrame(self.comparisons, columns=["grandezza", "tesi", "esecuzione", "esito", "fonte"])
+        prov.write_environment(self.folder, self.project)      # environment of THIS phase
+        comp_df = pd.DataFrame(self.comparisons,
+                               columns=["grandezza", "tesi", "esecuzione", "esito", "origine", "fonte", "tipo"])
         if not comp_df.empty:
             comp_df.to_csv(self.folder / "confronto_tesi.csv", index=False, encoding="utf-8")
+        if self.inputs:
+            pd.DataFrame(list(self.inputs.values())).to_csv(self.folder / "input_usati.csv", index=False,
+                                                            encoding="utf-8")
         self._write_readme(status_df, comp_df)
         self._write_pdf(status_df, comp_df)
         return status_df
@@ -172,9 +225,12 @@ class ResultsWriter:
                  "Stati: RIUSATO = output gia' esistente; GENERATO = grafico/tabella prodotto ora dai dati "
                  "esistenti, senza addestramenti, OCR, screening o chiamate a Qwen/Gemini; PREDISPOSTO = codice "
                  "pronto, non eseguito; MANCANTE = dati non disponibili; ATTENZIONE = non coerente con la tesi.", "",
+                 "Origine di ogni numero:", ""] + [f"- `{k}`: {v}" for k, v in prov.ORIGINS.items()] + ["",
+                 "Solo «uguale: riprodotto» dimostra che il valore della tesi è stato riottenuto.", "",
                  "## Output", ""]
         for _, r in status_df.iterrows():
-            lines.append(f"- **{r['status']}** - {r['name']}" + (f" (tesi: {r['thesis_ref']})" if r['thesis_ref'] else ""))
+            lines.append(f"- **{r['status']}** [{r['origin']}] - {r['name']}"
+                         + (f" (tesi: {r['thesis_ref']})" if r['thesis_ref'] else ""))
             if r["files"]:
                 lines.append(f"  - file: {r['files']}")
             if r["source"]:
@@ -183,9 +239,9 @@ class ResultsWriter:
                 lines.append(f"  - nota: {r['note']}")
         if not comp_df.empty:
             lines += ["", "## Confronto con i valori della tesi", "",
-                      "| grandezza | tesi | esecuzione | esito |", "|---|---|---|---|"]
+                      "| grandezza | tesi | esecuzione | esito | origine |", "|---|---|---|---|---|"]
             for _, r in comp_df.iterrows():
-                lines.append(f"| {r['grandezza']} | {r['tesi']} | {r['esecuzione']} | {r['esito']} |")
+                lines.append(f"| {r['grandezza']} | {r['tesi']} | {r['esecuzione']} | {r['esito']} | {r['origine']} |")
         (self.folder / "LEGGIMI.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     def _write_pdf(self, status_df, comp_df):
@@ -196,7 +252,8 @@ class ResultsWriter:
         with PdfPages(pdf_path) as pdf:
             _text_pages(pdf, PHASE_TITLES[self.phase], _status_lines(status_df))
             if not comp_df.empty:
-                _table_pages(pdf, "Confronto con i valori della tesi", comp_df[["grandezza", "tesi", "esecuzione", "esito"]])
+                _table_pages(pdf, "Confronto con i valori della tesi",
+                             comp_df[["grandezza", "tesi", "esecuzione", "esito", "origine"]])
             for title, p in self.tables:
                 try:
                     import pandas as pd
@@ -223,7 +280,8 @@ class ResultsWriter:
 def _status_lines(status_df):
     lines = []
     for _, r in status_df.iterrows():
-        lines.append(f"[{r['status']}] {r['name']}" + (f"  (tesi {r['thesis_ref']})" if r["thesis_ref"] else ""))
+        lines.append(f"[{r['status']} | {r['origin']}] {r['name']}"
+                     + (f"  (tesi {r['thesis_ref']})" if r["thesis_ref"] else ""))
         if r["files"]:
             lines.append(f"      file: {r['files']}")
         if r["note"]:
@@ -269,6 +327,48 @@ def _table_pages(pdf, title, df, rows_per_page=28):
         plt.close(fig)
 
 
+def _archive_previous(root: Path, folder: Path):
+    """Move the outputs of an earlier export aside (never deleted)."""
+    if not folder.is_dir() or not any(folder.iterdir()):
+        return None
+    target = root / "_archivio" / f"{folder.name}_{datetime.now():%Y%m%d_%H%M%S_%f}"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(folder), str(target))
+    return target
+
+
+def collect_provenance(root: str | Path):
+    """Every compared number of every phase, with its origin: provenienza_metriche.csv."""
+    import pandas as pd
+    root = Path(root)
+    frames, inputs = [], []
+    for folder in PHASES.values():
+        stato = root / folder / "stato_output.csv"
+        states = pd.read_csv(stato) if stato.exists() else pd.DataFrame()
+        run_info = {c: (states[c].iloc[0] if len(states) and c in states else "")
+                    for c in ("generato", "sha_codice", "sessione")}
+        f = root / folder / "confronto_tesi.csv"
+        if f.exists():
+            df = pd.read_csv(f)
+            df.insert(0, "fase", folder)
+            df["famiglia"] = df["origine"].map(prov.FAMILY)
+            for column, value in run_info.items():
+                df[column] = value
+            frames.append(df)
+        g = root / folder / "input_usati.csv"
+        if g.exists():
+            df = pd.read_csv(g)
+            df.insert(0, "fase", folder)
+            inputs.append(df)
+    if inputs:
+        pd.concat(inputs, ignore_index=True).to_csv(root / "input_usati.csv", index=False, encoding="utf-8")
+    if not frames:
+        return None
+    table = pd.concat(frames, ignore_index=True)
+    table.to_csv(root / "provenienza_metriche.csv", index=False, encoding="utf-8")
+    return table
+
+
 # ---------------------------------------------------------------------- index of all phases
 def write_global_index(root: str | Path):
     """Collect stato_output.csv of every phase into indice_risultati.csv and a PDF."""
@@ -288,6 +388,7 @@ def write_global_index(root: str | Path):
         return None
     index = pd.concat(frames, ignore_index=True)
     index.to_csv(root / "indice_risultati.csv", index=False, encoding="utf-8")
+    metrics = collect_provenance(root)
     counts = index.pivot_table(index="cartella", columns="status", values="name", aggfunc="count", fill_value=0)
     with PdfPages(root / "INDICE_risultati_tesi.pdf") as pdf:
         lines = [f"Generato il {datetime.now():%d/%m/%Y %H:%M}", "",
@@ -295,11 +396,16 @@ def write_global_index(root: str | Path):
                  "confronto_tesi.csv (quando la tesi riporta valori numerici) e i file PNG/CSV/TXT.", "",
                  "Conteggio degli output per stato:", ""]
         lines += counts.to_string().splitlines()
+        if metrics is not None:
+            lines += ["", "Confronti con la tesi per origine ed esito (solo «uguale: riprodotto» e' una riproduzione):",
+                      ""]
+            lines += metrics.pivot_table(index="esito", columns="origine", values="grandezza", aggfunc="count",
+                                         fill_value=0).to_string().splitlines()
         lines += ["", "Output da controllare (ATTENZIONE / MANCANTE):", ""]
         for _, r in index[index["status"].isin(["ATTENZIONE", "MANCANTE"])].iterrows():
             lines.append(f"[{r['status']}] {r['cartella']} - {r['name']}" + (f" ({r['note']})" if r["note"] else ""))
         _text_pages(pdf, "Risultati della tesi - indice", lines)
-        _table_pages(pdf, "Tutti gli output", index[["cartella", "status", "name", "thesis_ref"]])
+        _table_pages(pdf, "Tutti gli output", index[["cartella", "status", "origin", "name", "thesis_ref"]])
     print(f"Indice scritto: {root / 'INDICE_risultati_tesi.pdf'}")
     return index
 
