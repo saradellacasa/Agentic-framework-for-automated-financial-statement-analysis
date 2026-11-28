@@ -41,7 +41,9 @@ if torch.cuda.is_available():
 # ==================================================================
 # Original notebook cell 82 | 06_intent_classifier
 # ==================================================================
-INTENT_MODEL_CHECKPOINT = "osiria/deberta-base-italian"
+# Checkpoint originale della tesi, letto da Drive (percorso e controlli: src/drive_inputs.py).
+# Nessun addestramento e nessuna scrittura nella cartella del modello.
+INTENT_MODEL_CHECKPOINT = str(INTENT_MODEL_DIR)
 INTENT_LABEL_MAP = {
     "lookup": 0,
     "explanation": 1,
@@ -135,7 +137,7 @@ intent_train_dataset = Dataset.from_pandas(intent_train_df)
 intent_eval_dataset = Dataset.from_pandas(intent_eval_df)
 intent_test_dataset = Dataset.from_pandas(intent_test_df)
 
-intent_tokenizer = AutoTokenizer.from_pretrained(INTENT_MODEL_CHECKPOINT)
+intent_tokenizer = AutoTokenizer.from_pretrained(INTENT_MODEL_CHECKPOINT, local_files_only=True)
 
 
 def tokenize_intent_batch(examples):
@@ -165,68 +167,38 @@ print("Test:", len(intent_test_tokenized))
 
 # ==================================================================
 # Original notebook cell 85 | 06_intent_classifier
+# (training replaced by the loading of the thesis checkpoint, as in
+#  cell 7 of the original notebook)
 # ==================================================================
-def compute_intent_metrics(eval_pred):
-    logits, labels = eval_pred
-    predictions = np.argmax(logits, axis=-1)
-
-    return {
-        "accuracy": accuracy_score(labels, predictions),
-        "f1_macro": f1_score(labels, predictions, average="macro"),
-        "recall_macro": recall_score(labels, predictions, average="macro")
-    }
-
-
-intent_model_dir = Path(ARTIFACTS_DIR) / "models" / "intent"
-intent_model_dir.mkdir(parents=True, exist_ok=True)
-intent_cached = (intent_model_dir / "config.json").exists() and any(
-    (intent_model_dir / name).exists() for name in ("model.safetensors", "pytorch_model.bin")
-) and not FORCE_TRAIN
-print(f"Intent model: {'loading cached checkpoint' if intent_cached else 'training required'}: {intent_model_dir}")
-
-intent_model = AutoModelForSequenceClassification.from_pretrained(
-    str(intent_model_dir) if intent_cached else INTENT_MODEL_CHECKPOINT,
-    num_labels=len(INTENT_LABEL_MAP),
-    id2label=INTENT_ID2LABEL,
-    label2id=INTENT_LABEL_MAP
+intent_model, intent_loading_info = AutoModelForSequenceClassification.from_pretrained(
+    INTENT_MODEL_CHECKPOINT,
+    local_files_only=True,
+    output_loading_info=True
 )
 
-intent_training_args = TrainingArguments(
-    output_dir=str(intent_model_dir / "training"),
-    learning_rate=2e-5,
-    per_device_train_batch_size=8,
-    per_device_eval_batch_size=8,
-    num_train_epochs=6,
-    eval_strategy="epoch",
-    save_strategy="epoch",
-    logging_strategy="epoch",
-    load_best_model_at_end=True,
-    metric_for_best_model="f1_macro",
-    greater_is_better=True,
-    save_total_limit=2,
-    report_to="none"
-)
+# Tutti i pesi devono arrivare dal checkpoint: nessuno inizializzato a caso.
+intent_loading_problems = {
+    key: sorted(map(str, intent_loading_info.get(key) or []))
+    for key in ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")
+}
+if any(intent_loading_problems.values()):
+    raise RuntimeError(
+        "Intent classifier: i pesi del checkpoint non corrispondono al modello "
+        f"({ {k: v[:5] for k, v in intent_loading_problems.items() if v} }). "
+        "Fase interrotta, nessun addestramento."
+    )
 
-intent_trainer = Trainer(
-    model=intent_model,
-    args=intent_training_args,
-    train_dataset=intent_train_tokenized,
-    eval_dataset=intent_eval_tokenized,
-    compute_metrics=compute_intent_metrics
-)
+if {int(k): v for k, v in intent_model.config.id2label.items()} != INTENT_ID2LABEL:
+    raise RuntimeError(
+        f"Intent classifier: etichette del checkpoint diverse da quelle attese: {intent_model.config.id2label}"
+    )
 
-if not intent_cached:
-    print("Training DeBERTa Intent...")
-    intent_trainer.train()
-    intent_trainer.save_model(str(intent_model_dir))
-    intent_tokenizer.save_pretrained(str(intent_model_dir))
-else:
-    print("[CACHE] Intent classifier: skipping training, model restored.")
+print(f"Intent classifier originale della tesi caricato (nessun addestramento): {INTENT_MODEL_CHECKPOINT}")
 
 # ==================================================================
 # Original notebook cell 89 | 06_intent_classifier
 # ==================================================================
-intent_classifier = intent_trainer.model
+intent_classifier = intent_model
 intent_classifier.to(device)
 intent_classifier.eval()
 

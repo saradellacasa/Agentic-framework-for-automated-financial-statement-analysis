@@ -15,9 +15,7 @@ from sklearn.metrics import (
 
 from transformers import (
     AutoTokenizer,
-    AutoModelForSequenceClassification,
-    TrainingArguments,
-    Trainer
+    AutoModelForSequenceClassification
 )
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -149,8 +147,9 @@ print(test_dataset)
 # ==================================================================
 # Original notebook cell 62 | 05_topic_classifier
 # ==================================================================
+# Tokenizer del checkpoint originale se si usa quello; altrimenti come finora (src/drive_inputs.py).
 tokenizer = AutoTokenizer.from_pretrained(
-    model_checkpoint
+    str(TOPIC_TOKENIZER_DIR) if TOPIC_TOKENIZER_DIR else model_checkpoint
 )
 
 
@@ -234,48 +233,13 @@ print(len(tokenized_train[1]["input_ids"]))
 print(len(tokenized_train[2]["input_ids"]))
 
 # ==================================================================
-# Original notebook cell 64 | 05_topic_classifier
-# ==================================================================
-def compute_metrics(eval_pred):
-    logits, labels = eval_pred
-
-    predictions = np.argmax(logits, axis=-1)
-    probabilities = softmax(logits, axis=-1)
-
-    accuracy = accuracy_score(labels, predictions)
-    f1 = f1_score(labels, predictions, average="macro")
-    recall = recall_score(labels, predictions, average="macro")
-
-    auc = roc_auc_score(
-        labels,
-        probabilities,
-        multi_class="ovr",
-        average="macro"
-    )
-
-    largest_class_count = max(np.bincount(labels))
-    nir = largest_class_count / len(labels)
-
-    return {
-        "accuracy": accuracy,
-        "f1_macro": f1,
-        "recall_macro": recall,
-        "roc_auc": auc,
-        "NIR": nir
-    }
-
-# ==================================================================
 # Original notebook cell 66 | 05_topic_classifier
+# (training replaced by the loading of the saved checkpoint, as in
+#  cell 7 of the original notebook; cells 64, 67 and 72 removed)
 # ==================================================================
-import shutil
-
-# Training checkpoints are persistent; never delete them on normal runs.
-topic_model_dir = Path(ARTIFACTS_DIR) / "models" / "topic"
-topic_model_dir.mkdir(parents=True, exist_ok=True)
-topic_cached = (topic_model_dir / "config.json").exists() and any(
-    (topic_model_dir / name).exists() for name in ("model.safetensors", "pytorch_model.bin")
-) and not FORCE_TRAIN
-print(f"Topic model: {'loading cached checkpoint' if topic_cached else 'training required'}: {topic_model_dir}")
+# TOPIC_MODEL_DIR: il checkpoint originale della tesi, oppure quello usato finora
+# se i suoi pesi sono identici all'originale. Sola lettura, nessun addestramento.
+topic_model_dir = Path(TOPIC_MODEL_DIR)
 
 if "trainer" in globals():
     del trainer
@@ -283,62 +247,40 @@ if "trainer" in globals():
 if "model" in globals():
     del model
 
-model = AutoModelForSequenceClassification.from_pretrained(
-    str(topic_model_dir) if topic_cached else model_checkpoint,
-    num_labels=13
-).to(device)
-
-training_args = TrainingArguments(
-    output_dir=str(topic_model_dir / "training"),
-    learning_rate=2e-5,
-    per_device_train_batch_size=8,
-    per_device_eval_batch_size=8,
-    num_train_epochs=6,
-    eval_strategy="epoch",
-    save_strategy="epoch",
-    logging_strategy="epoch",
-    load_best_model_at_end=True,
-    metric_for_best_model="eval_loss",
-    report_to="none"
+model, topic_loading_info = AutoModelForSequenceClassification.from_pretrained(
+    str(topic_model_dir),
+    local_files_only=True,
+    output_loading_info=True
 )
 
-trainer = Trainer(
-    model=model,
-    args=training_args,
-    train_dataset=tokenized_train,
-    eval_dataset=tokenized_eval,
-    compute_metrics=compute_metrics
-)
+# Tutti i pesi devono arrivare dal checkpoint: nessuno inizializzato a caso.
+topic_loading_problems = {
+    key: sorted(map(str, topic_loading_info.get(key) or []))
+    for key in ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")
+}
+if any(topic_loading_problems.values()):
+    raise RuntimeError(
+        "Topic classifier: i pesi del checkpoint non corrispondono al modello "
+        f"({ {k: v[:5] for k, v in topic_loading_problems.items() if v} }). "
+        "Fase interrotta, nessun addestramento."
+    )
+if model.config.num_labels != len(label_map):
+    raise RuntimeError(
+        f"Topic classifier: {model.config.num_labels} classi nel checkpoint, attese {len(label_map)}."
+    )
 
-print("Trainer creato correttamente")
-print("Model checkpoint usato:", model_checkpoint)
+model.to(device)
+
+print(f"Topic classifier caricato (nessun addestramento): {topic_model_dir}")
 print("Numero label:", model.config.num_labels)
 print("Device:", next(model.parameters()).device)
-
-# ==================================================================
-# Original notebook cell 67 | 05_topic_classifier
-# ==================================================================
-if not topic_cached:
-    trainer.train()
-else:
-    print("[CACHE] Topic classifier: skipping training, model restored.")
-
-# ==================================================================
-# Original notebook cell 72 | 05_topic_classifier
-# ==================================================================
-save_path = str(topic_model_dir)
-if not topic_cached:
-    trainer.save_model(save_path)
-    tokenizer.save_pretrained(save_path)
-
-print(f"Modello DeBERTa salvato in: {save_path}")
 
 # ==================================================================
 # Original notebook cell 73 | 05_topic_classifier
 # ==================================================================
 id2label = {v: k for k, v in label_map.items()}
 
-deberta_classifier = trainer.model
+deberta_classifier = model
 deberta_classifier.eval()
 
 def predict_query_type_deberta_topk(query: str, top_k: int = 3):

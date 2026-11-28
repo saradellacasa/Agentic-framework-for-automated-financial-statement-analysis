@@ -1,0 +1,102 @@
+PULIZIA FINALE
+Chunk iniziali: 1439
+Chunk rimossi totali: 93
+Chunk finali: 1346
+
+====================================================================================================
+CONTROLLO QUALITATIVO CHUNK ESCLUSI
+====================================================================================================
+
+Chunk esclusi totali: 93
+
+Chunk esclusi per anno:
+   year  n_excluded
+0  2023          19
+1  2024          28
+2  2025          46
+
+Chunk esclusi per anno e sezione:
+    year                         section  n_excluded
+1   2023                Nota integrativa           6
+4   2023        Relazione sulla gestione           6
+2   2023             Prospetti contabili           2
+3   2023  Relazione Società di Revisione           2
+0   2023                    Introduzione           1
+5   2023          Rendiconto finanziario           1
+6   2023               Verbale assemblea           1
+8   2024                Nota integrativa          10
+12  2024        Relazione sulla gestione          10
+7   2024        Elenco titoli e immobili           2
+10  2024    Relazione Collegio Sindacale           2
+9   2024             Prospetti contabili           1
+11  2024  Relazione Società di Revisione           1
+13  2024          Rendiconto finanziario           1
+14  2024               Verbale assemblea           1
+17  2025                Nota integrativa          15
+21  2025        Relazione sulla gestione          10
+15  2025        Elenco titoli e immobili           6
+19  2025    Relazione Collegio Sindacale           5
+20  2025  Relazione Società di Revisione           4
+18  2025             Prospetti contabili           3
+22  2025          Rendiconto finanziario           2
+16  2025                    Introduzione           1
+
+Primi 15 chunk esclusi:
+    year  page                   section  chunk  \
+0   2023     4              Introduzione      1   
+1   2023     7       Prospetti contabili      1   
+2   2023    21       Prospetti contabili      1   
+3   2023    41          Nota integrativa      2   
+4   2023    86          Nota integrativa      2   
+5   2023   109          Nota integrativa      2   
+6   2023   121          Nota integrativa      1   
+7   2023   147          Nota integrativa      1   
+8   2023   193          Nota integrativa      1   
+9   2023   197    Rendiconto finanziario      1   
+10  2023   254  Relazione sulla gestione      1   
+11  2023   255  Relazione sulla gestione      1   
+12  2023   265  Relazione sulla gestione      1   
+13  2023   266  Relazione sulla gestione      1   
+14  2023   276  Relazione sulla gestione      1   
+
+                                                 text  
+0                         BILANCIO = D'ESERCIZO = © 7  
+1   LO Generali Italia Bilancio d'Esercizio 2025 p...  
+2   CO) Generali Italia Bilancio d'Esercizio 202 p...  
+3                                  ‘LL pag. 41 di 309  
+4                                       ag. 86 di 309  
+5                                 261 pag. 109 di 309  
+6   190 Generali Italia Bilancio d'Esercizio 202 p...  
+7   216 Generali Italia Hlancio d'Esercizio 20% pa...  
+8   262 Generali Italia Bilancio cl'Esercizio 202 ...  
+9                               rn vane pag. 19701908  
+10                                 DA —.—. «—__ / 5 A  
+11                                         RISKREPORT  
+12                                                 ZÀ  
+13                    DA pa ______‘ ——— ee VA VA VA n  
+14                                          uu I : Le  
+
+Campione casuale di chunk esclusi:
+    year  page                       section  chunk  \
+40  2024   282      Relazione sulla gestione      1   
+22  2024    58              Nota integrativa      2   
+55  2025    99              Nota integrativa      2   
+72  2025   215      Elenco titoli e immobili      1   
+0   2023     4                  Introduzione      1   
+26  2024   112              Nota integrativa      2   
+39  2024   275      Relazione sulla gestione      1   
+67  2025   199        Rendiconto finanziario      1   
+10  2023   254      Relazione sulla gestione      1   
+44  2024   291  Relazione Collegio Sindacale      3   
+
+                                                 text  
+40  | IL RISULTATO E LE PROPOSTE DI DELIBERA ASSEM...  
+22                        mativa gent. pag. 58 di 314  
+55                       erale 3157482 pag. 99 di 916  
+72                                    pag. 215 di 316  
+0                         BILANCIO = D'ESERCIZO = © 7  
+26                              cerro pag. 112 di 314  
+39                                         K- pag. LI  
+67                 262 Generali talia pag. 199 di 316  
+10                                 DA —.—. «—__ / 5 A  
+44                               orii vu CA pag. er A  

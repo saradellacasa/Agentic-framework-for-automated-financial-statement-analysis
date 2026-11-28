@@ -1,0 +1,7 @@
+Final operational text retrieval weights: {'faiss_weight': 0.15, 'bm25_weight': 0.5, 'metadata_weight': 0.35}
+Selected operational threshold: 0.4
+Best threshold on the historical grid: 0.45
+Operational objective: 0.4027
+Best experimental objective: 0.4033
+Objective gap: 0.0006
+NOTE: Production configuration remains unchanged.

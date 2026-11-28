@@ -4,7 +4,7 @@
 
 `src/pipeline.py` esegue importazione, OCR, segmentazione, validazione strutturale e Qwen fino al checkpoint `df_pages_final.pkl`.
 
-`src/full_pipeline.py` rilegge il checkpoint, carica i moduli 03–10 in un unico contesto Python e conserva gli indici e i modelli in una cartella configurabile. Il cache dei due classificatori impedisce un training ripetuto se il modello finale esiste. Il file `execution_status.json` non autorizza a saltare stage, perché gli oggetti Python e le funzioni non sono interamente serializzabili.
+`src/full_pipeline.py` legge la segmentazione corretta da Drive (`src/drive_inputs.py`), carica i moduli 03–10 in un unico contesto Python e conserva gli indici in una cartella configurabile. I classificatori Topic e Intent sono i checkpoint della tesi, solo caricati (il Topic usato finora resta se i pesi sono identici all'originale). Il file `execution_status.json` non autorizza a saltare stage, perché gli oggetti Python e le funzioni non sono interamente serializzabili.
 
 ## Che cosa manca per uno stage-runner veramente autonomo
 

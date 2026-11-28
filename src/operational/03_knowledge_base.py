@@ -99,7 +99,7 @@ for _, row in df_pages.iterrows():
     # Informazioni della pagina
     # --------------------------------------------------------
 
-    text = str(row["text"]).strip()
+    text = "" if pd.isna(row["text"]) else str(row["text"]).strip()
 
     # Salta eventuali pagine senza testo
     if not text:

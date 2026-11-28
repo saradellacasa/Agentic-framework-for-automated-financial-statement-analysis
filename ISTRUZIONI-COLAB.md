@@ -4,9 +4,10 @@ Questa modifica riguarda `src/full_pipeline.py` e **non cambia gli algoritmi** d
 
 ## Che cosa fa
 
-- `--drive-root` indirizza tutti gli artefatti gestiti dalla CLI verso `TESI FINAL/artifacts` e i file visuali verso `TESI FINAL/visual`.
+- `--drive-root` indirizza gli artefatti gestiti dalla CLI verso `TESI FINAL/artifacts_segmentazione_corretta` (il Topic in `artifacts/models/topic` è solo confrontato con l'originale) e i file visuali verso `TESI FINAL/visual`.
+- Legge da Drive la segmentazione corretta e il classificatore Intent originale, dopo averli controllati (`ISTRUZIONI-FASI-E-RISULTATI.md`).
 - Prima del run salva su Drive una copia dei checkpoint della fase 2 in `TESI FINAL/processed`, ripristinando i checkpoint **mancanti** in `data/processed` quando necessario.
-- Conserva il caricamento automatico dei modelli Topic e Intent già previsto nella precedente revisione.
+- Topic classifier: usa quello di `artifacts/models/topic` solo se i pesi sono identici all'originale della tesi, altrimenti carica l'originale. L'Intent classifier è sempre quello originale.
 - Il Visual Retrieval continua a usare le cache CSV incrementali già previste dal modulo originale.
 - Controlla prima dell'esecuzione che i PDF siano realmente disponibili nei percorsi del registro.
 
@@ -24,9 +25,9 @@ drive.mount('/content/drive')
 !python -m src.full_pipeline run --drive-root '/content/drive/MyDrive/TESI FINAL'
 ```
 
-Assicurati che `data/raw/` contenga i tre PDF e che `data/processed` abbia i file prodotti dalla fase 2 (se erano stati salvati su Drive da una precedente esecuzione con `--drive-root`, vengono ripristinati automaticamente). Gli OCR non sono ricalcolati da questa CLI.
+Assicurati che `data/raw/` contenga i tre PDF e che esista `data/processed/documents_registry.json` (`python -m src.cli import`). Le pagine con le sezioni non vengono lette da `data/processed`: arrivano da `test_segmentazione_2025/`. Gli OCR non sono ricalcolati da questa CLI. La CLI per le fasi 09 e successive non ha i controlli sullo screening visuale del notebook: per l'esecuzione usa il notebook.
 
-**Prima esecuzione:** il training dei classificatori può essere ripetuto se il precedente runtime li aveva salvati solo in `/content/`; i checkpoint non si recuperano retroattivamente se sono andati perduti.
+**Nessun addestramento:** le fasi 05 e 06 possono solo caricare. Se manca un checkpoint originale, la CLI si ferma.
 
 **Disconnessione Colab:** il processo si interrompe. I file già scritti su Drive rimangono; il comando va avviato di nuovo manualmente, non riprende da solo in background.
 
@@ -35,7 +36,7 @@ Assicurati che `data/raw/` contenga i tre PDF e che `data/processed` abbia i fil
 ```python
 from pathlib import Path
 p = Path('/content/drive/MyDrive/TESI FINAL')
-for folder in ['processed', 'artifacts/models/topic', 'artifacts/models/intent', 'visual']:
+for folder in ['test_segmentazione_2025', '../TESI/final_artifacts/classifiers/topic', '../TESI/final_artifacts/classifiers/intent']:
     q = p/folder
     print(folder, q.exists(), len(list(q.iterdir())) if q.is_dir() else 0)
 ```

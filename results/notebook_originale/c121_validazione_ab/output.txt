@@ -1,0 +1,32 @@
+===========================================================================
+INDEPENDENT VALIDATION: 30 NEW QUESTIONS
+===========================================================================
+configuration           A - Operational  B - Grid Search
+year_hit@1                       0.2667           0.1833
+year_hit@3                       0.5167           0.4000
+year_hit@5                       0.5667           0.5000
+year_hit@10                      0.6000           0.5833
+mrr                              0.4005           0.3316
+complete@5                       0.5000           0.4333
+comparison_complete@5            0.3333           0.2500
+comparison_complete@10           0.3333           0.4167
+selected_coverage                0.5667           0.5167
+selected_complete                0.5000           0.4333
+objective                        0.4701           0.4004
+
+DIFFERENCE: B MINUS A
+                         B - A
+year_hit@1             -0.0833
+year_hit@3             -0.1167
+year_hit@5             -0.0667
+year_hit@10            -0.0167
+mrr                    -0.0689
+complete@5             -0.0667
+comparison_complete@5  -0.0833
+comparison_complete@10  0.0833
+selected_coverage      -0.0500
+selected_complete      -0.0667
+objective              -0.0697
+
+Original calibration cache restored.
+Results saved.

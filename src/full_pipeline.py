@@ -13,6 +13,8 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import drive_inputs as di
+
 STAGES = [
     "03_knowledge_base", "04_text_index", "05_topic_classifier",
     "06_intent_classifier", "07_hybrid_retrieval", "08_text_generation",
@@ -64,7 +66,7 @@ def _storage(project: Path, artifacts_dir: str, visual_dir: str | None,
         if not root.is_relative_to(Path("/content/drive/MyDrive")):
             raise ValueError("--drive-root must be within /content/drive/MyDrive")
         root.mkdir(parents=True, exist_ok=True)
-        output = root / "artifacts"
+        output = root / di.RUN_ARTIFACTS_NAME   # "artifacts" of the previous run is left untouched
         visual_root = root / "visual"
     else:
         root = None
@@ -81,7 +83,25 @@ def _storage(project: Path, artifacts_dir: str, visual_dir: str | None,
     return output, visual_root, root
 
 
-def _bootstrap(project: Path, processed: Path, datasets: Path):
+def _verify_inputs(processed: Path, pages_path, intent_dir, intent_sha256,
+                   topic_original_dir, topic_current_dir):
+    """The Drive inputs, checked before anything is created or loaded."""
+    df_pages, pages_report, intent_report, topic_report = di.verify_inputs(
+        pages_path, intent_dir, intent_sha256, fallback_checkpoint=processed / "df_pages_final.pkl",
+        topic_original_dir=topic_original_dir, topic_current_dir=topic_current_dir)
+    print(di.describe_inputs(pages_report, intent_report, topic_report), flush=True)
+    return df_pages, pages_report, intent_report, topic_report
+
+
+def _classifier_context(intent_report: dict, topic_report: dict) -> dict:
+    """Where stages 05 and 06 load their saved classifiers from."""
+    tokenizer = topic_report["tokenizer_dir"]
+    return {"TOPIC_MODEL_DIR": Path(topic_report["path"]),
+            "TOPIC_TOKENIZER_DIR": Path(tokenizer) if tokenizer else None,
+            "INTENT_MODEL_DIR": Path(intent_report["path"])}
+
+
+def _bootstrap(project: Path, processed: Path, datasets: Path, df_pages):
     import numpy as np
     import pandas as pd
     import torch
@@ -103,9 +123,6 @@ def _bootstrap(project: Path, processed: Path, datasets: Path):
     registry_file = processed / "documents_registry.json"
     if not registry_file.exists():
         raise FileNotFoundError(f"Missing {registry_file}; execute import/extract/segment/validate/qwen-validate first.")
-    checkpoint = next((processed/x for x in ("df_pages_final.pkl", "df_pages_2_3.pkl") if (processed/x).exists()), None)
-    if checkpoint is None:
-        raise FileNotFoundError("Missing df_pages_final.pkl. Finish stage 2.2 before starting the full pipeline.")
     registry = {int(k):v for k,v in json.loads(registry_file.read_text()).items()}
     import builtins
     ctx={"__name__":"__financial_pipeline__", "__builtins__":builtins,
@@ -115,7 +132,7 @@ def _bootstrap(project: Path, processed: Path, datasets: Path):
          "SentenceTransformer":SentenceTransformer,"Dataset":Dataset,
          "Document":Document,"cosine_similarity":cosine_similarity,
          "device":torch.device("cuda" if torch.cuda.is_available() else "cpu"),
-         "df_pages":pd.read_pickle(checkpoint),"documents_registry":registry,
+         "df_pages":df_pages,"documents_registry":registry,
          "classifier_dataset_path":str(datasets/"topic_classifier.csv"),
          "intent_classifier_dataset_path":str(datasets/"intent_classifier.csv"),
          "intent_challenge_dataset_path":str(datasets/"intent_challenge.csv"),
@@ -125,21 +142,27 @@ def _bootstrap(project: Path, processed: Path, datasets: Path):
 def run_until(until: str="10_agent_orchestration", project: str=".",
               processed: str="data/processed", datasets: str="data/datasets",
               artifacts_dir: str="data/artifacts", visual_dir: str | None=None,
-              force_train: bool=False, drive_root: str | None=None):
+              drive_root: str | None=None,
+              topic_model_dir: str | None=None, pages_path: str | None=None,
+              intent_dir: str | None=None, intent_sha256: str | None=None,
+              topic_original_dir: str | None=None):
     import pandas as pd
     import faiss
     project=Path(project).resolve()
     processed=(project/processed).resolve()
     datasets=(project/datasets).resolve()
+    df_pages, pages_report, intent_report, topic_report = _verify_inputs(
+        processed, pages_path, intent_dir, intent_sha256, topic_original_dir, topic_model_dir)
     output, visual_root, durable_root = _storage(project,artifacts_dir,visual_dir,drive_root)
+    di.bind_artifacts_dir(output, pages_report, intent_report, topic_report)
     if durable_root is not None:
         _sync_processed(processed, durable_root / "processed")
     _check_pdfs(project,processed)
-    ctx=_bootstrap(project,processed,datasets)
+    ctx=_bootstrap(project,processed,datasets,df_pages)
     # The original notebook modules share one namespace. Cached models are loaded
     # into that namespace instead of pretending each stage is process-independent.
-    ctx.update({"ARTIFACTS_DIR":output, "VISUAL_ROOT":visual_root,
-                "FORCE_TRAIN":force_train, "Path":Path})
+    ctx.update({"ARTIFACTS_DIR":output, "VISUAL_ROOT":visual_root, "Path":Path,
+                **_classifier_context(intent_report, topic_report)})
     print(f"Persistent artifacts directory: {output}",flush=True)
     print(f"Visual files directory: {visual_root}",flush=True)
     modules=Path(__file__).parent/"operational"
@@ -153,6 +176,8 @@ def run_until(until: str="10_agent_orchestration", project: str=".",
             print(f"FAILED {name}: {type(err).__name__}: {err}",file=sys.stderr)
             print("Previous completed stage outputs remain in data/artifacts.",file=sys.stderr)
             raise
+        if name=="03_knowledge_base":
+            di.check_chunk_counts(ctx["df_kb_before_cleaning"],ctx["df_kb_excluded"],ctx["df_kb"])
         if name=="03_knowledge_base" and isinstance(ctx.get("df_kb"),pd.DataFrame):
             ctx["df_kb"].to_pickle(output/"df_kb.pkl")
         if name=="04_text_index" and "index" in ctx:
@@ -179,8 +204,9 @@ def main():
     run.add_argument("--datasets",default="data/datasets")
     run.add_argument("--artifacts-dir",default="data/artifacts",help="Persistent folder for model checkpoints and indices")
     run.add_argument("--visual-dir",default=None,help="Persistent folder for visual CSV/crops (default: artifacts/visual)")
-    run.add_argument("--force-train",action="store_true",help="Re-train classifiers even if cached weights exist")
     run.add_argument("--drive-root",default=None,help="Drive folder containing artifacts/, visual/, processed/ (e.g. /content/drive/MyDrive/TESI FINAL)")
+    run.add_argument("--topic-model-dir",default=None,help="Topic model used until now, compared with the thesis original (default: TESI FINAL/artifacts/models/topic)")
+    run.add_argument("--intent-sha256",default=None,help="Expected SHA256 of the original Intent model.safetensors (optional)")
     ask=sub.add_parser("ask",help="Run pipeline and ask one question (loads models)")
     ask.add_argument("question")
     ask.add_argument("--project",default=".")
@@ -190,7 +216,8 @@ def main():
     args=parser.parse_args()
     if args.command=="run":
         run_until(args.until,args.project,args.processed,args.datasets,
-                  args.artifacts_dir,args.visual_dir,args.force_train,args.drive_root)
+                  args.artifacts_dir,args.visual_dir,args.drive_root,
+                  topic_model_dir=args.topic_model_dir,intent_sha256=args.intent_sha256)
     else:
         ctx=run_until(project=args.project,artifacts_dir=args.artifacts_dir,visual_dir=args.visual_dir,drive_root=args.drive_root)
         names=["agentic_financial_assistant", "run_agentic_financial_assistant",

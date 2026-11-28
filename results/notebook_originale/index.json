@@ -1,0 +1,141 @@
+{
+ "estrazione_qualita": {
+  "cell": 14,
+  "folder": "c014_qualita_estrazione",
+  "title": "Controllo qualita' dell'estrazione (pagine corte e vuote, par. 3.3.1)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "segmentazione_qwen": {
+  "cell": 23,
+  "folder": "c023_correzioni_qwen",
+  "title": "Correzioni Qwen applicate e struttura finale delle sezioni (par. 3.3.2)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "eda": {
+  "cell": 26,
+  "folder": "c026_eda",
+  "title": "Analisi esplorativa: Figure 3.2, 3.3, 3.4 e numeri del par. 3.3.1",
+  "items": [
+   "output.txt",
+   "figura_01.png",
+   "figura_02.png",
+   "figura_03.png",
+   "figura_04.png"
+  ]
+ },
+ "pagine_corte": {
+  "cell": 33,
+  "folder": "c033_pagine_corte",
+  "title": "Pagine con meno di 50 caratteri dopo l'estrazione (par. 3.3.1)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "pulizia_chunk": {
+  "cell": 35,
+  "folder": "c035_pulizia_chunk",
+  "title": "Pulizia dei chunk: 1.439 -> 93 esclusi -> 1.346 (par. 3.3.3)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "analisi_pulizia_chunk": {
+  "cell": 36,
+  "folder": "c036_analisi_pulizia",
+  "title": "Analisi della pulizia dei chunk, lunghezze e istogramma (par. 3.3.3)",
+  "items": [
+   "output.txt",
+   "figura_01.png"
+  ]
+ },
+ "grid_search": {
+  "cell": 115,
+  "folder": "c115_grid_search",
+  "title": "Grid search su 120 combinazioni di pesi, 24 domande C01-C24 (par. 3.4.3)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "validazione_ab": {
+  "cell": 121,
+  "folder": "c121_validazione_ab",
+  "title": "Validazione indipendente A vs B (par. 3.4.3)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "tabella_3_2": {
+  "cell": 124,
+  "folder": "c124_tabella_3_2",
+  "title": "Validazione su 30 domande delle configurazioni A-E (Tabella 3.2)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "soglia": {
+  "cell": 126,
+  "folder": "c126_soglia",
+  "title": "Calibrazione della soglia di selezione, 13 valori (par. 3.4.3)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "soglia_sintesi": {
+  "cell": 131,
+  "folder": "c131_soglia_sintesi",
+  "title": "Sintesi della scelta della soglia 0.40 (par. 3.4.3)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "figura_3_5": {
+  "cell": 194,
+  "folder": "c194_figura_3_5",
+  "title": "Esempi di localizzazione delle tabelle (Figura 3.5)",
+  "items": [
+   "output.txt",
+   "figura_01.png",
+   "figura_02.png",
+   "figura_03.png",
+   "figura_04.png",
+   "figura_05.png",
+   "figura_06.png"
+  ]
+ },
+ "topic_test": {
+  "cell": "69-70",
+  "folder": "c069_c070_topic_test",
+  "title": "Topic classifier: metriche e classification report sul test set (Tab. 4.2)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "intent_test": {
+  "cell": 87,
+  "folder": "c087_intent_test",
+  "title": "Intent classifier: classification report e confusion matrix (Tab. 4.2, Fig. 4.2)",
+  "items": [
+   "output.txt"
+  ]
+ },
+ "topic_cm": {
+  "cell": 71,
+  "folder": "c071_topic_cm",
+  "items": [
+   "confusion_matrix.json"
+  ],
+  "title": "Topic classifier: confusion matrix del test set (Fig. 4.1)"
+ },
+ "intent_cm": {
+  "cell": 87,
+  "folder": "c087_intent_cm",
+  "items": [
+   "confusion_matrix.json"
+  ],
+  "title": "Intent classifier: confusion matrix del test set (Fig. 4.2)"
+ }
+}

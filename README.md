@@ -48,13 +48,13 @@ drive.mount('/content/drive')
 Poi dalla root:
 
 ```bash
-python -m src.full_pipeline run --until 03_knowledge_base --artifacts-dir '/content/drive/MyDrive/TESI FINAL/artifacts'
-python -m src.full_pipeline run --artifacts-dir '/content/drive/MyDrive/TESI FINAL/artifacts' --visual-dir '/content/drive/MyDrive/TESI FINAL/visual'
+python -m src.full_pipeline run --until 03_knowledge_base --artifacts-dir '/content/drive/MyDrive/TESI FINAL/artifacts_segmentazione_corretta' --topic-model-dir '/content/drive/MyDrive/TESI FINAL/artifacts/models/topic'
+python -m src.full_pipeline run --artifacts-dir '/content/drive/MyDrive/TESI FINAL/artifacts_segmentazione_corretta' --topic-model-dir '/content/drive/MyDrive/TESI FINAL/artifacts/models/topic' --visual-dir '/content/drive/MyDrive/TESI FINAL/visual'
 ```
 
-I modelli Topic e Intent sono salvati in `artifacts/models/topic` e `artifacts/models/intent` e ricaricati automaticamente se sono presenti un `config.json` e i pesi. In assenza vengono addestrati. L'opzione `--force-train` forza il nuovo training. **Non cancellare le cartelle dei modelli**. La CLI ricalcola attualmente KB e indici testuali (rapidi), e ricarica i classificatori, ma **non salta in modo affidabile gli stage 07–10**, che mantengono variabili condivise. Il marker `execution_status.json` è solo informativo.
+Le fasi 03–10 leggono da Drive la segmentazione corretta e i classificatori originali Topic e Intent della tesi (percorsi e controlli in `ISTRUZIONI-FASI-E-RISULTATI.md`). Il Topic indicato con `--topic-model-dir` viene usato solo se i suoi pesi sono identici all'originale. Nessuna opzione addestra i classificatori. Come `--artifacts-dir` usa una cartella nuova: quelle della vecchia esecuzione vengono rifiutate. **Non cancellare le cartelle dei modelli**. La CLI ricalcola attualmente KB e indici testuali (rapidi), e ricarica i classificatori, ma **non salta in modo affidabile gli stage 07–10**, che mantengono variabili condivise. Il marker `execution_status.json` è solo informativo.
 
-Per riutilizzare i checkpoint della fase 2 tra sessioni Colab, conservarli su Drive e riportarli sotto `data/processed/` prima della pipeline. Il `documents_registry.json` deve puntare a PDF esistenti nel nuovo runtime.
+I checkpoint della fase 2 in `data/processed/` non alimentano più le fasi 03–10. Il `documents_registry.json` deve puntare a PDF esistenti nel nuovo runtime.
 
 La cartella visuale (`--visual-dir`) contiene screening, descrizioni delle pagine, immagini e mappe delle tabelle. La produzione è incrementale in alcune sezioni, ma **non esiste ancora un resume generale transazionale** per tutto lo stage 09.
 
