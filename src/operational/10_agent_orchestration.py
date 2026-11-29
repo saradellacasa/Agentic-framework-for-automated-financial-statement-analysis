@@ -4875,10 +4875,6 @@ def comparison_select_values(spec, records):
             len(r["pages"])
         )
 
-    # due fonti diverse (pagine o bilanci) con lo stesso importo confermano un
-    # valore "da confermare" (conferma indipendente)
-    # (solo per i motivi deboli: un solo lettore, cifre non confermate dall'OCR;
-    # non per dubbi di perimetro o di sottovoce)
     weak = ("trovato da un solo lettore", "non confermate dall'OCR", "stesso importo dai due lettori")
 
     def only_weak(rec):
@@ -4916,8 +4912,6 @@ def comparison_select_values(spec, records):
             if same_unit:
                 chosen[year] = same_unit[0]
 
-    # due fonti verificate in disaccordo sullo stesso esercizio: nessuna delle
-    # due e' affidabile (puo' sbagliare anche il prospetto contabile) -> ambiguo
     for year, rec in list(chosen.items()):
         if rec.get("status", "verified") != "verified" or comparison_unit_kind(rec["unit"]) != "monetary":
             continue
@@ -4926,7 +4920,6 @@ def comparison_select_values(spec, records):
                   if r is not rec and r.get("status", "verified") == "verified"
                   and comparison_unit_kind(r["unit"]) == "monetary" and abs(r["base_amount"] - rec["base_amount"]) > tol]
         if others:
-            # a parita' di verifica vale l'ordine di grandezza coerente con gli altri esercizi
             pick = comparison_magnitude_consistent(spec, chosen, year, [rec] + others) or rec
             o = rec if pick is not rec else others[0]
             rec = pick
