@@ -26,7 +26,7 @@ from src.results.core import ResultsWriter, collect_provenance  # noqa: E402
 from src.results.verify import common, latency, visual  # noqa: E402
 
 RESULTS_SRC = REPO / "src" / "results"
-NOTEBOOK = REPO / "notebooks" / "TESI_pipeline_fasi_01_10_e_risultati.ipynb"
+NOTEBOOK = REPO / "notebooks" / "thesis_pipeline_and_results.ipynb"
 ORIGINAL = REPO / "references" / "notebook_originale_tesi.ipynb"
 
 
@@ -479,7 +479,7 @@ class EndToEndPreflight(unittest.TestCase):
         import re
         cells = json.loads(NOTEBOOK.read_text(encoding="utf-8"))["cells"]
         text = ["".join(c["source"]) for c in cells]
-        start = next(i for i, s in enumerate(text) if s.startswith("# Parte C"))
+        start = next(i for i, s in enumerate(text) if s.startswith("# Part C"))
         known = set(dir(builtins)) | {"get_ipython", "display", "__name__"}     # provided by every notebook
         for i, cell in enumerate(cells):
             if cell["cell_type"] != "code":
@@ -516,27 +516,27 @@ class Notebook(unittest.TestCase):
         return found[0]
 
     def test_order_is_b_then_a_then_c(self):
-        b, a, c = (self.position(f"# Parte {x}") for x in "BAC")
+        b, a, c = (self.position(f"# Part {x}") for x in "BAC")
         self.assertTrue(b < a < c)
         runs = [i for i, s in enumerate(self.text) if "session.run(" in s]
-        exports = [i for i, s in enumerate(self.text) if s.startswith("esporta(")]
+        exports = [i for i, s in enumerate(self.text) if s.startswith("export_phases(")]
         self.assertEqual(len(runs), 8)
         self.assertTrue(max(runs) < a < min(exports) and max(exports) < c)
         for code in [f'"{i:02d}"' for i in range(13)]:
-            self.assertTrue(any(f"esporta(paths, [{code}])" in self.text[i] for i in exports), code)
+            self.assertTrue(any(f"export_phases(paths, [{code}])" in self.text[i] for i in exports), code)
 
     def test_end_to_end_is_off_and_every_cell_is_guarded(self):
-        start = self.position("# Parte C")
+        start = self.position("# Part C")
         code = [self.text[i] for i in range(start, len(self.cells)) if self.cells[i]["cell_type"] == "code"]
-        self.assertIn("ESEGUI_LLM_JUDGE = False", code[0])
+        self.assertIn("RUN_LLM_JUDGE = False", code[0])
         # the second code cell only checks the prerequisites; every other one is guarded
         self.assertIn("preflight(", code[1])
         for word in ("agentic_financial_assistant(", "generate", "genai"):
             self.assertNotIn(word, code[1])
         for source in code[2:]:
-            self.assertTrue(source.startswith("if not ESEGUI_LLM_JUDGE:\n    raise SystemExit"), source[:60])
-        self.assertEqual(len(code), 10)      # flag, prerequisites check, CELLA 1-8
-        self.assertFalse(any("ESEGUI_LLM_JUDGE = True" in s and c["cell_type"] == "code"
+            self.assertTrue(source.startswith("if not RUN_LLM_JUDGE:\n    raise SystemExit"), source[:60])
+        self.assertEqual(len(code), 10)      # flag, prerequisites check, CELL 1-8
+        self.assertFalse(any("RUN_LLM_JUDGE = True" in s and c["cell_type"] == "code"
                              for s, c in zip(self.text, self.cells)))
 
     def test_cells_have_no_outputs_and_parse(self):

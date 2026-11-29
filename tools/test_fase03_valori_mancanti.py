@@ -1,4 +1,8 @@
-"""Isolated test of stage 03: NaN texts, before vs after the fix. Writes no artifact."""
+"""Isolated test of stage 03: NaN texts, before vs after the fix. Writes no artifact.
+
+Needs the real OCR files and the pre-fix version of the module, so it is not part of the offline suite.
+Usage: python tools/test_fase03_valori_mancanti.py <repo> <folder with df_pages_ocr_<year>*.pkl and the PDFs> <pre-fix 03_knowledge_base.py>
+"""
 import sys, glob, io, contextlib, json, re, os
 from pathlib import Path
 import pandas as pd, numpy as np

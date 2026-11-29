@@ -1,21 +1,24 @@
-langchain 
+# Versions are intentionally not pinned (the versions of the thesis run are unknown): see docs/reproducibility.md.
+# Every Part A export records the versions actually used in ambiente_esecuzione.json.
+# Part C installs google-genai at run time. System dependency: Tesseract OCR with Italian and English data.
+langchain
 langchain-core
 pytesseract
-faiss-cpu 
-sentence-transformers 
-torch 
-numpy 
-pandas 
-matplotlib 
-scikit-learn 
+faiss-cpu
+sentence-transformers
+torch
+numpy
+pandas
+matplotlib
+scikit-learn
 pymupdf
 transformers>=4.57.0
 bitsandbytes
 pillow
-datasets 
-accelerate 
-plotly 
-sentencepiece 
+datasets
+accelerate
+plotly
+sentencepiece
 protobuf
 rank_bm25
 opencv-python-headless

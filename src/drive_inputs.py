@@ -405,7 +405,7 @@ def describe_inputs(pages_report: dict, intent_report: dict, topic_report: dict)
     else:
         lines.append("  modello riaddestrato non trovato: confronto con quello non eseguito")
     lines.append("  SHA256 uguale a quello atteso" if intent_report["expected_sha256_checked"]
-                 else "  nessuno SHA256 atteso indicato (INTENT_SHA256_ATTESO)")
+                 else "  nessuno SHA256 atteso indicato (EXPECTED_INTENT_SHA256)")
     lines.append(describe_topic(topic_report))
     return "\n".join(lines)
 

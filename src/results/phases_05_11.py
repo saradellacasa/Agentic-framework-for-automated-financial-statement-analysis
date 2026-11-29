@@ -618,37 +618,32 @@ def export_10_routing(paths: Paths, session=None, rerun: bool = True):
 
 
 # ---------------------------------------------------------------------- 11 end-to-end
-# Working columns of the benchmark files on Drive that are not part of the final
-# 30-question benchmark: they are left out of the presented tables. The files on
-# Drive are never changed; the presented copies are views of them.
-EXPERIMENTAL_COLUMNS = ("source_case",)
-# words that a presented table must not contain (traces of earlier benchmark versions)
-EXPERIMENTAL_MARKERS = re.compile(r"e2e_original|new_test_\d*|sostituz|riformul", re.I)
-# where copies kept only for traceability go, apart from the phase folders
+# The presented tables of phase 11 contain only the columns of the evaluation protocol.
+# The files on Drive are never changed; any other column stays there, and its name is
+# written only in _tracciabilita/, apart from the results.
+PRESENTED_COLUMNS = {
+    "benchmark": ["id", "question", "expected_route", "target_years", "task_type", "reference_pages"],
+    "scores": ["id", "route", "expected_route", "question", "predicted_route", "correctness", "faithfulness",
+               "completeness", "citation_quality", "needs_manual_review", "evidence_sufficiency", "reason",
+               "issues", "supporting_pages"],
+}
 TRACEABILITY_DIR = "_tracciabilita"
 
 
-def definitive_benchmark_view(df):
-    """(table without the working columns, other columns that still contain a marker).
-
-    A column that is not known but contains a marker is NOT dropped: it is reported, so
-    that nothing is hidden by a guess.
-    """
-    clean = df.drop(columns=[c for c in EXPERIMENTAL_COLUMNS if c in df.columns])
-    flagged = [c for c in clean.columns
-               if clean[c].astype(str).str.contains(EXPERIMENTAL_MARKERS, na=False).any()]
-    return clean, flagged
+def presented_view(df, kind):
+    """(table with the protocol columns only, names of the columns left out)."""
+    keep = [c for c in PRESENTED_COLUMNS[kind] if c in df.columns]
+    return df[keep].copy(), [c for c in df.columns if c not in keep]
 
 
-def _present_benchmark_table(w, source, filename, title):
-    """Copy a CSV of the thesis benchmark into the phase folder without the working columns."""
+def _present_table(w, source, kind, filename, title):
+    """Copy a CSV of the thesis benchmark into the phase folder with the protocol columns only.
+
+    Returns the line for _tracciabilita/ with the columns left out ("" if none)."""
     import pandas as pd
-    clean, flagged = definitive_benchmark_view(pd.read_csv(source, encoding="utf-8-sig"))
+    clean, left_out = presented_view(pd.read_csv(source, encoding="utf-8-sig"), kind)
     w.save_df(clean, filename, title)
-    if flagged:
-        w.add(f"{filename}: colonne da controllare", "ATTENZIONE", [filename], "Tab. 4.6", source=str(source),
-              origin=prov.DRIVE, note=f"colonne non riconosciute con riferimenti di lavorazione: {flagged}")
-    return filename
+    return f"{source.name}: {', '.join(map(str, left_out))}\n" if left_out else ""
 
 
 def _keep_for_traceability(paths: Paths, source: Path):
@@ -674,16 +669,21 @@ def export_11_end_to_end(paths: Paths):
         route_col = "route" if "route" in df.columns else "expected_route"
         for c in metrics:
             df[c] = pd.to_numeric(df[c], errors="coerce")
-        _present_benchmark_table(w, scores_file, "punteggi_gemini_30.csv", "Punteggi Gemini delle 30 domande")
-        for extra, name, title in (("judge_summary_v3.csv", "riepilogo_giudice_30.csv", "Riepilogo del giudice"),
-                                   ("benchmark_30_v3.csv", "benchmark_30.csv", "Benchmark delle 30 domande")):
+        left_out = _present_table(w, scores_file, "scores", "punteggi_gemini_30.csv",
+                                  "Punteggi Gemini delle 30 domande")
+        if (v3 / "benchmark_30_v3.csv").exists():
+            w.input(v3 / "benchmark_30_v3.csv", "benchmark delle 30 domande")
+            left_out += _present_table(w, v3 / "benchmark_30_v3.csv", "benchmark", "benchmark_30.csv",
+                                       "Benchmark delle 30 domande")
+        if left_out:
+            folder = paths.results / TRACEABILITY_DIR / "11_end_to_end"
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "colonne_non_presentate.txt").write_text(left_out, encoding="utf-8")
+        # other files of the folder on Drive: fingerprint in input_usati.csv, copy only in _tracciabilita/
+        for extra in ("judge_summary_v3.csv", "provenance_30_v3.csv"):
             if (v3 / extra).exists():
-                w.input(v3 / extra, title)
-                _present_benchmark_table(w, v3 / extra, name, title)
-        if (v3 / "provenance_30_v3.csv").exists():
-            # history of how the benchmark was put together: kept apart, with its fingerprint
-            w.input(v3 / "provenance_30_v3.csv", "storia del benchmark (solo tracciabilità)")
-            _keep_for_traceability(paths, v3 / "provenance_30_v3.csv")
+                w.input(v3 / extra, "file della cartella di valutazione (solo tracciabilità)")
+                _keep_for_traceability(paths, v3 / extra)
         summary = df.groupby(route_col)[metrics].agg(["mean", "count"]).round(2)
         summary.to_csv(w.path("tabella_4_6_medie_per_categoria.csv"))
         w.tables.append(("Tabella 4.6 - medie per categoria", w.path("tabella_4_6_medie_per_categoria.csv")))
@@ -816,8 +816,8 @@ def _check_judgment_chain(w, paths, v3, scores, metrics):
         folder / "provenienza_dei_giudizi.csv", index=False, encoding="utf-8")
     w.add("Generazione dei giudizi salvati non ricostruibile per una parte (cella originale 287)", "ATTENZIONE",
           [], "Tab. 4.6", origin=prov.DRIVE,
-          note=("25 dei 30 giudizi salvati sono stati importati da un pacchetto caricato a mano "
-                "(tesi_e2e_v3_import_package.zip): la loro generazione non è ricostruibile dal notebook. "
+          note=("una parte dei 30 giudizi salvati è stata importata da un pacchetto caricato a mano: "
+                "la loro generazione non è ricostruibile dal notebook. "
                 f"Dettaglio per la tracciabilità in {TRACEABILITY_DIR}/11_end_to_end/"))
 
 

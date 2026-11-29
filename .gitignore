@@ -7,14 +7,29 @@ __pycache__/
 .env
 .env.*
 !.env.example
-# Generated artifacts and runtime output
-data/processed/
-data/artifacts/
-data/evaluation_outputs/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Input data and runtime output (stored on Google Drive, never in the repository)
+data/
+*.pdf
+*.pkl
+*.faiss
+*.safetensors
+*.bin
+*.log
+outputs/
 *.py.bak
 *.py.pre_cache_backup
-# Model weights/checkpoints
+
+# Model weights and checkpoints
 /deberta_query_classifier/
 /deberta_intent_classifier/
-/outputs/
-*.log
+
+# Thesis manuscript and other documents (may contain personal data): not distributed with the code
+*.docx
+
+# Original research notebook of the thesis: not distributed (see references/README.md)
+references/notebook_originale_tesi.ipynb

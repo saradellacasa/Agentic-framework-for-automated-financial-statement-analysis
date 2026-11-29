@@ -1,4 +1,4 @@
-"""CLI: python -m financial_agents.cli <stage>."""
+"""CLI for phases 01-02: python -m src.cli <stage> (import, extract, segment, validate, qwen-validate, analyze)."""
 import argparse
 from .pipeline import run
 
