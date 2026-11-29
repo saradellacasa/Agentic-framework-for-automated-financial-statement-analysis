@@ -118,12 +118,18 @@ def _bootstrap(project: Path, processed: Path, datasets: Path, df_pages):
     from transformers import set_seed
     from langchain_core.documents import Document
     from sklearn.metrics.pairwise import cosine_similarity
+    import pytesseract  # notebook cell 11 (OCR, stage 1): used by localize_tables_on_page in module 09
     warnings.filterwarnings("ignore", category=FutureWarning)
     set_seed(42)
     registry_file = processed / "documents_registry.json"
     if not registry_file.exists():
         raise FileNotFoundError(f"Missing {registry_file}; execute import/extract/segment/validate/qwen-validate first.")
     registry = {int(k):v for k,v in json.loads(registry_file.read_text()).items()}
+    # Notebook cell 5 (document import) defined, next to documents_registry,
+    # available_years = list(documents_registry.keys()) after sorting the registry.
+    # Module 10 (get_agent_target_years) reads it as a global; cell 5 is not one of
+    # the operational modules, so the namespace provides it here, like the registry.
+    available_years = sorted(registry)
     import builtins
     ctx={"__name__":"__financial_pipeline__", "__builtins__":builtins,
          "pd":pd,"np":np,"torch":torch,"plt":plt,"fitz":fitz,
@@ -132,12 +138,26 @@ def _bootstrap(project: Path, processed: Path, datasets: Path, df_pages):
          "SentenceTransformer":SentenceTransformer,"Dataset":Dataset,
          "Document":Document,"cosine_similarity":cosine_similarity,
          "device":torch.device("cuda" if torch.cuda.is_available() else "cpu"),
-         "df_pages":df_pages,"documents_registry":registry,
+         "df_pages":df_pages,"documents_registry":registry,"available_years":available_years,
+         "pytesseract":pytesseract,
          "classifier_dataset_path":str(datasets/"topic_classifier.csv"),
          "intent_classifier_dataset_path":str(datasets/"intent_classifier.csv"),
          "intent_challenge_dataset_path":str(datasets/"intent_challenge.csv"),
     }
     return ctx
+
+def _check_available_years(ctx) -> None:
+    """After stage 03: the years of the registry must be those of the knowledge base.
+
+    In the original notebook available_years was set twice with the same value: from
+    the registry (cell 5) and from df_kb (cell 106, same expression as
+    get_available_years of module 07). The check only stops the run if they differ.
+    """
+    import pandas as pd
+    kb_years = sorted(pd.to_numeric(ctx["df_kb"]["year"], errors="coerce").dropna().astype(int).unique().tolist())
+    if kb_years != list(ctx["available_years"]):
+        raise di.InputError(f"Anni dei bilanci registrati {ctx['available_years']} diversi da quelli della "
+                            f"knowledge base {kb_years}: controlla documents_registry.json e la fase 02.")
 
 def run_until(until: str="10_agent_orchestration", project: str=".",
               processed: str="data/processed", datasets: str="data/datasets",
@@ -178,6 +198,7 @@ def run_until(until: str="10_agent_orchestration", project: str=".",
             raise
         if name=="03_knowledge_base":
             di.check_chunk_counts(ctx["df_kb_before_cleaning"],ctx["df_kb_excluded"],ctx["df_kb"])
+            _check_available_years(ctx)
         if name=="03_knowledge_base" and isinstance(ctx.get("df_kb"),pd.DataFrame):
             ctx["df_kb"].to_pickle(output/"df_kb.pkl")
         if name=="04_text_index" and "index" in ctx:

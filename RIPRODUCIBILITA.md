@@ -45,9 +45,16 @@ I file di valutazione e i classificatori originali stanno solo su Drive. Il codi
 ## I test sono eseguibili?
 
 - **Test del codice:** eseguiti e superati, anche su un clone pulito della repository.
-- **End-to-end e LLM-as-a-Judge:** **mai avviati.** Controllati senza eseguirli: le celle si compilano, ogni nome che usano è definito, la chiamata corrisponde all'agente e dal 3º al 8º passo sono identiche all'originale. Su Colab, la cella «Controllo di eseguibilità» verifica sessione, benchmark, PDF, librerie e chiave Gemini senza chiamare nessun modello.
+- **End-to-end e LLM-as-a-Judge:** avviati una volta su Colab con una **T4**: 6 risposte completate e 24 tentativi falliti per memoria GPU esaurita. Il controllo statico del 28/11 non aveva visto due nomi mancanti nei moduli 09 e 10 (corretti il 29/11, sotto). Su Colab, la cella «Controllo di eseguibilità» verifica sessione, benchmark, PDF, librerie, chiave Gemini e GPU senza chiamare nessun modello.
 - Resta sconosciuto, finché non li avvii: se Gemini accetta il modello `gemini-3.8-flash`, la quota e il comportamento su GPU.
 - Se Colab si interrompe, per riprendere il giorno dopo scrivi il nome della cartella in `RIPRENDI_RUN_ID`.
+
+## Correzioni del 29/11
+
+- **Routing (fase 10) e visual retrieval (fase 09).** `available_years` e `pytesseract` nel notebook originale nascevano nelle celle 5 e 11, che la repository non esegue. Ora li crea la sessione all'avvio, come già faceva per il registro dei bilanci; i moduli della pipeline non sono cambiati. Dopo la fase 03 la sessione controlla che gli anni siano quelli della knowledge base (gli stessi della correzione provata su Colab, che ha ridato le 120 predizioni e il 92,50%).
+- **Benchmark definitivo.** Parte C e report della fase 11 non mostrano più colonne o diciture su sostituzioni e versioni precedenti. I file su Drive non sono toccati; la storia del benchmark va in `_tracciabilita/`, fuori dai risultati.
+- **Report storici.** Il quadro finale non si ferma più su report senza la colonna `origine`: quelle righe risultano «origine non dichiarata» e non contano mai come riprodotte.
+- **Memoria GPU.** Diagnosi e proposte sono in `RIPRODUCIBILITA-tecnico.md`. In breve: in VRAM non resta nessun modello inutile; la T4 non basta e non calcola in bfloat16 come la L4 della tesi. In più, la CELLA 3 ora scarta una risposta se durante la sua generazione la GPU ha esaurito la memoria, anche quando la pipeline ha intercettato l'errore ed è andata avanti con un ripiego.
 
 ## Come leggere i report
 

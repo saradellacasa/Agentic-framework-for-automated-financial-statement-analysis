@@ -17,7 +17,7 @@ import traceback
 from pathlib import Path
 
 from ..drive_inputs import InputError
-from .core import PHASES, ResultsWriter, collect_provenance, write_global_index
+from .core import PHASES, ResultsWriter, collect_provenance, read_comparisons, read_status, write_global_index
 from .paths import Paths
 from . import provenance as prov
 from . import phases_01_04 as A
@@ -56,10 +56,10 @@ def run(paths: Paths, phases=ALL_PHASES, verify_models: bool = True, run_eda: bo
             ("09", "evaluation", "visual_retrieval_results_30.jsonl", "risultati retrieval visuale"),
             ("07", "tesi", "retrieval_validation_30_reviewed.csv", "30 domande di validazione riviste (Tab. 3.2)"),
             ("12", "evaluation", "latenza_L4/latency_records_L4.jsonl", "record grezzi della latenza su L4"),
-            ("11", "evaluation", "e2e_thesis_corrected_v3/judgments_30_v3.jsonl", "giudizi Gemini grezzi V3"),
+            ("11", "evaluation", "e2e_thesis_corrected_v3/judgments_30_v3.jsonl", "giudizi Gemini grezzi della tesi"),
             ("10", "tesi", "routing_benchmark_120_verifica_bilanci.csv", "benchmark routing 120"),
             ("10", "evaluation", "routing_predictions_provisional.csv", "predizioni routing salvate"),
-            ("11", "evaluation", "e2e_thesis_corrected_v3/judge_scores_30_v3.csv", "punteggi Gemini V3 (Tab. 4.6)"),
+            ("11", "evaluation", "e2e_thesis_corrected_v3/judge_scores_30_v3.csv", "punteggi Gemini della tesi (Tab. 4.6)"),
             ("11", "evaluation", "e2e_thesis_corrected_v3/benchmark_30_v3.csv", "30 domande end-to-end della tesi"),
             ("11", "evaluation", "e2e_showcase_4_5_4/showcase_15_v3_runs.jsonl", "casi di studio 4.5.4"),
             ("05", "final_artifacts", "classifiers/topic/config.json", "topic classifier della tesi"),
@@ -123,6 +123,11 @@ def mixed_runs(table) -> list:
     codes = sorted(set(table["sha_codice"].astype(str)))
     if len(codes) > 1:
         warnings.append(f"il quadro unisce fasi prodotte da versioni diverse del codice: {codes}")
+    if "origine" in table and (table["origine"] == prov.NON_DICHIARATA).any():
+        old = sorted(set(table.loc[table["origine"] == prov.NON_DICHIARATA, "fase"].astype(str))) \
+            if "fase" in table else []
+        warnings.append(f"il quadro contiene report di una versione precedente del codice, senza origine: {old}. "
+                        "Le loro righe non contano come riprodotte; per un quadro unico riesegui quelle fasi")
     sessions = sorted(set(table["sessione"].astype(str)))
     if len(sessions) > 1:
         warnings.append(f"il quadro unisce fasi di esecuzioni diverse: {sessions}. Vedi le colonne 'fase', "
@@ -139,14 +144,15 @@ def show_phase(paths: Paths, code: str):
     print(f"Da aprire: report_fase_{code}.pdf (riepilogo), LEGGIMI.md, file PNG/CSV\n")
     st = folder / "stato_output.csv"
     if st.exists():
-        df = pd.read_csv(st).fillna("")
+        df = read_status(st)
         display(df[["status", "origin", "name", "files", "note"]])
     cmp_ = folder / "confronto_tesi.csv"
     if cmp_.exists():
-        c = pd.read_csv(cmp_)
+        c = read_comparisons(cmp_)
         print("\nConfronti con la tesi (solo «uguale: riprodotto» dimostra la riproducibilità):")
         print(c["esito"].value_counts().to_string())
-        to_check = c[c["esito"].isin([prov.DIVERSO, prov.NON_DISPONIBILE, prov.SOLO_COINCIDE, prov.CONTROLLO_KO])]
+        to_check = c[c["esito"].isin([prov.DIVERSO, prov.NON_DISPONIBILE, prov.SOLO_COINCIDE, prov.CONTROLLO_KO,
+                                     prov.STORICO_SENZA_ORIGINE])]
         if len(to_check):
             display(to_check[["grandezza", "tesi", "esecuzione", "esito", "origine"]])
 

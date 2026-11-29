@@ -35,10 +35,15 @@ ORIGINS = {
     RICOSTRUITO: "calcolato ora con una procedura ricostruita che NON ha restituito i risultati salvati",
     NESSUNA: "non disponibile",
 }
+# Reports written by an earlier version of this code have no origin column: their
+# origin is not declared, and is never inferred. Not in ORIGINS, so that no new
+# output can declare it.
+NON_DICHIARATA = "NON_DICHIARATA"
 # the three families asked for in the report: recalculated, from Drive, from the original notebook
 FAMILY = {RICALCOLATO: "ricalcolata", SU_SALVATI: "ricalcolata", DRIVE: "recuperata da Drive",
           NOTEBOOK: "importata dal notebook originale", TESI: "dal testo della tesi", CODICE: "dal codice",
-          NESSUNA: "non disponibile", RICOSTRUITO: "ricalcolata con procedura non confermata"}
+          NESSUNA: "non disponibile", RICOSTRUITO: "ricalcolata con procedura non confermata",
+          NON_DICHIARATA: "non dichiarata (report di una versione precedente)"}
 
 # --------------------------------------------------------------------- verdicts
 UGUALE_RIPRODOTTO = "uguale: riprodotto"
@@ -51,6 +56,8 @@ SOLO_ESECUZIONE = "solo esecuzione (la tesi non riporta il valore)"
 # consistency checks: the expected value is not a number of the thesis, so they are never counted as reproduced
 CONTROLLO_OK = "controllo di coerenza: superato"
 CONTROLLO_KO = "controllo di coerenza: NON superato"
+# a row of an old report without origin: whatever it said, it proves nothing (its verdict is kept apart)
+STORICO_SENZA_ORIGINE = "report storico senza origine: non verificabile"
 
 EQUAL_BY_ORIGIN = {RICALCOLATO: UGUALE_RIPRODOTTO, SU_SALVATI: UGUALE_SU_SALVATI, CODICE: UGUALE_CODICE,
                    DRIVE: SOLO_COINCIDE, NOTEBOOK: SOLO_COINCIDE, TESI: SOLO_COINCIDE, RICOSTRUITO: SOLO_COINCIDE}

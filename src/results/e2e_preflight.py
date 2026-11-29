@@ -15,6 +15,9 @@ from pathlib import Path
 from . import thesis_reference as T
 
 OK, MISSING, LATER = "OK", "MANCA", "si installa da solo"
+DIFFERENT = "diverso dalla tesi"     # not blocking: the run is possible, but not in the environment of the thesis
+INFO = "informazione"
+THESIS_GPU = "NVIDIA L4"             # thesis 4.5 and 5.3: experimental evaluation and latency on L4 (24 GB, bfloat16)
 BENCHMARK_RELATIVE = Path("evaluation") / "e2e_thesis_corrected_v3" / "benchmark_30_v3.csv"
 # the call made by CELLA 3 of the protocol
 AGENT_CALL = {"query": "…", "max_new_tokens": 350, "show_plan": False, "show_visual": True}
@@ -42,6 +45,81 @@ def check_benchmark(path: Path):
         if not years or not set(years) <= {2023, 2024, 2025} or not str(row["question"]).strip():
             return False, f"{row['id']}: domanda vuota o anni non validi"
     return True, "30 domande, composizione 8 AT / 7 AV / 8 CT / 7 CV"
+
+
+GLOBALS_FROM_EARLIER_CELLS = ("available_years", "pytesseract")
+
+
+def tesseract_italian():
+    """(ok, detail): the Tesseract program answers and has the 'ita' language (no OCR is run)."""
+    try:
+        import pytesseract
+        languages = pytesseract.get_languages(config="")
+    except Exception as exc:   # package or program missing
+        return False, f"{type(exc).__name__}: {exc}"
+    return "ita" in languages, f"lingue: {', '.join(sorted(languages))}"
+
+
+def gpu_inventory(namespace) -> list:
+    """Every torch model and loose CUDA tensor of the session namespace, with its device and size.
+
+    Read only: nothing is moved, freed or called. Aliases of the same object are listed once.
+    """
+    try:
+        import torch
+    except ImportError:
+        return []
+    rows, seen = [], {}
+    for name, obj in (namespace or {}).items():
+        if isinstance(obj, torch.nn.Module):
+            if id(obj) in seen:
+                seen[id(obj)]["nomi"] += f", {name}"
+                continue
+            sizes = {}
+            for t in list(obj.parameters()) + list(obj.buffers()):
+                key = str(t.device)
+                sizes[key] = sizes.get(key, 0) + t.element_size() * t.nelement()
+            row = {"nomi": name, "tipo": type(obj).__name__,
+                   "device": ", ".join(sorted(sizes)) or "nessun parametro",
+                   "MB": round(sum(sizes.values()) / 1024 ** 2, 1),
+                   "MB_su_gpu": round(sum(v for k, v in sizes.items() if k.startswith("cuda")) / 1024 ** 2, 1)}
+        elif isinstance(obj, torch.Tensor) and obj.is_cuda:
+            if id(obj) in seen:
+                seen[id(obj)]["nomi"] += f", {name}"
+                continue
+            mb = round(obj.element_size() * obj.nelement() / 1024 ** 2, 1)
+            row = {"nomi": name, "tipo": "Tensor", "device": str(obj.device), "MB": mb, "MB_su_gpu": mb}
+        else:
+            continue
+        seen[id(obj)] = row
+        rows.append(row)
+    return rows
+
+
+def gpu_rows(session):
+    """(name, ok, detail, label when not ok) about the GPU of this runtime. Nothing runs on it."""
+    try:
+        import torch
+        cuda = torch.cuda.is_available()
+    except ImportError:
+        cuda = False
+    if not cuda:
+        return [("GPU del runtime", False, "nessuna GPU CUDA: la parte C non può girare", MISSING)]
+    free, total = torch.cuda.mem_get_info()
+    name = torch.cuda.get_device_name(0)
+    rows = [("GPU del runtime", True, f"{name}, {total / 1024 ** 3:.1f} GB, liberi {free / 1024 ** 3:.1f} GB", MISSING)]
+    dtype = session.get("compute_dtype") if session is not None else None
+    bf16 = torch.cuda.is_bf16_supported()
+    rows.append((f"GPU con bfloat16, come nella tesi ({THESIS_GPU})", bf16,
+                 f"Qwen calcola in {dtype or ('bfloat16' if bf16 else 'float16')} su questa GPU"
+                 + ("" if bf16 else ": aritmetica diversa da quella del run della tesi"), DIFFERENT))
+    namespace = getattr(session, "ctx", None) if session is not None else None
+    models = [r for r in gpu_inventory(namespace) if r["MB_su_gpu"]]
+    detail = "; ".join(f"{r['nomi']} ({r['tipo']}) {r['MB_su_gpu']:.0f} MB" for r in models)
+    rows.append(("oggetti della sessione in VRAM (solo elenco)", True,
+                 f"{detail or 'nessuno'} | allocati {torch.cuda.memory_allocated() / 1024 ** 3:.2f} GB, "
+                 f"riservati {torch.cuda.memory_reserved() / 1024 ** 3:.2f} GB", INFO))
+    return rows
 
 
 def has_secret(name: str) -> bool:
@@ -81,8 +159,16 @@ def preflight(session, tesi):
             add("l'agente accetta la chiamata della CELLA 3", False, str(exc))
     else:
         add("l'agente accetta la chiamata della CELLA 3", False, "agentic_financial_assistant non definito")
+    # globals that modules 09 and 10 read from the namespace (notebook cells 5 and 11, provided by _bootstrap)
+    absent = [n for n in GLOBALS_FROM_EARLIER_CELLS if session is None or session.get(n) is None]
+    add("nomi globali delle celle 5 e 11 nella sessione (available_years, pytesseract)", not absent,
+        f"mancano: {', '.join(absent)}" if absent else f"available_years = {session.get('available_years')}")
+    ok, detail = tesseract_italian()
+    add("Tesseract con la lingua italiana (localize_tables_on_page, fase 09)", ok, detail)
     model = session.get("qwen_model") if session is not None else None
     add("generatore Qwen caricato (non viene chiamato)", model is not None)
+    for name, ok, detail, label in gpu_rows(session):
+        add(name, ok, detail, label)
     ok, detail = check_benchmark(Path(tesi) / BENCHMARK_RELATIVE)
     add("benchmark delle 30 domande (CELLA 2)", ok, detail)
     pdfs = (session.get("PDF_BY_YEAR") if session is not None else None) or {}
@@ -101,5 +187,9 @@ def summary(table) -> str:
     missing = table[table["esito"] == MISSING]["controllo"].tolist()
     if missing:
         return "NON ancora eseguibile. Manca: " + "; ".join(missing)
+    different = table[table["esito"] == DIFFERENT]["controllo"].tolist()
+    if different:
+        return ("Eseguibile, ma NON nell'ambiente della tesi: " + "; ".join(different)
+                + f". Per riprodurre la tesi usa un runtime {THESIS_GPU}.")
     return ("Prerequisiti presenti. Restano non verificabili senza avviare i test: la risposta dell'agente, "
             f"la disponibilità del modello {T.JUDGE_MODEL} nell'API e la quota.")

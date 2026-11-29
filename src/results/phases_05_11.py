@@ -618,6 +618,47 @@ def export_10_routing(paths: Paths, session=None, rerun: bool = True):
 
 
 # ---------------------------------------------------------------------- 11 end-to-end
+# Working columns of the benchmark files on Drive that are not part of the final
+# 30-question benchmark: they are left out of the presented tables. The files on
+# Drive are never changed; the presented copies are views of them.
+EXPERIMENTAL_COLUMNS = ("source_case",)
+# words that a presented table must not contain (traces of earlier benchmark versions)
+EXPERIMENTAL_MARKERS = re.compile(r"e2e_original|new_test_\d*|sostituz|riformul", re.I)
+# where copies kept only for traceability go, apart from the phase folders
+TRACEABILITY_DIR = "_tracciabilita"
+
+
+def definitive_benchmark_view(df):
+    """(table without the working columns, other columns that still contain a marker).
+
+    A column that is not known but contains a marker is NOT dropped: it is reported, so
+    that nothing is hidden by a guess.
+    """
+    clean = df.drop(columns=[c for c in EXPERIMENTAL_COLUMNS if c in df.columns])
+    flagged = [c for c in clean.columns
+               if clean[c].astype(str).str.contains(EXPERIMENTAL_MARKERS, na=False).any()]
+    return clean, flagged
+
+
+def _present_benchmark_table(w, source, filename, title):
+    """Copy a CSV of the thesis benchmark into the phase folder without the working columns."""
+    import pandas as pd
+    clean, flagged = definitive_benchmark_view(pd.read_csv(source, encoding="utf-8-sig"))
+    w.save_df(clean, filename, title)
+    if flagged:
+        w.add(f"{filename}: colonne da controllare", "ATTENZIONE", [filename], "Tab. 4.6", source=str(source),
+              origin=prov.DRIVE, note=f"colonne non riconosciute con riferimenti di lavorazione: {flagged}")
+    return filename
+
+
+def _keep_for_traceability(paths: Paths, source: Path):
+    """Copy a Drive file that is not part of the presented results into _tracciabilita/11_end_to_end."""
+    folder = paths.results / TRACEABILITY_DIR / "11_end_to_end"
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, folder / source.name)
+    return folder / source.name
+
+
 def export_11_end_to_end(paths: Paths):
     import matplotlib.pyplot as plt
     import pandas as pd
@@ -627,16 +668,22 @@ def export_11_end_to_end(paths: Paths):
     metrics = ["correctness", "faithfulness", "completeness", "citation_quality"]
     scores_file = v3 / "judge_scores_30_v3.csv"
     if scores_file.exists():
-        w.input(scores_file, "punteggi Gemini salvati (V3)")
+        w.input(scores_file, "punteggi Gemini salvati della tesi")
         df = pd.read_csv(scores_file, encoding="utf-8-sig")
-        _check_judgment_chain(w, v3, df, metrics)
+        _check_judgment_chain(w, paths, v3, df, metrics)
         route_col = "route" if "route" in df.columns else "expected_route"
         for c in metrics:
             df[c] = pd.to_numeric(df[c], errors="coerce")
-        w.copy_file(scores_file, "punteggi_gemini_30_v3.csv")
-        for extra in ("judge_summary_v3.csv", "benchmark_30_v3.csv", "provenance_30_v3.csv"):
+        _present_benchmark_table(w, scores_file, "punteggi_gemini_30.csv", "Punteggi Gemini delle 30 domande")
+        for extra, name, title in (("judge_summary_v3.csv", "riepilogo_giudice_30.csv", "Riepilogo del giudice"),
+                                   ("benchmark_30_v3.csv", "benchmark_30.csv", "Benchmark delle 30 domande")):
             if (v3 / extra).exists():
-                w.copy_file(v3 / extra)
+                w.input(v3 / extra, title)
+                _present_benchmark_table(w, v3 / extra, name, title)
+        if (v3 / "provenance_30_v3.csv").exists():
+            # history of how the benchmark was put together: kept apart, with its fingerprint
+            w.input(v3 / "provenance_30_v3.csv", "storia del benchmark (solo tracciabilità)")
+            _keep_for_traceability(paths, v3 / "provenance_30_v3.csv")
         summary = df.groupby(route_col)[metrics].agg(["mean", "count"]).round(2)
         summary.to_csv(w.path("tabella_4_6_medie_per_categoria.csv"))
         w.tables.append(("Tabella 4.6 - medie per categoria", w.path("tabella_4_6_medie_per_categoria.csv")))
@@ -664,8 +711,8 @@ def export_11_end_to_end(paths: Paths):
         ax.set_ylabel("Mean score (1-5)")
         ax.set_title("LLM-as-a-Judge (Gemini) - mean scores by query category")
         w.save_fig(fig, "punteggi_medi_per_categoria.png")
-        w.add("Tabella 4.6 - medie ricalcolate sui punteggi Gemini salvati (versione V3 della tesi)", "GENERATO",
-              ["tabella_4_6_medie_per_categoria.csv", "punteggi_medi_per_categoria.png", "punteggi_gemini_30_v3.csv"],
+        w.add("Tabella 4.6 - medie ricalcolate sui punteggi Gemini salvati del benchmark della tesi", "GENERATO",
+              ["tabella_4_6_medie_per_categoria.csv", "punteggi_medi_per_categoria.png", "punteggi_gemini_30.csv"],
               "Tab. 4.6", source=str(scores_file), origin=prov.SU_SALVATI,
               note="risposte di Qwen e giudizi di Gemini NON rigenerati")
     else:
@@ -732,15 +779,15 @@ def export_11_end_to_end(paths: Paths):
     return w.finish()
 
 
-def _check_judgment_chain(w, v3, scores, metrics):
+def _check_judgment_chain(w, paths, v3, scores, metrics):
     """Do the scores come from the saved judgments, and which judgments are they? (original cell 287)"""
     import pandas as pd
     judgments = v3 / "judgments_30_v3.jsonl"
     responses = v3 / "responses_30_v3.jsonl"
     if not judgments.exists():
-        w.add("Punteggi V3 contro i giudizi grezzi", "MANCANTE", note=f"{judgments} non trovato")
+        w.add("Punteggi contro i giudizi grezzi", "MANCANTE", note=f"{judgments} non trovato")
         return
-    w.input(judgments, "giudizi Gemini grezzi (V3)")
+    w.input(judgments, "giudizi Gemini grezzi della tesi")
     records = {str(r["id"]): r for r in (json.loads(line) for line in
                                          judgments.read_text(encoding="utf-8").splitlines() if line.strip())}
     different = 0
@@ -760,13 +807,18 @@ def _check_judgment_chain(w, v3, scores, metrics):
               origin=prov.DRIVE)
     origins = pd.Series([r.get("judgment_origin", "non indicata") for r in records.values()]).value_counts()
     if responses.exists():
-        w.input(responses, "risposte di Qwen giudicate (V3)")
-    f = w.save_df(origins.rename("giudizi").reset_index().rename(columns={"index": "origine"}),
-                  "provenienza_dei_giudizi.csv", "Da dove vengono i 30 giudizi")
-    w.add("I 30 giudizi V3 sono un'unione di due esecuzioni (cella originale 287)", "ATTENZIONE", [f.name],
-          "Tab. 4.6", origin=prov.DRIVE,
-          note=("25 giudizi vengono da un pacchetto zip caricato a mano (tesi_e2e_v3_import_package.zip) e 5 da una "
-                "nuova esecuzione del giudice: la generazione dei 25 non è ricostruibile dal notebook"))
+        w.input(responses, "risposte di Qwen giudicate della tesi")
+    # The labels of judgment_origin describe how the benchmark was put together: they are kept
+    # apart, for traceability, and are not part of the presented results.
+    folder = paths.results / TRACEABILITY_DIR / "11_end_to_end"
+    folder.mkdir(parents=True, exist_ok=True)
+    origins.rename("giudizi").reset_index().rename(columns={"index": "origine"}).to_csv(
+        folder / "provenienza_dei_giudizi.csv", index=False, encoding="utf-8")
+    w.add("Generazione dei giudizi salvati non ricostruibile per una parte (cella originale 287)", "ATTENZIONE",
+          [], "Tab. 4.6", origin=prov.DRIVE,
+          note=("25 dei 30 giudizi salvati sono stati importati da un pacchetto caricato a mano "
+                "(tesi_e2e_v3_import_package.zip): la loro generazione non è ricostruibile dal notebook. "
+                f"Dettaglio per la tracciabilità in {TRACEABILITY_DIR}/11_end_to_end/"))
 
 
 # ---------------------------------------------------------------------- 12 latency

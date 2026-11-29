@@ -69,7 +69,7 @@ I 1.346 chunk finali e i loro metadati restano identici; cambia solo il numero p
 - **Parte B, pipeline.** I moduli `src/operational/` girano una fase per cella (`src/phases.py`). Il runner si ferma invece di addestrare classificatori o rifare lo screening visuale, e scrive artefatti e log in `TESI FINAL/artifacts_segmentazione_corretta` e `logs_segmentazione_corretta`.
 - **Parte A, analisi e confronto.** Crea `TESI FINAL/risultati_tesi_segmentazione_corretta/` con una cartella per fase (`00_inventario` … `12_latenza`): `report_fase_NN.pdf`, `LEGGIMI.md`, `confronto_tesi.csv` (con l'**origine** di ogni valore), `input_usati.csv`. Nella radice: `INDICE_risultati_tesi.pdf`, `provenienza_metriche.csv`, `input_usati.csv`, `ambiente_esecuzione.json`. Con la sessione della parte B riesegue calibrazione, ranking testuali e visuali e routing, con Qwen bloccato. I classificatori vengono sempre ricalcolati in sola inferenza. Il contenuto precedente di una cartella va in `_archivio/`.
   Da riga di comando (senza le riesecuzioni che richiedono la sessione): `python -m src.results.export --fasi 00-12`.
-- **Parte C, LLM-as-a-Judge.** Le celle del protocollo della tesi (CELLA 1–8) usano le 30 domande di `e2e_thesis_corrected_v3/benchmark_30_v3.csv` e scrivono in una cartella nuova. Sono bloccate da `ESEGUI_LLM_JUDGE = False`. La cella «Controllo di eseguibilità» (`src/results/e2e_preflight.py`) verifica i prerequisiti senza avviare nulla. Per riprendere un'esecuzione interrotta si scrive il nome della sua cartella in `RIPRENDI_RUN_ID`.
+- **Parte C, LLM-as-a-Judge.** Le celle del protocollo della tesi (CELLA 1–8) usano le 30 domande di `e2e_thesis_corrected_v3/benchmark_30_v3.csv` e scrivono in una cartella nuova. Sono bloccate da `ESEGUI_LLM_JUDGE = False`. La cella «Controllo di eseguibilità» (`src/results/e2e_preflight.py`) verifica i prerequisiti senza avviare nulla, GPU compresa: per riprodurre la tesi serve una NVIDIA L4 (bfloat16, 24 GB). Per riprendere un'esecuzione interrotta si scrive il nome della sua cartella in `RIPRENDI_RUN_ID`.
 
 ## Come leggere un confronto
 
@@ -100,6 +100,7 @@ Ordine: setup → verifica degli input → parte B → parte A. Parte C solo qua
 
 - `python tools/test_input_drive.py`: controlli sugli input, con dati fittizi.
 - `python tools/test_verifiche.py`: livello di riproducibilità (senza modelli, senza Drive).
+- `python tools/test_namespace_e_report.py`: nomi globali dei moduli 03–10, routing temporale, report storici senza origine, benchmark definitivo, CELLE 2 e 3 della parte C con un agente finto (OOM e ripresa dal checkpoint).
 - `python tools/estrai_celle_originali.py`: rigenera le copie delle celle originali e le tabelle storiche (serve `references/`).
 
 Nessuno esegue la pipeline, usa Qwen o addestra modelli.

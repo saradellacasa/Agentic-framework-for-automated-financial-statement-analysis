@@ -337,6 +337,41 @@ def _archive_previous(root: Path, folder: Path):
     return target
 
 
+COMPARISON_COLUMNS = ["grandezza", "tesi", "esecuzione", "esito", "origine", "fonte", "tipo"]
+STATUS_COLUMNS = ["phase", "name", "status", "files", "thesis_ref", "source", "note", "origin"]
+
+
+def read_comparisons(path):
+    """confronto_tesi.csv of one phase, also when it was written by an earlier version of the code.
+
+    An old report has no `origine` column: its rows get the origin NON_DICHIARATA and the
+    verdict STORICO_SENZA_ORIGINE, so that they are never counted as reproduced; the verdict
+    that the report itself declared is kept, unchanged, in `esito_dichiarato`.
+    """
+    import pandas as pd
+    df = pd.read_csv(path)
+    if "origine" not in df.columns:
+        df["esito_dichiarato"] = df["esito"] if "esito" in df.columns else ""
+        df["origine"] = prov.NON_DICHIARATA
+        df["esito"] = prov.STORICO_SENZA_ORIGINE
+    for column in COMPARISON_COLUMNS:
+        if column not in df.columns:
+            df[column] = ""
+    return df
+
+
+def read_status(path):
+    """stato_output.csv of one phase; an old one without `origin` gets NON_DICHIARATA (never inferred)."""
+    import pandas as pd
+    df = pd.read_csv(path).fillna("")
+    if "origin" not in df.columns:
+        df["origin"] = prov.NON_DICHIARATA
+    for column in STATUS_COLUMNS:
+        if column not in df.columns:
+            df[column] = ""
+    return df
+
+
 def collect_provenance(root: str | Path):
     """Every compared number of every phase, with its origin: provenienza_metriche.csv."""
     import pandas as pd
@@ -344,12 +379,12 @@ def collect_provenance(root: str | Path):
     frames, inputs = [], []
     for folder in PHASES.values():
         stato = root / folder / "stato_output.csv"
-        states = pd.read_csv(stato) if stato.exists() else pd.DataFrame()
+        states = read_status(stato) if stato.exists() else pd.DataFrame()
         run_info = {c: (states[c].iloc[0] if len(states) and c in states else "")
                     for c in ("generato", "sha_codice", "sessione")}
         f = root / folder / "confronto_tesi.csv"
         if f.exists():
-            df = pd.read_csv(f)
+            df = read_comparisons(f)
             df.insert(0, "fase", folder)
             df["famiglia"] = df["origine"].map(prov.FAMILY)
             for column, value in run_info.items():
@@ -380,7 +415,7 @@ def write_global_index(root: str | Path):
     for code, folder in PHASES.items():
         f = root / folder / "stato_output.csv"
         if f.exists():
-            df = pd.read_csv(f).fillna("")
+            df = read_status(f)
             df.insert(0, "cartella", folder)
             frames.append(df)
     if not frames:

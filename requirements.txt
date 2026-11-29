@@ -11,11 +11,9 @@ scikit-learn
 pymupdf
 transformers>=4.57.0
 bitsandbytes
-pytesseract 
 pillow
 datasets 
 accelerate 
-scikit-learn 
 plotly 
 sentencepiece 
 protobuf

@@ -199,6 +199,7 @@ class PipelineSession:
         ctx = self.ctx
         if name == "03_knowledge_base":
             di.check_chunk_counts(ctx["df_kb_before_cleaning"], ctx["df_kb_excluded"], ctx["df_kb"])
+            fp._check_available_years(ctx)
         if name == "03_knowledge_base" and isinstance(ctx.get("df_kb"), pd.DataFrame):
             ctx["df_kb"].to_pickle(output / "df_kb.pkl")
         if name == "04_text_index" and "index" in ctx:
