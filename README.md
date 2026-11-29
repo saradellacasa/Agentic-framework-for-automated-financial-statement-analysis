@@ -11,25 +11,17 @@ This repository has two purposes:
 
 1. **Run the final pipeline** (phases 01–10), extracted from the thesis notebook without changing its methodology, models or parameters.
 2. **Verify the thesis results** and state, for every number, whether it was re-obtained by running code, recomputed on saved results, or only copied. Nothing here re-tunes the system on its benchmarks.
-
-> **Status in one paragraph.** The code-level test suite passes. Several thesis figures have been re-obtained locally from the raw data (corpus statistics, chunking counts, visual-KB counts, latency tables). Figures that depend on files stored only on Google Drive (classifier metrics, calibration, retrieval and routing tables) are wired for verification but **have not yet been verified**. The end-to-end LLM-as-a-Judge evaluation (Part C) has **not been completed** in this revision. See [Reproducibility status](#reproducibility-status) and [`docs/reproducibility.md`](docs/reproducibility.md).
-
 ---
 
 ## Contents
 
 - [Architecture](#architecture)
 - [Repository layout](#repository-layout)
-- [The notebook](#the-notebook-parts-b-a-and-c)
 - [Requirements](#requirements)
 - [External data and checkpoints](#external-data-and-checkpoints)
 - [Running on Google Colab](#running-on-google-colab)
 - [Running from the command line](#running-from-the-command-line)
-- [Tests](#tests)
-- [Reproducibility status](#reproducibility-status)
-- [Limitations](#limitations)
-- [Language note](#language-note)
-- [Citation and license](#citation-and-license)
+
 
 ## Architecture
 
@@ -92,10 +84,8 @@ The annual reports of Generali Italia are public documents but are not redistrib
 1. Prepare the Drive folders described in [`docs/data-and-artifacts.md`](docs/data-and-artifacts.md).
 2. Open `notebooks/thesis_pipeline_and_results.ipynb` in Colab and select a GPU runtime (L4 to match the thesis).
 3. Run the **Setup** cells. The repository is cloned from `REPO_URL` (public, no token needed; for a private fork set the Colab secret `GIT_KEY`). Record the commit printed by the second cell together with your results.
-4. Run **Part B**, then **Part A** in the same session. Read the *Final overview* cell at the end of Part A.
-5. Run **Part C** only deliberately: set `RUN_LLM_JUDGE = True`, add `GEMINI_API_KEY`, use an L4. To resume an interrupted run, set `RESUME_RUN_ID` to the name of its folder.
-
-Phases must run in order and only once per session; to start again use *Runtime → Restart session* and rerun the setup. If Colab disconnects, files already written to Drive are kept, but the run must be restarted manually.
+4. Run Operational Pipeline and Analysis in the same session. 
+5. Run LLM as a Judge only deliberately: set `RUN_LLM_JUDGE = True`, add `GEMINI_API_KEY`, use an L4. To resume an interrupted run, set `RESUME_RUN_ID` to the name of its folder.
 
 ## Running from the command line
 
@@ -115,7 +105,7 @@ python -m src.cli analyze
 # Phases 03–10 in one process, with the Drive layout of the thesis
 python -m src.full_pipeline run --drive-root "/content/drive/MyDrive/TESI FINAL"
 
-# Part A exports that do not need a pipeline session
+#Analysis exports that do not need a pipeline session
 python -m src.results.export --fasi 00-12
 ```
 
