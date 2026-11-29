@@ -1,6 +1,3 @@
-"""Original notebook cell 16; migrated without changing algorithms.
-Requires stage runner context; not intended for standalone import.
-"""
 # ============================================================
 # 2.2B OCR SOMMARI CON CANDIDATA ±1
 # ============================================================

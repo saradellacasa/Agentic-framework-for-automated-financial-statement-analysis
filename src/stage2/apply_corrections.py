@@ -1,6 +1,3 @@
-"""Original notebook cell 23; migrated without changing algorithms.
-Requires stage runner context; not intended for standalone import.
-"""
 # ============================================================
 # 2.6B APPLICAZIONE CORREZIONI LLM
 # ============================================================

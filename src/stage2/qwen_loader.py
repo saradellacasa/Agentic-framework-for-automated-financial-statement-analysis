@@ -1,6 +1,3 @@
-"""Original notebook cell 21; migrated without changing algorithms.
-Requires stage runner context; not intended for standalone import.
-"""
 # ============================================================
 # 2.6A CARICAMENTO QWEN3.5-9B
 # ============================================================

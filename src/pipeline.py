@@ -1,9 +1,3 @@
-"""Restartable runner for original notebook stages 1–2.3.
-
-Checkpoints are trusted local pandas pickle files. Do not load untrusted pickle.
-The original algorithm cells are separate .py modules executed within an explicit
-shared execution context because they use numerous notebook-level variables.
-"""
 import json
 import gc
 import ast

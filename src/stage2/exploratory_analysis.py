@@ -1,7 +1,3 @@
-"""Original notebook cell 26; migrated without changing algorithms.
-Requires stage runner context; not intended for standalone import.
-"""
-
 # ============================================================
 # 3. EXPLORATORY DOCUMENT ANALYSIS
 # Generali Italia Financial Statements 2023, 2024, 2025

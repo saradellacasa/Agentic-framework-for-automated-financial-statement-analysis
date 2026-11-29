@@ -1,6 +1,3 @@
-"""Original notebook cell 18; migrated without changing algorithms.
-Requires stage runner context; not intended for standalone import.
-"""
 # ============================================================
 # 2.2C DIAGNOSTICA OCR / TESTO PAGINE INIZIALI
 # ============================================================

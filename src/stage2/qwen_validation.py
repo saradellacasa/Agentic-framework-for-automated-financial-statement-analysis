@@ -1,6 +1,3 @@
-"""Original notebook cell 22; migrated without changing algorithms.
-Requires stage runner context; not intended for standalone import.
-"""
 # ============================================================
 # 2.6 LLM VALIDATOR DEGLI ALERT - V6
 # ============================================================

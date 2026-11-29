@@ -1,9 +1,3 @@
-"""Execute source-faithful extracted operational modules in notebook order.
-
-These modules intentionally share a namespace, since the original notebook uses
-mutable globals and monkey-patches. This is a reproducible migration bridge,
-not a claimed fully stateless refactor.
-"""
 from __future__ import annotations
 import argparse
 import json
@@ -22,11 +16,6 @@ STAGES = [
 ]
 
 def _sync_processed(processed: Path, durable: Path) -> None:
-    """Restore missing stage-2 checkpoints, then back up local outputs to Drive.
-
-    This is storage synchronization, NOT a mechanism to skip execution stages.
-    Only files in data/processed are copied. Source PDFs must still exist locally.
-    """
     processed.mkdir(parents=True, exist_ok=True)
     durable.mkdir(parents=True, exist_ok=True)
     names = ("documents_registry.json", "df_pages_final.pkl", "df_pages_2_3.pkl",
@@ -94,7 +83,6 @@ def _verify_inputs(processed: Path, pages_path, intent_dir, intent_sha256,
 
 
 def _classifier_context(intent_report: dict, topic_report: dict) -> dict:
-    """Where stages 05 and 06 load their saved classifiers from."""
     tokenizer = topic_report["tokenizer_dir"]
     return {"TOPIC_MODEL_DIR": Path(topic_report["path"]),
             "TOPIC_TOKENIZER_DIR": Path(tokenizer) if tokenizer else None,
@@ -118,17 +106,13 @@ def _bootstrap(project: Path, processed: Path, datasets: Path, df_pages):
     from transformers import set_seed
     from langchain_core.documents import Document
     from sklearn.metrics.pairwise import cosine_similarity
-    import pytesseract  # notebook cell 11 (OCR, stage 1): used by localize_tables_on_page in module 09
+    import pytesseract 
     warnings.filterwarnings("ignore", category=FutureWarning)
     set_seed(42)
     registry_file = processed / "documents_registry.json"
     if not registry_file.exists():
         raise FileNotFoundError(f"Missing {registry_file}; execute import/extract/segment/validate/qwen-validate first.")
     registry = {int(k):v for k,v in json.loads(registry_file.read_text()).items()}
-    # Notebook cell 5 (document import) defined, next to documents_registry,
-    # available_years = list(documents_registry.keys()) after sorting the registry.
-    # Module 10 (get_agent_target_years) reads it as a global; cell 5 is not one of
-    # the operational modules, so the namespace provides it here, like the registry.
     available_years = sorted(registry)
     import builtins
     ctx={"__name__":"__financial_pipeline__", "__builtins__":builtins,
@@ -148,10 +132,6 @@ def _bootstrap(project: Path, processed: Path, datasets: Path, df_pages):
 
 def _check_available_years(ctx) -> None:
     """After stage 03: the years of the registry must be those of the knowledge base.
-
-    In the original notebook available_years was set twice with the same value: from
-    the registry (cell 5) and from df_kb (cell 106, same expression as
-    get_available_years of module 07). The check only stops the run if they differ.
     """
     import pandas as pd
     kb_years = sorted(pd.to_numeric(ctx["df_kb"]["year"], errors="coerce").dropna().astype(int).unique().tolist())
@@ -179,8 +159,6 @@ def run_until(until: str="10_agent_orchestration", project: str=".",
         _sync_processed(processed, durable_root / "processed")
     _check_pdfs(project,processed)
     ctx=_bootstrap(project,processed,datasets,df_pages)
-    # The original notebook modules share one namespace. Cached models are loaded
-    # into that namespace instead of pretending each stage is process-independent.
     ctx.update({"ARTIFACTS_DIR":output, "VISUAL_ROOT":visual_root, "Path":Path,
                 **_classifier_context(intent_report, topic_report)})
     print(f"Persistent artifacts directory: {output}",flush=True)

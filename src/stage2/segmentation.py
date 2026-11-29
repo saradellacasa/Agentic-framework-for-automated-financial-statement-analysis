@@ -1,6 +1,3 @@
-"""Original notebook cell 17; migrated without changing algorithms.
-Requires stage runner context; not intended for standalone import.
-"""
 # ============================================================
 # 2.3 SEGMENTAZIONE IBRIDA SOMMARIO + HEADING - V4
 # ============================================================

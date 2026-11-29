@@ -1,31 +1,3 @@
-"""Run the operational stages 03-10 one at a time inside a notebook.
-
-`src.full_pipeline.run_until` executes the eight operational modules in a single
-shared namespace and in a fixed order. This module does exactly the same, but
-lets the Colab notebook call one stage per cell, so that the output of each
-phase appears under its own heading.
-
-Nothing in the algorithms changes:
-- the modules in `src/operational/` are read and executed as they are, with the
-  same `exec(compile(...), ctx)` call used by `full_pipeline.run_until`;
-- the namespace is built by the same helpers (`_storage`, `_sync_processed`,
-  `_check_pdfs`, `_bootstrap`) imported from `src.full_pipeline`;
-- after each stage the same files are written (`df_kb.pkl`,
-  `text_index.faiss`, `visual_index.faiss`, `execution_status.json`,
-  `last_completed_stage.txt`).
-
-The Drive inputs of `src.drive_inputs` (corrected segmentation, original Intent
-and Topic classifiers) are checked when the session is created; after stage 03 the
-chunk counts must be those of the thesis, before df_kb.pkl is written.
-
-Guards, because the user asked that nothing already done be redone:
-- before stage 05 the Topic comparison is repeated and must give the same choice;
-- stage 06 is refused if the original Intent checkpoint does not pass its checks
-  (neither module can train);
-- stage 09 is refused if the saved screening or the visual description KB is
-  incomplete (otherwise the module would call Qwen on hundreds of pages).
-The guards only stop the run; they never change what a stage does.
-"""
 from __future__ import annotations
 
 import json

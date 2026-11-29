@@ -1,6 +1,4 @@
-"""Original notebook cell 19; migrated without changing algorithms.
-Requires stage runner context; not intended for standalone import.
-"""
+
 # ============================================================
 # 2.5 VALIDAZIONE STRUTTURALE DELLA SEGMENTAZIONE - V2
 # ============================================================

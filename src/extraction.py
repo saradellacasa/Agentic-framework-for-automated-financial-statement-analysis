@@ -1,4 +1,4 @@
-"""Indice 2, estrazione nativa+OCR: porting delle funzioni del notebook."""
+"""Indice 2, estrazione nativa+OCR"""
 from pathlib import Path
 import pandas as pd
 import pymupdf as fitz
