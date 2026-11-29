@@ -133,7 +133,7 @@ class Base(unittest.TestCase):
 
 class DrivePaths(Base):
     def test_default_paths_are_the_ones_given_by_the_user(self):
-        self.assertEqual(str(D.corrected_pages_path()),
+        self.assertEqual(str(D.pages_path()),
                          "/content/drive/MyDrive/TESI FINAL/test_segmentazione_2025/df_pages_corretto_verifica_pdf.pkl")
         self.assertEqual(str(D.intent_checkpoint_dir()),
                          "/content/drive/MyDrive/TESI/final_artifacts/classifiers/intent")
@@ -141,7 +141,7 @@ class DrivePaths(Base):
 
 class CorrectedPages(Base):
     def test_valid_file_is_returned_unchanged(self):
-        df, report = D.load_corrected_pages(self.pickle(corrected_pages()), self.pickle(previous_pages(), "old.pkl"))
+        df, report = D.load_pages(self.pickle(corrected_pages()), self.pickle(previous_pages(), "old.pkl"))
         pd.testing.assert_frame_equal(df, corrected_pages())
         self.assertEqual(report["pages"], 939)
         self.assertTrue(report["text_identical"])
@@ -149,62 +149,62 @@ class CorrectedPages(Base):
         self.assertEqual(len(report["sha256"]), 64)
 
     def test_missing_file(self):
-        self.assertInputError("non trovato", D.load_corrected_pages, self.tmp / "no.pkl")
+        self.assertInputError("non trovato", D.load_pages, self.tmp / "no.pkl")
 
     def test_not_a_dataframe(self):
-        self.assertInputError("dataframe", D.load_corrected_pages, self.pickle({"a": 1}))
+        self.assertInputError("dataframe", D.load_pages, self.pickle({"a": 1}))
 
     def test_missing_column(self):
-        self.assertInputError("section", D.load_corrected_pages, self.pickle(corrected_pages().drop(columns="section")))
+        self.assertInputError("section", D.load_pages, self.pickle(corrected_pages().drop(columns="section")))
 
     def test_wrong_number_of_pages(self):
-        self.assertInputError("939", D.load_corrected_pages, self.pickle(corrected_pages().iloc[:-1]))
+        self.assertInputError("939", D.load_pages, self.pickle(corrected_pages().iloc[:-1]))
 
     def test_duplicated_page(self):
         df = corrected_pages()
         df.loc[5, "page"] = df.loc[4, "page"]
-        self.assertInputError("pagine 2023", D.load_corrected_pages, self.pickle(df))
+        self.assertInputError("pagine 2023", D.load_pages, self.pickle(df))
 
     def test_empty_section(self):
         df = corrected_pages()
         df.loc[10, "section"] = None
-        self.assertInputError("senza sezione", D.load_corrected_pages, self.pickle(df))
+        self.assertInputError("senza sezione", D.load_pages, self.pickle(df))
 
     def test_one_wrong_boundary(self):
         df = corrected_pages()
         df.loc[(df.year == 2025) & (df.page == 198), "section"] = "Nota integrativa"
-        self.assertInputError("rendiconto finanziario", D.load_corrected_pages, self.pickle(df))
+        self.assertInputError("rendiconto finanziario", D.load_pages, self.pickle(df))
 
     def test_old_segmentation_is_refused(self):
-        self.assertInputError("confini", D.load_corrected_pages, self.pickle(previous_pages()))
+        self.assertInputError("confini", D.load_pages, self.pickle(previous_pages()))
 
     def test_text_different_from_previous_checkpoint(self):
         old = previous_pages()
         old.loc[20, "text"] = "altro"
-        self.assertInputError("testo", D.load_corrected_pages, self.pickle(corrected_pages()),
+        self.assertInputError("testo", D.load_pages, self.pickle(corrected_pages()),
                               self.pickle(old, "old.pkl"))
 
     def test_unexpected_number_of_corrected_pages(self):
-        self.assertInputError("286", D.load_corrected_pages, self.pickle(corrected_pages()),
+        self.assertInputError("286", D.load_pages, self.pickle(corrected_pages()),
                               self.pickle(previous_pages({2024: 5, 2025: 196}), "old.pkl"))
 
     def test_a_column_the_pipeline_never_reads_may_be_absent(self):
         old = previous_pages().assign(page_extraction_method="ocr_cached")
-        _, report = D.load_corrected_pages(self.pickle(corrected_pages()), self.pickle(old, "old.pkl"))
+        _, report = D.load_pages(self.pickle(corrected_pages()), self.pickle(old, "old.pkl"))
         self.assertTrue(report["text_identical"])
         self.assertEqual(report["columns_only_in_previous"], ["page_extraction_method"])
 
     def test_method_column_read_by_stage_03_must_not_disappear(self):
         old = previous_pages().assign(method="ocr")
-        self.assertInputError("method", D.load_corrected_pages, self.pickle(corrected_pages()),
+        self.assertInputError("method", D.load_pages, self.pickle(corrected_pages()),
                               self.pickle(old, "old.pkl"))
 
     def test_index_named_like_a_column_is_accepted(self):
         df = corrected_pages().set_index(["year", "page"], drop=False)
-        D.load_corrected_pages(self.pickle(df), self.pickle(previous_pages(), "old.pkl"))
+        D.load_pages(self.pickle(df), self.pickle(previous_pages(), "old.pkl"))
 
     def test_without_previous_checkpoint_the_comparison_is_declared_not_done(self):
-        _, report = D.load_corrected_pages(self.pickle(corrected_pages()), self.tmp / "no.pkl")
+        _, report = D.load_pages(self.pickle(corrected_pages()), self.tmp / "no.pkl")
         self.assertIsNone(report["text_identical"])
         self.assertIsNone(report["changed_sections"])
 
@@ -547,7 +547,7 @@ class Runners(Base):
         self.final = self.tmp / "TESI FINAL"
         for folder in ("test_segmentazione_2025", "processed"):
             (self.final / folder).mkdir(parents=True)
-        self.pages = self.final / D.CORRECTED_PAGES_RELATIVE
+        self.pages = self.final / D.PAGES_RELATIVE
         pd.to_pickle(corrected_pages(), self.pages)
         pd.to_pickle(previous_pages(), self.final / "processed" / "df_pages_final.pkl")
         self.intent = fake_intent(self.tmp / "TESI" / D.INTENT_CHECKPOINT_RELATIVE)
@@ -691,7 +691,7 @@ class Results(Base):
         self.assertEqual(self.paths.legacy_artifacts, final / "artifacts")
         self.assertEqual(self.paths.topic_model, final / "artifacts" / "models" / "topic")
         self.assertEqual(self.paths.intent_dir, self.paths.tesi / D.INTENT_CHECKPOINT_RELATIVE)
-        self.assertEqual(self.paths.corrected_pages, final / D.CORRECTED_PAGES_RELATIVE)
+        self.assertEqual(self.paths.corrected_pages, final / D.PAGES_RELATIVE)
 
     def test_phase_02_uses_the_corrected_pages_and_flags_old_stage_2_tables(self):
         pd.to_pickle(pd.DataFrame({"year": [2025], "page": [42]}),

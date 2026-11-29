@@ -26,7 +26,7 @@ class Paths:
 
     @property
     def corrected_pages(self):  # corrected segmentation: the stage-2 input of the pipeline
-        return di.corrected_pages_path(self.final)
+        return di.pages_path(self.final)
 
     @property
     def intent_dir(self):       # original Intent classifier of the thesis (read only)

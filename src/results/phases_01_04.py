@@ -47,7 +47,7 @@ def _registry(paths: Paths):
 def _df_pages(paths: Paths):
     """The corrected segmentation, checked; the previous checkpoint is only compared with it."""
     old = paths.processed_file("df_pages_final.pkl")
-    df, report = di.load_corrected_pages(paths.corrected_pages, old)
+    df, report = di.load_pages(paths.corrected_pages, old)
     return df, Path(report["path"]), report
 
 
@@ -77,7 +77,7 @@ def boundaries_from_pages(df_pages):
 EXPECTED_FILES = [
     # (phase, folder attr, relative path, description)
     ("01", "processed", "documents_registry.json", "registro dei PDF"),
-    ("02", "final", str(di.CORRECTED_PAGES_RELATIVE), "segmentazione corretta (939 pagine, input della pipeline)"),
+    ("02", "final", str(di.PAGES_RELATIVE), "segmentazione corretta (939 pagine, input della pipeline)"),
     ("02", "processed", "df_pages_final.pkl", "checkpoint della vecchia esecuzione (usato solo per confrontare i testi)"),
     ("03", "artifacts", "df_kb.pkl", "knowledge base finale (1.346 chunk)"),
     ("04", "artifacts", "text_index.faiss", "indice FAISS testuale"),

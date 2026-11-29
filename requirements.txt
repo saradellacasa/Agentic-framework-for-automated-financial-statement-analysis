@@ -1,12 +1,10 @@
-# Versions are intentionally not pinned (the versions of the thesis run are unknown): see docs/reproducibility.md.
-# Every Part A export records the versions actually used in ambiente_esecuzione.json.
-# Part C installs google-genai at run time. System dependency: Tesseract OCR with Italian and English data.
 langchain
 langchain-core
 pytesseract
 faiss-cpu
 sentence-transformers
 torch
+torchvision
 numpy
 pandas
 matplotlib

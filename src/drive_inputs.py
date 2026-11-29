@@ -1,15 +1,3 @@
-"""The inputs read directly from Google Drive, and the checks on them.
-
-1. Corrected segmentation of the 939 pages (stage 02), rebuilt with the
-   original thesis Colab.
-2. Original Intent classifier checkpoint of the thesis (stage 06).
-3. Original Topic classifier checkpoint of the thesis (stage 05). The Topic model
-   saved by the migrated pipeline is used only if its weights are identical.
-
-All are only read, never written. Any mismatch raises `InputError`: nothing is
-retrained and stage 2 is never re-run as a fallback. Nothing here changes the
-segmentation, chunking, retrieval or classification algorithms.
-"""
 from __future__ import annotations
 
 import hashlib
@@ -23,19 +11,16 @@ from .results import thesis_reference as T
 DRIVE_FINAL = Path("/content/drive/MyDrive/TESI FINAL")
 DRIVE_TESI = Path("/content/drive/MyDrive/TESI")
 
-CORRECTED_PAGES_RELATIVE = Path("test_segmentazione_2025") / "df_pages_corretto_verifica_pdf.pkl"
+PAGES_RELATIVE = Path("test_segmentazione_2025") / "df_pages_corretto_verifica_pdf.pkl"
 INTENT_CHECKPOINT_RELATIVE = Path("final_artifacts") / "classifiers" / "intent"
 TOPIC_CHECKPOINT_RELATIVE = Path("final_artifacts") / "classifiers" / "topic"
 
-# Folders of the runs made with the corrected inputs (inside TESI FINAL). The folders
-# "artifacts" and "logs" of the previous run stay as they are.
-RUN_ARTIFACTS_NAME = "artifacts_segmentazione_corretta"
-RUN_LOGS_NAME = "logs_segmentazione_corretta"
-RUN_RESULTS_NAME = "risultati_tesi_segmentazione_corretta"
+RUN_ARTIFACTS_NAME = "artifacts_segmentazione"
+RUN_LOGS_NAME = "logs_segmentazione"
+RUN_RESULTS_NAME = "risultati_tesi_segmentazione"
 INPUTS_RECORD = "input_verificati.json"
 
 PAGE_COLUMNS = ("year", "page", "source", "section", "text")
-# Pages whose section changed with respect to the previous checkpoint (verified on Colab).
 EXPECTED_CHANGED_SECTIONS = {2023: 0, 2024: 90, 2025: 196}
 
 INTENT_LABEL_MAP = {"lookup": 0, "explanation": 1, "comparison": 2, "summary": 3, "list": 4, "location": 5}
@@ -56,8 +41,8 @@ class InputError(RuntimeError):
     """A required input is missing or is not the verified one: the run must stop."""
 
 
-def corrected_pages_path(final: str | Path = DRIVE_FINAL) -> Path:
-    return Path(final) / CORRECTED_PAGES_RELATIVE
+def pages_path(final: str | Path = DRIVE_FINAL) -> Path:
+    return Path(final) / PAGES_RELATIVE
 
 
 def intent_checkpoint_dir(tesi: str | Path = DRIVE_TESI) -> Path:
@@ -69,7 +54,6 @@ def topic_checkpoint_dir(tesi: str | Path = DRIVE_TESI) -> Path:
 
 
 def current_topic_dir(final: str | Path = DRIVE_FINAL) -> Path:
-    """Topic model saved by the migrated pipeline, the one used until now."""
     return Path(final) / "artifacts" / "models" / "topic"
 
 
@@ -89,7 +73,6 @@ def sha256_file(path: str | Path) -> str:
     return _HASHES[key]
 
 
-# ---------------------------------------------------------------------- corrected pages
 def _read_dataframe(path: Path, what: str):
     import pandas as pd
     try:
@@ -132,7 +115,6 @@ def _check_page_structure(df, path: Path) -> None:
 
 
 def _check_boundaries(df) -> None:
-    """The 30 section boundaries must be exactly those of the thesis."""
     ordered = _by_page(df)
     problems = []
     for year, expected in T.SECTION_BOUNDARIES.items():
@@ -146,14 +128,11 @@ def _check_boundaries(df) -> None:
             extra = [f"{s} a pag. {p}" for s, p in starts if (s, p) not in wanted]
             problems.append(f"{year} -> " + "; ".join(wrong + ([f"non previsti: {', '.join(extra)}"] if extra else [])))
     if problems:
-        raise InputError("Segmentazione corretta: i confini delle sezioni non coincidono con i 30 della tesi. "
-                         + " | ".join(problems))
+        raise InputError(problems)
 
 
 def _compare_with_previous(df, previous_path: Path) -> dict:
-    """Same 939 texts as the previous checkpoint; only the expected sections changed."""
     old = _read_dataframe(previous_path, "Checkpoint precedente")
-    # "method" is optional, but stage 03 copies it into every chunk: it must not get lost
     if "method" in old.columns and "method" not in df.columns:
         raise InputError("Segmentazione corretta: manca la colonna 'method', presente nel checkpoint precedente "
                          "e copiata dalla fase 03 in ogni chunk.")
@@ -178,9 +157,9 @@ def _compare_with_previous(df, previous_path: Path) -> dict:
     return changed, sorted(str(c) for c in old.columns if c not in df.columns)
 
 
-def load_corrected_pages(path: str | Path | None = None, previous_checkpoint: str | Path | None = None):
-    """Return (df_pages, report). The DataFrame is returned exactly as saved (NaN texts included)."""
-    path = Path(path) if path else corrected_pages_path()
+def load_pages(path: str | Path | None = None, previous_checkpoint: str | Path | None = None):
+    """Return (df_pages, report). The DataFrame is returned exactly as saved"""
+    path = Path(path) if path else pages_path()
     if not path.is_file():
         raise InputError(f"Segmentazione corretta: file non trovato: {path}. Controlla che Drive sia montato. "
                          "La fase 2 non viene rieseguita.")
@@ -203,7 +182,6 @@ def previous_checkpoint(final: str | Path = DRIVE_FINAL) -> Path:
     return Path(final) / "processed" / "df_pages_final.pkl"
 
 
-# ---------------------------------------------------------------------- intent checkpoint
 def _read_json(path: Path, who: str = "Input"):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -232,8 +210,6 @@ def _safetensors_header(path: Path, who: str) -> tuple[dict, int]:
 
 def weights_sha256(path: str | Path) -> str:
     """SHA256 of the weights only: name, type, shape and bytes of every tensor.
-
-    Two files with the same weights give the same value even if their headers differ.
     """
     path = Path(path)
     header, start = _safetensors_header(path, "Confronto dei pesi")
@@ -254,7 +230,6 @@ def weights_sha256(path: str | Path) -> str:
 
 
 def _check_original_checkpoint(folder: Path, who: str, label_map: dict) -> int:
-    """A checkpoint saved by cell 1.2 of the thesis notebook (read only). Returns the hidden size."""
     if not folder.is_dir():
         raise InputError(f"{who}: cartella non trovata: {folder}. Nessun addestramento viene avviato.")
     for name in ("config.json", "labels.json", "model.safetensors", "tokenizer_config.json"):
@@ -287,7 +262,7 @@ def _check_original_checkpoint(folder: Path, who: str, label_map: dict) -> int:
     return hidden
 
 
-# ---------------------------------------------------------------------- intent checkpoint
+
 def check_intent_checkpoint(folder: str | Path | None = None, retrained_dir: str | Path | None = None,
                             expected_sha256: str | None = None) -> dict:
     """Existence, structure and identity checks on the original Intent checkpoint (read only)."""
@@ -311,16 +286,8 @@ def check_intent_checkpoint(folder: str | Path | None = None, retrained_dir: str
     return report
 
 
-# ---------------------------------------------------------------------- topic checkpoint
 def select_topic_checkpoint(original_dir: str | Path | None = None,
                             current_dir: str | Path | None = None) -> dict:
-    """Compare the Topic model used until now with the thesis original and say which one to load.
-
-    Identical weights: the current model is kept (tokenizer loaded as before).
-    Different, missing or unreadable: the original is loaded from Drive with its
-    tokenizer, as for the Intent classifier. The original must always be there and
-    pass its checks, otherwise nothing can be compared and the run stops.
-    """
     original = Path(original_dir) if original_dir else topic_checkpoint_dir()
     current = Path(current_dir) if current_dir else current_topic_dir()
     _check_original_checkpoint(original, "Topic classifier", TOPIC_LABEL_MAP)
@@ -351,9 +318,7 @@ def select_topic_checkpoint(original_dir: str | Path | None = None,
     return report
 
 
-# ---------------------------------------------------------------------- both inputs together
 def retrained_intent_dir(final: str | Path = DRIVE_FINAL) -> Path:
-    """Intent model retrained by the previous run: never loaded, only compared by SHA256."""
     return Path(final) / "artifacts" / "models" / "intent"
 
 
@@ -361,12 +326,12 @@ def verify_inputs(pages_path: str | Path | None = None, intent_dir: str | Path |
                   intent_sha256: str | None = None, fallback_checkpoint: str | Path | None = None,
                   topic_original_dir: str | Path | None = None, topic_current_dir: str | Path | None = None):
     """Check all inputs and return (df_pages, pages_report, intent_report, topic_report)."""
-    pages_path = Path(pages_path) if pages_path else corrected_pages_path()
+    pages_path = Path(pages_path) if pages_path else pages_path()
     final = pages_path.parent.parent                      # the TESI FINAL folder
     previous = previous_checkpoint(final)
     if not previous.is_file() and fallback_checkpoint:
         previous = Path(fallback_checkpoint)
-    df, pages_report = load_corrected_pages(pages_path, previous)
+    df, pages_report = load_pages(pages_path, previous)
     intent_report = check_intent_checkpoint(intent_dir, retrained_dir=retrained_intent_dir(final),
                                             expected_sha256=intent_sha256)
     topic_report = select_topic_checkpoint(topic_original_dir, topic_current_dir or current_topic_dir(final))
@@ -410,9 +375,7 @@ def describe_inputs(pages_report: dict, intent_report: dict, topic_report: dict)
     return "\n".join(lines)
 
 
-# ---------------------------------------------------------------------- consistency of a run
 def check_chunk_counts(before, excluded, final) -> None:
-    """After stage 03: 1.439 initial, 93 excluded, 1.346 final chunks, as in the thesis."""
     found = tuple(int(len(x)) for x in (before, excluded, final))
     expected = (T.CHUNKS_INITIAL, T.CHUNKS_REMOVED, T.CHUNKS_FINAL)
     problems = []
