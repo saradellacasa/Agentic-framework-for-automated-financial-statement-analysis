@@ -1,0 +1,213 @@
+Analyzing native text: 2023
+Analyzing native text: 2024
+Analyzing native text: 2025
+
+1. DOCUMENT ACCESSIBILITY AND TEXT EXTRACTION
+      pages  native_mean_chars  native_median_chars  pages_below_60_native  \
+year                                                                         
+2023    309              112.3                 15.0                    295   
+2024    314               82.7                 15.0                    301   
+2025    316               71.2                 15.0                    306   
+
+      extracted_mean_chars  extracted_median_chars  extracted_mean_words  \
+year                                                                       
+2023                1483.3                  1159.0                 248.4   
+2024                1498.3                  1310.5                 250.0   
+2025                1499.1                  1217.5                 248.8   
+
+      pages_below_50_after  native_below_60_pct  short_after_pct  
+year                                                              
+2023                    21                 95.5              6.8  
+2024                    26                 95.9              8.3  
+2025                    37                 96.8             11.7  
+
+2. EXTRACTION METHODS RECORDED IN THE NOTEBOOK
+page_extraction_method  ocr_cached
+year                              
+2023                           309
+2024                           314
+2025                           316
+
+Note: 'ocr_cached' indicates the use of previously stored OCR output, not necessarily the original extraction method for each page.
+
+3. DOCUMENT SECTION DISTRIBUTION
+    year                         section  n_pages
+2   2023                Nota integrativa      162
+7   2023        Relazione sulla gestione       71
+4   2023             Prospetti contabili       26
+0   2023        Elenco titoli e immobili       11
+9   2023               Verbale assemblea       11
+5   2023    Relazione Collegio Sindacale        9
+6   2023  Relazione Società di Revisione        8
+8   2023          Rendiconto finanziario        6
+1   2023                    Introduzione        4
+3   2023                        Premessa        1
+12  2024                Nota integrativa      164
+17  2024        Relazione sulla gestione       71
+14  2024             Prospetti contabili       26
+10  2024        Elenco titoli e immobili       13
+15  2024    Relazione Collegio Sindacale       11
+16  2024  Relazione Società di Revisione       10
+19  2024               Verbale assemblea        7
+18  2024          Rendiconto finanziario        6
+11  2024                    Introduzione        5
+13  2024                        Premessa        1
+22  2025                Nota integrativa      164
+27  2025        Relazione sulla gestione       66
+24  2025             Prospetti contabili       26
+20  2025        Elenco titoli e immobili       14
+25  2025    Relazione Collegio Sindacale       14
+26  2025  Relazione Società di Revisione       13
+21  2025                    Introduzione        6
+28  2025          Rendiconto finanziario        6
+29  2025               Verbale assemblea        6
+23  2025                        Premessa        1
+
+4. FINAL SECTION BOUNDARIES
+    year  page                         section
+0   2023     1                    Introduzione
+1   2023     5                        Premessa
+2   2023     6             Prospetti contabili
+3   2023    32                Nota integrativa
+4   2023   194          Rendiconto finanziario
+5   2023   200        Elenco titoli e immobili
+6   2023   211        Relazione sulla gestione
+7   2023   282               Verbale assemblea
+8   2023   293  Relazione Società di Revisione
+9   2023   301    Relazione Collegio Sindacale
+10  2024     1                    Introduzione
+11  2024     6                        Premessa
+12  2024     7             Prospetti contabili
+13  2024    33                Nota integrativa
+14  2024   197          Rendiconto finanziario
+15  2024   203        Elenco titoli e immobili
+16  2024   216        Relazione sulla gestione
+17  2024   287    Relazione Collegio Sindacale
+18  2024   298  Relazione Società di Revisione
+19  2024   308               Verbale assemblea
+20  2025     1                    Introduzione
+21  2025     7                        Premessa
+22  2025     8             Prospetti contabili
+23  2025    34                Nota integrativa
+24  2025   198          Rendiconto finanziario
+25  2025   204        Elenco titoli e immobili
+26  2025   218        Relazione sulla gestione
+27  2025   284    Relazione Collegio Sindacale
+28  2025   298  Relazione Società di Revisione
+29  2025   311               Verbale assemblea
+
+5. TEXT VOLUME BY SECTION
+    year                         section  n_pages  total_chars  total_words  \
+2   2023                Nota integrativa      162       225381        39735   
+7   2023        Relazione sulla gestione       71       131002        20819   
+9   2023               Verbale assemblea       11        29333         4411   
+4   2023             Prospetti contabili       26        20424         3529   
+5   2023    Relazione Collegio Sindacale        9        23160         3512   
+6   2023  Relazione Società di Revisione        8        15694         2402   
+0   2023        Elenco titoli e immobili       11         6191         1197   
+8   2023          Rendiconto finanziario        6         3859          606   
+1   2023                    Introduzione        4         1858          306   
+3   2023                        Premessa        1         1442          229   
+12  2024                Nota integrativa      164       222431        38857   
+17  2024        Relazione sulla gestione       71       146929        23548   
+15  2024    Relazione Collegio Sindacale       11        26146         4008   
+16  2024  Relazione Società di Revisione       10        25033         3811   
+14  2024             Prospetti contabili       26        19748         3451   
+19  2024               Verbale assemblea        7        15803         2339   
+10  2024        Elenco titoli e immobili       13         6135         1155   
+18  2024          Rendiconto finanziario        6         4214          674   
+11  2024                    Introduzione        5         2552          428   
+13  2024                        Premessa        1         1483          230   
+22  2025                Nota integrativa      164       231666        40494   
+27  2025        Relazione sulla gestione       66       143630        22365   
+24  2025             Prospetti contabili       26        21833         3808   
+25  2025    Relazione Collegio Sindacale       14        23935         3621   
+26  2025  Relazione Società di Revisione       13        22969         3495   
+29  2025               Verbale assemblea        6        14460         2119   
+20  2025        Elenco titoli e immobili       14         7133         1397   
+28  2025          Rendiconto finanziario        6         4264          692   
+21  2025                    Introduzione        6         2499          415   
+23  2025                        Premessa        1         1320          208   
+
+    median_chars_per_page  
+2                  1187.5  
+7                  1412.0  
+9                  3387.0  
+4                   528.0  
+5                  3267.0  
+6                  2188.0  
+0                   393.0  
+8                   237.5  
+1                   289.0  
+3                  1442.0  
+12                 1225.5  
+17                 1830.0  
+15                 3220.0  
+16                 3103.5  
+14                  530.0  
+19                 2680.0  
+10                  333.0  
+18                  275.5  
+11                  296.0  
+13                 1483.0  
+22                 1224.5  
+27                 1949.5  
+24                  550.0  
+25                 1627.5  
+26                 2035.0  
+29                 2760.0  
+20                  107.0  
+28                  270.5  
+21                  307.5  
+23                 1320.0  
+
+6. PAGES WITH LITTLE EXTRACTED TEXT
+
+YEAR 2023
+     page                       section  native_chars  n_chars  n_words
+63     64              Nota integrativa            14        0        0
+264   265      Relazione sulla gestione            15        2        1
+277   278      Relazione sulla gestione            15        2        1
+275   276      Relazione sulla gestione            15        9        3
+254   255      Relazione sulla gestione            15       10        1
+279   280      Relazione sulla gestione            15       14        6
+253   254      Relazione sulla gestione            15       18        4
+204   205      Elenco titoli e immobili            15       19        8
+196   197        Rendiconto finanziario            15       21        4
+307   308  Relazione Collegio Sindacale            15       22        9
+
+YEAR 2024
+     page                       section  native_chars  n_chars  n_words
+330    22           Prospetti contabili            14        0        0
+589   281      Relazione sulla gestione            15        0        0
+458   150              Nota integrativa            15        0        0
+506   198        Rendiconto finanziario            15        0        0
+525   217      Relazione sulla gestione            15        0        0
+604   296  Relazione Collegio Sindacale            15        0        0
+518   210      Elenco titoli e immobili            15        0        0
+569   261      Relazione sulla gestione            15        3        1
+432   124              Nota integrativa            15        5        2
+583   275      Relazione sulla gestione            15       10        3
+
+YEAR 2025
+     page                       section  native_chars  n_chars  n_words
+877   255      Relazione sulla gestione            15        0        0
+887   265      Relazione sulla gestione            15        0        0
+891   269      Relazione sulla gestione            15        0        0
+897   275      Relazione sulla gestione            15        0        0
+901   279      Relazione sulla gestione            15        0        0
+833   211      Elenco titoli e immobili            15        0        0
+915   293  Relazione Collegio Sindacale            15        0        0
+878   256      Relazione sulla gestione            15       11        2
+627     5                  Introduzione            13       13        4
+903   281      Relazione sulla gestione            15       15        4
+
+7. CORPUS SUMMARY
+Reports: 3
+Pages: 939
+Total extracted characters: 1,402,527
+Total extracted words: 233,861
+Pages below 60 native characters: 902
+Sections represented: 10
+
+EXPLORATORY ANALYSIS COMPLETED

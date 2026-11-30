@@ -1,0 +1,31 @@
+
+--- TEST SET EVALUATION ---
+test_loss: 0.0363
+test_accuracy: 0.9908
+test_f1_macro: 0.9908
+test_recall_macro: 0.9908
+test_roc_auc: 1.0000
+test_NIR: 0.0769
+test_runtime: 3.2826
+test_samples_per_second: 198.0140
+test_steps_per_second: 24.9800
+                              precision    recall  f1-score   support
+
+assemblea_destinazione_utile       1.00      0.96      0.98        50
+        indicatori_economici       0.93      1.00      0.96        50
+                investimenti       1.00      1.00      1.00        50
+                       premi       1.00      1.00      1.00        50
+relazione_collegio_sindacale       1.00      1.00      1.00        50
+          relazione_gestione       1.00      1.00      1.00        50
+         relazione_revisione       1.00      1.00      1.00        50
+      rendiconto_finanziario       1.00      1.00      1.00        50
+            riserve_tecniche       0.96      1.00      0.98        50
+         risultato_esercizio       1.00      1.00      1.00        50
+   sinistri_indicatori_danni       1.00      0.92      0.96        50
+            sintesi_generale       1.00      1.00      1.00        50
+     situazione_patrimoniale       1.00      1.00      1.00        50
+
+                    accuracy                           0.99       650
+                   macro avg       0.99      0.99      0.99       650
+                weighted avg       0.99      0.99      0.99       650
+

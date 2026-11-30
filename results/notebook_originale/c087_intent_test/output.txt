@@ -1,0 +1,21 @@
+              precision    recall  f1-score   support
+
+      lookup     1.0000    1.0000    1.0000        50
+ explanation     1.0000    1.0000    1.0000        50
+  comparison     1.0000    1.0000    1.0000        50
+     summary     0.9783    0.9000    0.9375        50
+        list     0.9074    0.9800    0.9423        50
+    location     1.0000    1.0000    1.0000        50
+
+    accuracy                         0.9800       300
+   macro avg     0.9809    0.9800    0.9800       300
+weighted avg     0.9809    0.9800    0.9800       300
+
+
+Confusion matrix:
+[[50  0  0  0  0  0]
+ [ 0 50  0  0  0  0]
+ [ 0  0 50  0  0  0]
+ [ 0  0  0 45  5  0]
+ [ 0  0  0  1 49  0]
+ [ 0  0  0  0  0 50]]
