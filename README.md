@@ -10,7 +10,7 @@ The framework answers questions about the annual financial statements of **Gener
 This repository has two purposes:
 
 1. **Run the final pipeline** (phases 01–10), extracted from the thesis notebook without changing its methodology, models or parameters.
-2. **Compute and display the analyses and results of the thesis**: the tables and figures of each phase (chapters 3–5), from the pipeline and the evaluation files.
+2. **Compute and display the analyses**: the tables and figures of each phase from the pipeline.
 ---
 
 ## Contents
@@ -83,11 +83,9 @@ The annual reports of Generali Italia are public documents but are not redistrib
 1. Prepare the Drive folders described in [`docs/data-and-artifacts.md`](docs/data-and-artifacts.md).
 2. Open `notebooks/pipeline.ipynb` in Colab and select a GPU runtime (L4 to match the thesis).
 3. Run the **Setup** cells. The repository is cloned from `REPO_URL` (public, no token needed; for a private fork set the Colab secret `GIT_KEY`). Record the commit printed by the second cell together with your results.
-<<<<<<< HEAD
 4. Run the **operational pipeline**, then the **analysis** in the same session: each phase shows its tables and figures.
 5. The **end-to-end evaluation** runs when `RUN_LLM_JUDGE = True`; it needs `GEMINI_API_KEY` and an L4. To resume an interrupted run, set `RESUME_RUN_ID` to the name of its folder.
 
-Phases must run in order and only once per session; to start again use *Runtime → Restart session* and rerun the setup. If Colab disconnects, files already written to Drive are kept, but the run must be restarted manually.
 =======
 
 
